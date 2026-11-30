@@ -1,0 +1,3548 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BioCalculator v4.2</title>
+  <style>
+    :root {
+      --emerald: #0d9488;
+      --emerald-light: #059669;
+      --emerald-dark: #065f46;
+      --emerald-soft: #ecfdf5;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #132a23;
+      --muted: #5b726a;
+      --border: #d9e6e1;
+      --ok-bg: #dcfce7;
+      --ok-bd: #16a34a;
+      --err-bg: #fee2e2;
+      --err-bd: #dc2626;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #e7efec;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 12px 12px 98px 12px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.08);
+    }
+    /* TOP HEADER */
+    .top-header {
+      background: linear-gradient(135deg, #0d9488, #059669);
+      color: #fff;
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.24);
+      margin-bottom: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.15; }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; opacity: 0.92; text-transform: uppercase; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lang-pill {
+      display: flex; background: rgba(0,0,0,0.2); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: rgba(255,255,255,0.88);
+      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: #fff; color: var(--emerald); }
+    .help-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18);
+      color: #fff; font-weight: 800; font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* SUB-NAVIGATION GRIDS */
+    .sub-grid-5 {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-bottom: 12px;
+    }
+    .sub-grid-5 .sub-tab:nth-child(1),
+    .sub-grid-5 .sub-tab:nth-child(2),
+    .sub-grid-5 .sub-tab:nth-child(3) { grid-column: span 2; }
+    .sub-grid-5 .sub-tab:nth-child(4),
+    .sub-grid-5 .sub-tab:nth-child(5) { grid-column: span 3; }
+
+    .sub-grid-6 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
+    }
+    .sub-tab {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; transition: all 0.15s ease;
+      font-size: 12px; font-weight: 700; color: var(--text); text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .sub-tab.active {
+      border-color: var(--emerald-light);
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.16);
+    }
+    .sub-tab svg { width: 20px; height: 20px; }
+
+    /* CARDS & FORM CONTROLS */
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(19, 42, 35, 0.05);
+      margin-bottom: 12px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--text); margin: 0; }
+    .card-desc { font-size: 12.5px; color: var(--muted); margin: 2px 0 0 0; }
+    .badge-pill {
+      background: var(--emerald-soft); color: var(--emerald-dark);
+      border: 1px solid #a7f3d0; border-radius: 999px;
+      padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .sec-label {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--emerald); margin: 12px 0 6px 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; font-weight: 700; color: #365047; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; padding: 9px 11px;
+      border-radius: 12px; border: 1.5px solid #cbd9d4;
+      background: #fff; color: var(--text);
+      font-size: 14px; font-weight: 600; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--emerald-light); box-shadow: 0 0 0 3px rgba(16,185,129,0.14); }
+    input.solved {
+      background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700;
+    }
+
+    /* BUTTONS */
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: none; border-radius: 13px; padding: 11px 14px;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); color: #fff; flex: 2; }
+    .btn-sec { background: #eef4f1; color: var(--text); border: 1px solid var(--border); flex: 1; }
+    .btn-soft { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid #a7f3d0; flex: 1; }
+    .btn-orange { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #fff; flex: 1; }
+
+    /* SEGMENTED TOGGLE */
+    .seg-bar {
+      display: flex; background: #eef4f1; border-radius: 13px; padding: 4px; gap: 4px; margin-bottom: 10px;
+    }
+    .seg-btn {
+      flex: 1; border: none; background: transparent; padding: 8px 6px;
+      border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .seg-btn.active { background: #fff; color: var(--emerald); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+
+    /* RESULT BOXES & TABLES */
+    .box-panel {
+      background: #f8fbf9; border: 1.5px solid var(--border); border-radius: 14px; padding: 11px; margin-top: 10px;
+    }
+    .step-box {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 11px; margin-top: 10px; font-size: 13px;
+    }
+    .alert-err {
+      background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b;
+      border-radius: 14px; padding: 10px 12px; margin-top: 10px; font-size: 13px; font-weight: 600;
+    }
+    .tbl-wrap { overflow-x: auto; margin-top: 10px; border-radius: 13px; border: 1.5px solid var(--border); }
+    table.bio-tbl {
+      width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: center; background: #fff;
+    }
+    table.bio-tbl th {
+      background: var(--emerald); color: #fff; padding: 8px 6px; font-weight: 800; border: 1px solid #0b5e57;
+    }
+    table.bio-tbl td {
+      padding: 7px 5px; border: 1px solid var(--border); vertical-align: middle;
+    }
+    .hl-cell { background: #fef08a !important; font-weight: 800; }
+
+    /* CHROMOSOME FRACTION NOTATION */
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      line-height: 1.1; font-weight: 800; font-family: "Courier New", monospace; font-size: 13px;
+    }
+    .frac span:first-child { border-bottom: 1.8px solid currentColor; padding: 0 3px 1px 3px; }
+    .frac span:last-child { padding: 1px 3px 0 3px; }
+
+    /* PRACTICE INPUTS IN PUNNETT */
+    .prac-inp {
+      width: 100%; min-width: 64px; padding: 5px 4px !important; font-size: 12px !important;
+      text-align: center; border-radius: 8px !important; margin-bottom: 3px;
+    }
+    .prac-ok { background: var(--ok-bg) !important; border-color: var(--ok-bd) !important; color: #14532d !important; }
+    .prac-bad { background: var(--err-bg) !important; border-color: var(--err-bd) !important; color: #7f1d1d !important; }
+
+    /* BOTTOM NAVIGATION BAR */
+    .bottom-nav {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 460px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-radius: 22px; padding: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.35);
+      z-index: 50;
+    }
+    .nav-item {
+      border: none; background: transparent; color: #fff;
+      border-radius: 16px; padding: 8px 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-item svg { width: 25px; height: 25px; }
+    .nav-item span { font-size: 11.5px; font-weight: 800; line-height: 1.1; text-align: center; }
+    .nav-item.active {
+      background: #fff; color: var(--orange-dark);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    }
+
+    /* ==================== GAME 1: UPGRADED EVOLYUTSIYA 2048 ==================== */
+    @keyframes tilePop {
+      0% { transform: scale(0.55); opacity: 0.3; }
+      70% { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes tileMerge {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.13); box-shadow: 0 0 18px rgba(16, 185, 129, 0.55); }
+      100% { transform: scale(1); }
+    }
+    .evo-arena {
+      background: #d1fae5;
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: inset 0 2px 8px rgba(15, 118, 110, 0.1), 0 6px 16px rgba(16, 185, 129, 0.15);
+      border: 2px solid #6ee7b7;
+    }
+    .game-board {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      touch-action: none; user-select: none;
+    }
+    .tile-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      background: #a7f3d0;
+      border: 1.5px solid #6ee7b7;
+      box-shadow: inset 0 2px 4px rgba(15, 118, 110, 0.08);
+      display: flex;
+      padding: 0;
+    }
+    .tile-card {
+      width: 100%; height: 100%;
+      border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 4px 2px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+    .tile-card::before {
+      content: "";
+      position: absolute; top: -35%; left: -20%; width: 140%; height: 65%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0));
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+    .tile-pop { animation: tilePop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tile-merge { animation: tileMerge 0.26s ease-out; }
+    .tile-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)); }
+    .tile-num { font-size: 13.5px; font-weight: 900; line-height: 1.05; margin-top: 1px; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+    .tile-lbl { font-size: 8.8px; font-weight: 800; line-height: 1.05; margin-top: 1px; letter-spacing: 0.1px; text-shadow: 0 1px 2px rgba(0,0,0,0.35); max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .dpad-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; max-width: 260px; margin: 12px auto 0 auto;
+    }
+    .dpad-btn {
+      background: linear-gradient(180deg, #ffffff, #e6f2ee);
+      border: 1.5px solid #b8d8ce;
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 15px; font-weight: 900; color: var(--emerald-dark);
+      box-shadow: 0 3px 0 #b8d8ce;
+      cursor: pointer;
+    }
+    .dpad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8d8ce; }
+
+    /* ==================== GAME 2: HUJAYRA EVOLYUTSIYASI (DIRECT-TOUCH CELL SIMULATOR) ==================== */
+    @keyframes floatParticle {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0.95; }
+      50% { transform: translateY(-5px) translateX(3px); opacity: 1; }
+      100% { transform: translateY(0px) translateX(0px); opacity: 0.95; }
+    }
+    @keyframes virusBob {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(4deg) scale(1.06); }
+    }
+    @keyframes stageGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(-24px); }
+    }
+    .stage-banner {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1.5px solid #34d399;
+      border-radius: 15px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .stage-top-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .stage-name { font-size: 13.5px; font-weight: 900; color: #065f46; }
+    .stage-bio-note { font-size: 11px; color: #047857; margin-top: 2px; line-height: 1.3; }
+    .stage-dots { display: flex; gap: 4px; margin-top: 6px; }
+    .stage-dot {
+      flex: 1; height: 6px; border-radius: 999px; background: #a7f3d0; transition: all 0.2s ease;
+    }
+    .stage-dot.done { background: #059669; }
+    .stage-dot.curr { background: #f97316; }
+
+    .cell-hud {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px;
+    }
+    .res-pill {
+      background: #f8fbf9; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 5px 3px; text-align: center;
+    }
+    .res-pill-top { font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .res-pill-val { font-size: 13px; font-weight: 900; color: var(--text); margin-top: 1px; }
+    .res-pill-rate { font-size: 8.5px; font-weight: 700; color: var(--emerald); }
+
+    .hp-bar-wrap {
+      background: #fee2e2; border: 1px solid #fecaca; border-radius: 999px; height: 14px;
+      overflow: hidden; position: relative; margin-bottom: 8px;
+    }
+    .hp-bar-fill {
+      background: linear-gradient(90deg, #10b981, #059669); height: 100%; transition: width 0.25s ease;
+    }
+    .hp-bar-text {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 900; color: #132a23; text-shadow: 0 0 4px rgba(255,255,255,0.9);
+    }
+
+    .cell-viewport {
+      background: linear-gradient(180deg, #fdf8ee 0%, #f7edd8 100%);
+      border-radius: 22px;
+      border: 2px solid #e6d3ad;
+      padding: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 2px 10px rgba(180, 145, 85, 0.12), 0 8px 20px rgba(146, 114, 62, 0.12);
+    }
+    .organelle-node { cursor: pointer; transition: filter 0.15s ease, opacity 0.3s ease; }
+    .organelle-node:active { filter: brightness(1.12); }
+    .upg-badge-node { cursor: pointer; animation: badgePulse 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float-popup { animation: floatUpFade 1.15s ease-out forwards; pointer-events: none; }
+    .particle-anim { animation: floatParticle 2.4s ease-in-out infinite; }
+    .virus-anim { animation: virusBob 1.3s ease-in-out infinite; transform-origin: center; }
+
+    .cell-inspector-bar {
+      background: rgba(255, 252, 244, 0.94);
+      border: 1.5px solid #e6d3ad;
+      border-radius: 12px;
+      padding: 6px 9px;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: #4a3b22;
+    }
+    .cell-inspector-text { font-weight: 700; line-height: 1.25; }
+    .cell-mini-reset {
+      border: 1px solid #d6c198; background: #f5ebd6; color: #5c4928;
+      border-radius: 8px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    .quest-box {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 14px;
+      padding: 8px 10px; margin-top: 8px;
+    }
+    .quest-title { font-size: 11px; font-weight: 900; color: #92400e; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .quest-item { font-size: 11.5px; font-weight: 700; color: #451a03; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 0; }
+    .quest-item.done { color: #15803d; text-decoration: line-through; opacity: 0.85; }
+    .evolve-btn {
+      width: 100%; margin-top: 7px; border: none; border-radius: 12px; padding: 10px;
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+      font-size: 13px; font-weight: 900; cursor: pointer; animation: stageGlow 1.6s infinite;
+    }
+
+    .cell-toast {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 118, 110, 0.96); color: #fff;
+      border: 1px solid #5eead4; border-radius: 999px;
+      padding: 4px 12px; font-size: 11px; font-weight: 800;
+      pointer-events: none; white-space: nowrap; z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-card {
+      background: #fff; border-radius: 22px; max-width: 440px; width: 100%;
+      max-height: 82vh; overflow-y: auto; padding: 18px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="brand-left">
+      <div class="brand-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round">
+          <path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/>
+          <path d="M17 3c0 5-10 5-10 9s10 4 10 9"/>
+          <line x1="8" y1="6" x2="16" y2="6"/>
+          <line x1="8" y1="18" x2="16" y2="18"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">BioCalculator</div>
+        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.2</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="lang-pill">
+        <button class="lang-btn active" onclick="setLang('uz', this)">UZ</button>
+        <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+      </div>
+      <button class="help-btn" onclick="toggleHelp(true)" aria-label="Help">?</button>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: KALKULYATOR ==================== -->
+  <section id="sec-calc">
+    <div class="sub-grid-5">
+      <button class="sub-tab active" onclick="openCalcTab('dna', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2"><path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>
+        <span data-i18n="tab_dna">DNK / RNK</span>
+      </button>
+      <button class="sub-tab" onclick="openCalcTab('eco', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#65a30d" stroke-width="2.2"><polygon points="12 3 21 20 3 20"/><line x1="7" y1="13" x2="17" y2="13"/></svg>
+        <span data-i18n="tab_eco">Oziq zanjiri</span>
+      </button>
+      <button class="sub-tab" onclick="openCalcTab('mit', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="8.5" cy="12" r="4.5"/><circle cx="15.5" cy="12" r="4.5"/></svg>
+        <span data-i18n="tab_mit">Mitoz / Meyoz</span>
+      </button>
+      <button class="sub-tab" onclick="openCalcTab('eng', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.2"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/></svg>
+        <span data-i18n="tab_eng">Energiya</span>
+      </button>
+      <button class="sub-tab" onclick="openCalcTab('pho', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+        <span data-i18n="tab_pho">Fotosintez</span>
+      </button>
+    </div>
+
+    <!-- 1.1 DNK / RNK -->
+    <div id="calc-dna" class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" data-i18n="dna_title">DNK / i-RNK Mantiqiy Kalkulyatori</h2>
+          <p class="card-desc" data-i18n="dna_desc">Istalgan 1 yoki 2 ta qiymatni kiriting — qolgan 19 ko‘rsatkich avtomatik yechiladi</p>
+        </div>
+        <span class="badge-pill">0.34 nm | 345 Da</span>
+      </div>
+
+      <div class="sec-label">1. Nukleotidlar soni (2 zanjirli DNK)</div>
+      <div class="grid-2">
+        <div class="field"><label>Adenin (A)</label><input type="number" id="dnaA" placeholder="—" /></div>
+        <div class="field"><label>Timin (T)</label><input type="number" id="dnaT" placeholder="—" /></div>
+        <div class="field"><label>Guanin (G)</label><input type="number" id="dnaG" placeholder="—" /></div>
+        <div class="field"><label>Sitozin (S)</label><input type="number" id="dnaS" placeholder="—" /></div>
+      </div>
+
+      <div class="sec-label">2. Foiz ulushlari (%)</div>
+      <div class="grid-2">
+        <div class="field"><label>A ulushi (%)</label><input type="number" step="any" id="dnaAp" placeholder="—" /></div>
+        <div class="field"><label>T ulushi (%)</label><input type="number" step="any" id="dnaTp" placeholder="—" /></div>
+        <div class="field"><label>G ulushi (%)</label><input type="number" step="any" id="dnaGp" placeholder="—" /></div>
+        <div class="field"><label>S ulushi (%)</label><input type="number" step="any" id="dnaSp" placeholder="—" /></div>
+      </div>
+
+      <div class="sec-label">3. Tuzilma, bog‘lar va oqsil biosintezi</div>
+      <div class="grid-3">
+        <div class="field"><label>Jami (N)</label><input type="number" id="dnaN" placeholder="—" /></div>
+        <div class="field"><label>1 zanjir (N/2)</label><input type="number" id="dnaN2" placeholder="—" /></div>
+        <div class="field"><label>Uzunlik L (nm)</label><input type="number" step="any" id="dnaL" placeholder="—" /></div>
+        <div class="field"><label>DNK massa (Da)</label><input type="number" id="dnaM" placeholder="—" /></div>
+        <div class="field"><label>Vodorod (V)</label><input type="number" id="dnaV" placeholder="—" /></div>
+        <div class="field"><label>Fosfodiefir (F)</label><input type="number" id="dnaF" placeholder="—" /></div>
+        <div class="field"><label>i-RNK nukl.</label><input type="number" id="dnaRna" placeholder="—" /></div>
+        <div class="field"><label>Kodonlar soni</label><input type="number" id="dnaCod" placeholder="—" /></div>
+        <div class="field"><label>Aminokislota (AK)</label><input type="number" id="dnaAk" placeholder="—" /></div>
+        <div class="field"><label>Peptid bog‘</label><input type="number" id="dnaPep" placeholder="—" /></div>
+        <div class="field"><label>Oqsil (Da)</label><input type="number" id="dnaPm" placeholder="—" /></div>
+        <div class="field"><label>Ajralgan H₂O</label><input type="number" id="dnaH2o" placeholder="—" /></div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field"><label>A : G nisbati (ixtiyoriy)</label><input type="number" step="any" id="dnaRatio" placeholder="Masalan: 1.5" /></div>
+        <div class="field">
+          <label>1 AK massasi (Da)</label>
+          <select id="dnaAkMass">
+            <option value="110">110 Da (standart)</option>
+            <option value="120">120 Da</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calcDNA()" data-i18n="btn_calc">Hisoblash</button>
+        <button class="btn btn-sec" onclick="clearDNA()" data-i18n="btn_clear">Tozalash</button>
+        <button class="btn btn-soft" onclick="sampleDNA()" data-i18n="btn_sample">Namuna</button>
+      </div>
+      <div id="dnaOut"></div>
+    </div>
+
+    <!-- 1.2 OZIQ ZANJIRI -->
+    <div id="calc-eco" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Oziq zanjiri (Lindeman 10% qoidasi)</h2>
+          <p class="card-desc">Trofik darajalar bo‘yicha biomassa, energiya, quruq massa va maydon hisobi</p>
+        </div>
+        <span class="badge-pill">10% qoidasi</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Trofik darajalar soni</label>
+          <select id="ecoLevels">
+            <option value="3">3 ta (Produsent → II kons.)</option>
+            <option value="4" selected>4 ta (Produsent → III kons.)</option>
+            <option value="5">5 ta (Produsent → IV kons.)</option>
+            <option value="6">6 ta (Produsent → V kons.)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ma’lum bo‘g‘in raqami</label>
+          <select id="ecoKnownIdx">
+            <option value="1">1-bo‘g‘in (Produsent)</option>
+            <option value="2">2-bo‘g‘in (I konsument)</option>
+            <option value="3">3-bo‘g‘in (II konsument)</option>
+            <option value="4" selected>4-bo‘g‘in (III konsument)</option>
+            <option value="5">5-bo‘g‘in (IV konsument)</option>
+            <option value="6">6-bo‘g‘in (V konsument)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ma’lum qiymat (kg yoki kJ)</label>
+          <input type="number" step="any" id="ecoVal" value="5" />
+        </div>
+        <div class="field">
+          <label>O‘lchov birligi</label>
+          <select id="ecoUnit">
+            <option value="kg">kg (Tirik biomassa)</option>
+            <option value="kJ">kJ (Energiya)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Suv ulushi % (ixtiyoriy)</label>
+          <input type="number" step="any" id="ecoWater" placeholder="Masalan: 70" />
+        </div>
+        <div class="field">
+          <label>1 m² biomassa (g/m²)</label>
+          <input type="number" step="any" id="ecoDensity" value="200" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calcEco()">Hisoblash</button>
+        <button class="btn btn-soft" onclick="document.getElementById('ecoVal').value=12;document.getElementById('ecoWater').value=75;calcEco()">Namuna</button>
+      </div>
+      <div id="ecoOut"></div>
+    </div>
+
+    <!-- 1.3 MITOZ / MEYOZ -->
+    <div id="calc-mit" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Mitoz va Meyoz Fazalar Kalkulyatori</h2>
+          <p class="card-desc">Xromosoma (n) va DNK (c) to‘plamining barcha fazalar bo‘yicha o‘zgarishi</p>
+        </div>
+        <span class="badge-pill">2n 2c → 2n 4c</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Boshlang‘ich xromosoma (2n)</label>
+          <input type="number" id="mit2n" value="46" />
+        </div>
+        <div class="field">
+          <label>Boshlang‘ich DNK (c)</label>
+          <input type="number" id="mit2c" value="46" />
+        </div>
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label>Bo‘linish turi</label>
+        <select id="mitType" onchange="calcMit()">
+          <option value="mitoz">Mitoz (Somatik hujayra)</option>
+          <option value="meyoz">Meyoz I va Meyoz II (Jinsiy hujayralar)</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calcMit()">Hisoblash</button>
+      </div>
+      <div id="mitOut"></div>
+    </div>
+
+    <!-- 1.4 ENERGIYA ALMASHINUVI -->
+    <div id="calc-eng" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Energiya Almashinuvi (Glikoliz + Nafas)</h2>
+          <p class="card-desc">2 noma’lumli tenglamalar tizimi hamda oddiy parchalanish hisobi</p>
+        </div>
+        <span class="badge-pill">2 + 36 = 38 ATF</span>
+      </div>
+      <div class="seg-bar">
+        <button class="seg-btn active" id="engModeSys" onclick="setEngMode('sys')">2 noma’lumli (Chala + To‘liq)</button>
+        <button class="seg-btn" id="engModeSimple" onclick="setEngMode('simple')">Oddiy rejim</button>
+      </div>
+
+      <div id="engSysPane">
+        <p class="card-desc" style="margin-bottom:8px;">Quyidagi 9 ko‘rsatkichdan <strong>istalgan 2 tasini</strong> kiriting — dastur <em>x</em> (chala) va <em>y</em> (to‘liq) glyukozani topadi:</p>
+        <div class="grid-3">
+          <div class="field"><label>Jami glyukoza (mol)</label><input type="number" step="any" id="e_gl_mol" placeholder="—" /></div>
+          <div class="field"><label>Jami glyukoza (g)</label><input type="number" step="any" id="e_gl_g" placeholder="—" /></div>
+          <div class="field"><label>Jami ATF (mol)</label><input type="number" step="any" id="e_atf" placeholder="—" /></div>
+          <div class="field"><label>Jami energiya (kJ)</label><input type="number" step="any" id="e_tot_kj" placeholder="—" /></div>
+          <div class="field"><label>Issiqlik (kJ)</label><input type="number" step="any" id="e_heat" placeholder="—" /></div>
+          <div class="field"><label>ATF energiya (kJ)</label><input type="number" step="any" id="e_atf_kj" placeholder="—" /></div>
+          <div class="field"><label>Sut kislota (mol)</label><input type="number" step="any" id="e_lac" placeholder="—" /></div>
+          <div class="field"><label>Sarflangan O₂ (mol)</label><input type="number" step="any" id="e_o2" placeholder="—" /></div>
+          <div class="field"><label>Ajralgan CO₂ (litr)</label><input type="number" step="any" id="e_co2" placeholder="—" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcEngSys()">Tenglamani yechish</button>
+          <button class="btn btn-sec" onclick="clearEngSys()">Tozalash</button>
+          <button class="btn btn-soft" onclick="sampleEngSys()">Namuna</button>
+        </div>
+      </div>
+
+      <div id="engSimplePane" class="hidden">
+        <div class="grid-2">
+          <div class="field">
+            <label>Parchalanish turi</label>
+            <select id="engSimpleType">
+              <option value="full">To‘liq parchalanish (1 gl → 38 ATF)</option>
+              <option value="gly">Chala / Glikoliz (1 gl → 2 ATF)</option>
+              <option value="aero">Faqat kislorodli bosqich (1 gl → 36 ATF)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Glyukoza miqdori (mol)</label>
+            <input type="number" step="any" id="engSimpleGl" value="3" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcEngSimple()">Hisoblash</button>
+        </div>
+      </div>
+      <div id="engOut"></div>
+    </div>
+
+    <!-- 1.5 FOTOSINTEZ -->
+    <div id="calc-pho" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Fotosintez Kalkulyatori</h2>
+          <p class="card-desc">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ tenglamasi, ATF/NADPH va barg yuzasi hisobi</p>
+        </div>
+        <span class="badge-pill">1 m² = 1 g/soat</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Ma’lum ko‘rsatkich turi</label>
+          <select id="phoType">
+            <option value="gl_g">Sintezlangan glyukoza (gramm)</option>
+            <option value="gl_mol">Sintezlangan glyukoza (mol)</option>
+            <option value="co2_l">Yutilgan CO₂ (litr)</option>
+            <option value="o2_l">Ajralgan O₂ (litr)</option>
+            <option value="area_time">Barg yuzasi (m²) va Vaqt (soat)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Qiymati (gramm, mol, litr yoki m²)</label>
+          <input type="number" step="any" id="phoVal" value="90" />
+        </div>
+        <div class="field">
+          <label>Vaqt (soat — maydon uchun)</label>
+          <input type="number" step="any" id="phoTime" value="5" />
+        </div>
+        <div class="field">
+          <label>1 m² unumdorligi (g/soat)</label>
+          <input type="number" step="any" id="phoRate" value="1" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calcPho()">Hisoblash</button>
+      </div>
+      <div id="phoOut"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: PENNET (GENETIKA) ==================== -->
+  <section id="sec-pennet" class="hidden">
+    <div class="sub-grid-6">
+      <button class="sub-tab active" onclick="openGenTab('univ', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        <span>Universal Pennet</span>
+      </button>
+      <button class="sub-tab" onclick="openGenTab('cross', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+        <span>Krossingover</span>
+      </button>
+      <button class="sub-tab" onclick="openGenTab('blood', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <span>Qon guruhlari</span>
+      </button>
+      <button class="sub-tab" onclick="openGenTab('epi', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>
+        <span>Epistaz / Polimer</span>
+      </button>
+      <button class="sub-tab" onclick="openGenTab('traits', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+        <span>Irsiy belgilar</span>
+      </button>
+      <button class="sub-tab" onclick="openGenTab('gen', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5" fill="#16a34a"/><circle cx="15.5" cy="15.5" r="1.5" fill="#16a34a"/><circle cx="12" cy="12" r="1.5" fill="#16a34a"/></svg>
+        <span>Generator</span>
+      </button>
+    </div>
+
+    <!-- 2.1 UNIVERSAL PENNET -->
+    <div id="gen-univ" class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Universal Pennet Katagi</h2>
+          <p class="card-desc">1, 2 yoki 3 belgili chatishtirish, ixtiyoriy jinsiy xromosomalar va unikal gametalar</p>
+        </div>
+        <span class="badge-pill">Mendel qonunlari</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>♀ Ona genotipi</label>
+          <input type="text" id="punMom" value="AaBb" placeholder="Aa, AaBb, AaBbCc" />
+        </div>
+        <div class="field">
+          <label>♂ Ota genotipi</label>
+          <input type="text" id="punDad" value="AaBb" placeholder="Aa, AaBb, AaBbCc" />
+        </div>
+        <div class="field">
+          <label>♀ Jinsiy xromosoma (ixtiyoriy)</label>
+          <input type="text" id="punSexMom" placeholder="Bo‘sh yoki XX, XᴴXʰ" />
+        </div>
+        <div class="field">
+          <label>♂ Jinsiy xromosoma (ixtiyoriy)</label>
+          <input type="text" id="punSexDad" placeholder="Bo‘sh yoki XY, XʰY" />
+        </div>
+        <div class="field">
+          <label>Avlodlar soni (N — ixtiyoriy)</label>
+          <input type="number" id="punN" placeholder="Masalan: 160" />
+        </div>
+        <div class="field">
+          <label>So‘ralgan avlod filtri</label>
+          <select id="punFilter">
+            <option value="ALL">Barchasini ko‘rsatish</option>
+            <option value="DOM_ALL">Barcha dominant (A_B_...)</option>
+            <option value="REC_ALL">To‘liq retsessiv (aabb...)</option>
+            <option value="HET_ALL">To‘liq geterozigota (AaBb...)</option>
+            <option value="HOM_DOM">To‘liq gomozigota dom. (AABB...)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row" style="flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="calcPunnett()">Hisoblash</button>
+        <button class="btn btn-sec" onclick="document.getElementById('punMom').value='Aa';document.getElementById('punDad').value='Aa';document.getElementById('punSexMom').value='';document.getElementById('punSexDad').value='';calcPunnett()">Mono</button>
+        <button class="btn btn-soft" onclick="document.getElementById('punMom').value='AaBb';document.getElementById('punDad').value='AaBb';document.getElementById('punSexMom').value='';document.getElementById('punSexDad').value='';calcPunnett()">Di</button>
+        <button class="btn btn-soft" onclick="document.getElementById('punMom').value='AaBbCc';document.getElementById('punDad').value='aabbcc';document.getElementById('punSexMom').value='';document.getElementById('punSexDad').value='';calcPunnett()">Tri</button>
+        <button class="btn btn-soft" style="flex:1 1 100%;" onclick="document.getElementById('punMom').value='Aa';document.getElementById('punDad').value='aa';document.getElementById('punSexMom').value='XᴴXʰ';document.getElementById('punSexDad').value='XʰY';calcPunnett()">Jinsiy (XᴴXʰ × XʰY)</button>
+      </div>
+      <div id="punFilterBanner" class="step-box hidden" style="font-weight:700;"></div>
+      <div id="punTableOut"></div>
+      <div id="punStats" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- 2.2 KROSSINGOVER -->
+    <div id="gen-cross" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Birikkan Irsiylanish (Krossingover)</h2>
+          <p class="card-desc">Xromosoma chiziqli genotiplar, to‘ldiriladigan Pennet katagi va cM xaritasi</p>
+        </div>
+        <span class="badge-pill">Morganida (cM)</span>
+      </div>
+
+      <div class="seg-bar">
+        <button class="seg-btn active" id="crGene2Btn" onclick="setCrossGenes(2)">2 ta gen (AB / ab)</button>
+        <button class="seg-btn" id="crGene3Btn" onclick="setCrossGenes(3)">3 ta gen (ABC / abc)</button>
+      </div>
+
+      <div id="cr2Pane">
+        <div class="seg-bar" style="background:#fef9c3;">
+          <button class="seg-btn active" id="crModeAuto" onclick="setCrossAction('auto')">⚡ Avto-to‘ldirish (Hisoblash)</button>
+          <button class="seg-btn" id="crModePrac" onclick="setCrossAction('prac')">✍️ O‘zim to‘ldiraman (Mashq)</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Birikish fazasi (Ona)</label>
+            <select id="crPhase" onchange="calcCross2()">
+              <option value="cis">Sis-faza: AB / ab</option>
+              <option value="trans">Trans-faza: Ab / aB</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Chatishtirish turi</label>
+            <select id="crCrossType" onchange="calcCross2()">
+              <option value="test">Analizlovchi (× ab / ab) [1×4]</option>
+              <option value="self_cis">O‘zaro (× AB / ab) [4×4]</option>
+              <option value="self_trans">O‘zaro (× Ab / aB) [4×4]</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Krossingover % (cM)</label>
+            <input type="number" step="any" id="crPct" value="20" placeholder="0 – 50" />
+          </div>
+          <div class="field">
+            <label>Jami avlodlar soni (N)</label>
+            <input type="number" id="crTot" value="1000" placeholder="Masalan: 1000" />
+          </div>
+          <div class="field">
+            <label>Yoki krossover avlod soni</label>
+            <input type="number" id="crCrossCnt" placeholder="Ixtiyoriy" />
+          </div>
+          <div class="field">
+            <label>Yoki retsessiv (ab/ab) soni</label>
+            <input type="number" id="crRecCnt" placeholder="Ixtiyoriy" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcCross2()">Pennet katagini tuzish</button>
+          <button class="btn btn-orange hidden" id="crCheckBtn" onclick="checkCrossPractice()">Tekshirish</button>
+        </div>
+        <div id="cr2Out"></div>
+      </div>
+
+      <div id="cr3Pane" class="hidden">
+        <div class="seg-bar">
+          <button class="seg-btn active" id="cr3SubDist" onclick="setCross3Sub('dist')">Masofalar (cM) orqali</button>
+          <button class="seg-btn" id="cr3SubCounts" onclick="setCross3Sub('counts')">8 ta sinf soni orqali</button>
+        </div>
+
+        <div id="cr3DistForm">
+          <div class="grid-3">
+            <div class="field"><label>A — B (cM)</label><input type="number" step="any" id="c3_ab" value="10" /></div>
+            <div class="field"><label>B — C (cM)</label><input type="number" step="any" id="c3_bc" value="20" /></div>
+            <div class="field"><label>Interferensiya I%</label><input type="number" step="any" id="c3_int" value="0" /></div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>Jami avlodlar soni (N)</label>
+            <input type="number" id="c3_tot" value="1000" />
+          </div>
+        </div>
+
+        <div id="cr3CountsForm" class="hidden">
+          <p class="card-desc" style="margin-bottom:6px;">Analizlovchi chatishtirishdagi (ABC/abc × abc/abc) 8 ta fenotipik sinf sonini kiriting:</p>
+          <div class="grid-2">
+            <div class="field"><label>ABC (Dominant)</label><input type="number" id="s_ABC" value="360" /></div>
+            <div class="field"><label>abc (Retsessiv)</label><input type="number" id="s_abc" value="350" /></div>
+            <div class="field"><label>Abc</label><input type="number" id="s_Abc" value="42" /></div>
+            <div class="field"><label>aBC</label><input type="number" id="s_aBC" value="38" /></div>
+            <div class="field"><label>ABc</label><input type="number" id="s_ABc" value="98" /></div>
+            <div class="field"><label>abC</label><input type="number" id="s_abC" value="102" /></div>
+            <div class="field"><label>AbC</label><input type="number" id="s_AbC" value="5" /></div>
+            <div class="field"><label>aBc</label><input type="number" id="s_aBc" value="5" /></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcCross3()">Xarita va Pennetni hisoblash</button>
+        </div>
+        <div id="cr3Out"></div>
+      </div>
+    </div>
+
+    <!-- 2.3 QON GURUHLARI -->
+    <div id="gen-blood" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">AB0 va Rezus (Rh) Qon Guruhlari</h2>
+          <p class="card-desc">Unikal gametalar qoidasi asosida Pennet jadvali va ota-onani aniqlash</p>
+        </div>
+        <span class="badge-pill">Iᴬ Iᴮ i⁰ | Dd</span>
+      </div>
+
+      <div class="seg-bar">
+        <button class="seg-btn active" id="blTab1" onclick="setBloodTab(1)">Ota-ona → Farzandlar</button>
+        <button class="seg-btn" id="blTab2" onclick="setBloodTab(2)">Bola → Ota-onani topish</button>
+      </div>
+
+      <div id="blPane1">
+        <div class="grid-2">
+          <div class="box-panel" style="margin:0; background:#fff1f2; border-color:#fecdd3;">
+            <strong style="color:#be123c; font-size:12.5px;">♀ Ona qon guruhi</strong>
+            <div class="field" style="margin-top:6px;">
+              <select id="blMomAbo" onchange="calcBlood1()">
+                <option value="ii">I (0) — i⁰i⁰</option>
+                <option value="IAi" selected>II (A) — Iᴬi⁰</option>
+                <option value="IAIA">II (A) — IᴬIᴬ</option>
+                <option value="IBi">III (B) — Iᴮi⁰</option>
+                <option value="IBIB">III (B) — IᴮIᴮ</option>
+                <option value="IAIB">IV (AB) — IᴬIᴮ</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top:6px;">
+              <select id="blMomRh" onchange="calcBlood1()">
+                <option value="Dd" selected>Rh⁺ (Dd)</option>
+                <option value="DD">Rh⁺ (DD)</option>
+                <option value="dd">Rh⁻ (dd)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="box-panel" style="margin:0; background:#eff6ff; border-color:#bfdbfe;">
+            <strong style="color:#1d4ed8; font-size:12.5px;">♂ Ota qon guruhi</strong>
+            <div class="field" style="margin-top:6px;">
+              <select id="blDadAbo" onchange="calcBlood1()">
+                <option value="ii">I (0) — i⁰i⁰</option>
+                <option value="IAi">II (A) — Iᴬi⁰</option>
+                <option value="IAIA">II (A) — IᴬIᴬ</option>
+                <option value="IBi" selected>III (B) — Iᴮi⁰</option>
+                <option value="IBIB">III (B) — IᴮIᴮ</option>
+                <option value="IAIB">IV (AB) — IᴬIᴮ</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top:6px;">
+              <select id="blDadRh" onchange="calcBlood1()">
+                <option value="Dd">Rh⁺ (Dd)</option>
+                <option value="DD">Rh⁺ (DD)</option>
+                <option value="dd" selected>Rh⁻ (dd)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:8px;">
+          <label>Farzandlar soni (N — ixtiyoriy)</label>
+          <input type="number" id="blTotN" placeholder="Masalan: 16" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcBlood1()">Hisoblash</button>
+          <button class="btn btn-sec" onclick="document.getElementById('blMomAbo').value='ii';document.getElementById('blMomRh').value='DD';document.getElementById('blDadAbo').value='ii';document.getElementById('blDadRh').value='dd';calcBlood1()">1×1 Namuna</button>
+        </div>
+        <div id="bloodOut1"></div>
+      </div>
+
+      <div id="blPane2" class="hidden">
+        <div class="grid-2">
+          <div class="field">
+            <label>Farzand AB0 guruhi</label>
+            <select id="blChildAbo" onchange="calcBlood2()">
+              <option value="I">I (0)</option>
+              <option value="II">II (A)</option>
+              <option value="III">III (B)</option>
+              <option value="IV" selected>IV (AB)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Farzand Rezus omili</label>
+            <select id="blChildRh" onchange="calcBlood2()">
+              <option value="Rh+">Rh⁺ (musbat)</option>
+              <option value="Rh-" selected>Rh⁻ (manfiy)</option>
+            </select>
+          </div>
+        </div>
+        <div id="bloodOut2"></div>
+      </div>
+    </div>
+
+    <!-- 2.4 EPISTAZ / POLIMERIYA -->
+    <div id="gen-epi" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Epistaz, Komplementar va Polimeriya</h2>
+          <p class="card-desc">Ingibitor gen ta’siri, qoidaga mos polimer genlar va 4×4 Pennet katagi</p>
+        </div>
+        <span class="badge-pill">13:3 | 9:7 | 15:1</span>
+      </div>
+      <div class="field">
+        <label>Genlar ta’siri turini tanlang</label>
+        <select id="epiType" onchange="setEpiPreset()">
+          <option value="dom_epi_13_3">Dominant epistaz: I > A (13 : 3 — Tovuq pati)</option>
+          <option value="dom_epi_12_3_1">Dominant epistaz: W > Y (12 : 3 : 1 — Qovoq rangi)</option>
+          <option value="rec_epi_9_3_4" selected>Retsessiv epistaz: cc > A (9 : 3 : 4 — Sichqon rangi)</option>
+          <option value="rec_epi_aa_B">Retsessiv epistaz: aa > B (9 : 3 : 4 — Qovoq/gullar)</option>
+          <option value="comp_9_7">Komplementarlik: A + B (9 : 7 — Xushbo‘y no‘xat)</option>
+          <option value="comp_9_6_1">Komplementarlik (9 : 6 : 1 — Qovoq shakli)</option>
+          <option value="poly_15_1">Nokumulyativ polimeriya (15 : 1 — Jag‘-jag‘ mevasi, A₁a₁A₂a₂)</option>
+          <option value="poly_1_4_6_4_1">Kumulyativ polimeriya (1 : 4 : 6 : 4 : 1 — Bug‘doy doni, A₁a₁A₂a₂)</option>
+        </select>
+      </div>
+      <div id="epiInhibitorBox" class="step-box" style="margin-top:8px;"></div>
+      <div class="grid-3" style="margin-top:8px;">
+        <div class="field"><label>♀ Ona genotipi</label><input type="text" id="epiMom" value="CcAa" /></div>
+        <div class="field"><label>♂ Ota genotipi</label><input type="text" id="epiDad" value="CcAa" /></div>
+        <div class="field"><label>Avlodlar (N)</label><input type="number" id="epiN" value="160" /></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calcEpi()">Hisoblash</button>
+        <button class="btn btn-sec" onclick="setEpiPreset()">Tiklash</button>
+      </div>
+      <div id="epiOut"></div>
+    </div>
+
+    <!-- 2.5 IRSIY BELGILAR -->
+    <div id="gen-traits" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Odamdagi Irsiy Belgilar va Kasalliklar</h2>
+          <p class="card-desc">Autosoma va jinsiy X xromosomaga birikkan 10 ta belgi tahlili</p>
+        </div>
+        <span class="badge-pill">XᴴXʰ × XᴴY</span>
+      </div>
+      <div class="field">
+        <label>Belgi yoki kasallikni tanlang</label>
+        <select id="traitSel" onchange="renderTraitForm()"></select>
+      </div>
+      <div id="traitInfo" class="step-box"></div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field">
+          <label>♀ Ona genotipi</label>
+          <select id="traitMom" onchange="calcTrait()"></select>
+        </div>
+        <div class="field">
+          <label>♂ Ota genotipi</label>
+          <select id="traitDad" onchange="calcTrait()"></select>
+        </div>
+      </div>
+      <div id="traitOut"></div>
+    </div>
+
+    <!-- 2.6 GENERATOR -->
+    <div id="gen-gen" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Oflayn Masala Generator</h2>
+          <p class="card-desc">Genetika, DNK/RNK va Energiya bo‘yicha masalalar va tayyor yechimlar</p>
+        </div>
+        <span class="badge-pill">Oflayn baza</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Mavzu</label>
+          <select id="genTopic">
+            <option value="mono">Monoduragay chatishtirish</option>
+            <option value="di">Diduragay chatishtirish</option>
+            <option value="blood">Qon guruhlari</option>
+            <option value="sex">Jinsga bog‘liq irsiylanish</option>
+            <option value="cross">Krossingover</option>
+            <option value="epi">Epistaz / Polimeriya</option>
+            <option value="dna">DNK / RNK sintezi</option>
+            <option value="eng">Energiya almashinuvi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Murakkablik</label>
+          <select id="genDiff">
+            <option value="easy">Oson</option>
+            <option value="med" selected>O‘rta</option>
+            <option value="hard">Qiyin</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="generateProblem()">Yangi masala tuzish</button>
+        <button class="btn btn-soft" onclick="toggleGenAns()">Javobni ko‘rsatish</button>
+      </div>
+      <div id="genBox" class="box-panel" style="font-size:14px;"></div>
+      <div id="genAns" class="step-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: GEN INJENERIYA ==================== -->
+  <section id="sec-eng" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Genetik Muhandislik Atlasi</h2>
+          <p class="card-desc">10 ta asosiy biotexnologiya tushunchasi, sxemasi va amaliy qo‘llanilishi</p>
+        </div>
+        <span class="badge-pill">10 ta atama</span>
+      </div>
+      <div id="atlasList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: O'YIN ==================== -->
+  <section id="sec-game" class="hidden">
+    <div class="seg-bar">
+      <button class="seg-btn active" id="gameTabCell" onclick="switchGameSub('cell')">🧫 <span data-i18n="g_tab_cell">Hujayra Evolyutsiyasi</span></button>
+      <button class="seg-btn" id="gameTab2048" onclick="switchGameSub('2048')">🧬 <span data-i18n="g_tab_2048">Evolyutsiya 2048</span></button>
+    </div>
+
+    <!-- GAME A: HUJAYRA EVOLYUTSIYASI (DIRECT-TOUCH CELL SIMULATOR) -->
+    <div id="game-cell-card" class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" data-i18n="cs_title">Hujayra Evolyutsiyasi</h2>
+          <p class="card-desc" data-i18n="cs_desc">Hujayra ichidagi organoidlar va ⬆ nishonlarni bevosita bosib evolyutsiya qiling!</p>
+        </div>
+        <div style="text-align:right;">
+          <div class="badge-pill" id="csWaveBadge">Bosqich: 1/6</div>
+          <div style="font-size:10.5px; color:var(--muted); margin-top:3px; font-weight:700;" id="csScoreBadge">Ball: 0</div>
+        </div>
+      </div>
+
+      <!-- STAGE EVOLUTION PROGRESS BANNER -->
+      <div class="stage-banner">
+        <div class="stage-top-row">
+          <span class="stage-name" id="csStageTitle">1-bosqich: Prototsit (Membrana & Sitoplazma)</span>
+          <span style="font-size:11px;font-weight:800;color:#059669;" id="csStagePct">0%</span>
+        </div>
+        <div class="stage-bio-note" id="csStageNote">Sitoplazmada anaerob glikoliz kechadi: 1 Glyukoza → 2 Piruvat + 2 ATF.</div>
+        <div class="stage-dots" id="csStageDots"></div>
+      </div>
+
+      <!-- 5 METABOLIC RESOURCES HUD -->
+      <div class="cell-hud">
+        <div class="res-pill" style="border-color:#fde68a; background:#fffbeb;">
+          <div class="res-pill-top">🍬 <span data-i18n="res_glu">Glyukoza</span></div>
+          <div class="res-pill-val" id="resGluVal">30</div>
+          <div class="res-pill-rate" id="resGluRate">+2/s</div>
+        </div>
+        <div class="res-pill" style="border-color:#fed7aa; background:#fff7ed;">
+          <div class="res-pill-top">🧪 <span data-i18n="res_pyr">Piruvat</span></div>
+          <div class="res-pill-val" id="resPyrVal">10</div>
+          <div class="res-pill-rate" id="resPyrRate">+1/s</div>
+        </div>
+        <div class="res-pill" style="border-color:#fecaca; background:#fef2f2;">
+          <div class="res-pill-top">⚡ <span data-i18n="res_atf">ATF</span></div>
+          <div class="res-pill-val" id="resAtfVal">25</div>
+          <div class="res-pill-rate" id="resAtfRate">+2/s</div>
+        </div>
+        <div class="res-pill" style="border-color:#bae6fd; background:#f0f9ff;">
+          <div class="res-pill-top">🧱 <span data-i18n="res_aa">Aminokisl.</span></div>
+          <div class="res-pill-val" id="resAaVal">15</div>
+          <div class="res-pill-rate" id="resAaRate">+1/s</div>
+        </div>
+        <div class="res-pill" style="border-color:#ddd6fe; background:#f5f3ff;">
+          <div class="res-pill-top">🧬 <span data-i18n="res_pro">Oqsil</span></div>
+          <div class="res-pill-val" id="resProVal">5</div>
+          <div class="res-pill-rate" id="resProRate">+0/s</div>
+        </div>
+      </div>
+
+      <!-- CELL HOMEOSTASIS HP BAR -->
+      <div class="hp-bar-wrap">
+        <div class="hp-bar-fill" id="csHpFill" style="width:100%;"></div>
+        <div class="hp-bar-text" id="csHpText">🛡️ Gomeostaz va Membrana: 100 / 100 HP</div>
+      </div>
+
+      <!-- LARGE WARM-CREAM DIRECT-TOUCH CELL VIEWPORT -->
+      <div class="cell-viewport">
+        <div id="cellToast" class="cell-toast hidden"></div>
+        <svg id="cellSvg" viewBox="0 0 360 355" style="width:100%; height:365px; display:block;">
+          <defs>
+            <radialGradient id="cytoGrad" cx="50%" cy="48%" r="52%">
+              <stop offset="0%" stop-color="#ccfbf1"/>
+              <stop offset="68%" stop-color="#99f6e4"/>
+              <stop offset="100%" stop-color="#5eead4"/>
+            </radialGradient>
+            <radialGradient id="nucGrad" cx="40%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#c084fc"/>
+              <stop offset="65%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#4c1d95"/>
+            </radialGradient>
+            <linearGradient id="mitoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fb923c"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+            <linearGradient id="golgiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer Plasma Membrane & Spacious Cytoplasm (Stage 1+) -->
+          <g class="organelle-node" onclick="tapOrganelle('cyto', 180, 275)">
+            <ellipse cx="180" cy="182" rx="168" ry="154" fill="url(#cytoGrad)" stroke="#0f766e" stroke-width="6.5"/>
+            <ellipse cx="180" cy="182" rx="160" ry="146" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6,4"/>
+            <rect x="92" y="300" width="176" height="20" rx="10" fill="rgba(15, 118, 110, 0.14)"/>
+            <text x="180" y="313" text-anchor="middle" font-size="9.5" font-weight="900" fill="#065f46">Sitoplazma (Glikoliz — bosing!)</text>
+          </g>
+
+          <!-- Membrane Transport Channels (Stage 1+) -->
+          <g class="organelle-node" onclick="tapOrganelle('mem', 180, 32)">
+            <rect x="156" y="20" width="48" height="18" rx="7" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <line x1="172" y1="20" x2="172" y2="38" stroke="#fef3c7" stroke-width="2"/>
+            <line x1="188" y1="20" x2="188" y2="38" stroke="#fef3c7" stroke-width="2"/>
+            <text x="180" y="13" text-anchor="middle" font-size="9.5" font-weight="900" fill="#78350f" id="lbl_mem">Membrana Lv.1 🍬</text>
+          </g>
+
+          <!-- Prokaryotic Nucleoid Ring (Stage 2-3 before Nucleus forms) -->
+          <g id="svgNucleoid" class="organelle-node hidden" onclick="tapOrganelle('ribo', 180, 178)">
+            <path d="M150 165 Q172 140 202 158 Q222 182 192 204 Q158 212 150 165 Z" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="7,4"/>
+            <text x="180" y="220" text-anchor="middle" font-size="9.5" font-weight="900" fill="#5b21b6">Halqasimon DNK (Nukleoid)</text>
+          </g>
+
+          <!-- Ribosomes & Rough ER (Stage 2+) -->
+          <g id="svgRibo" class="organelle-node hidden" onclick="tapOrganelle('ribo', 268, 132)">
+            <path id="svgErRibbons" class="hidden" d="M118 118 Q94 152 114 186 Q96 218 122 242 M242 118 Q266 152 246 186 Q264 218 238 242" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round" opacity="0.82"/>
+            <circle cx="108" cy="130" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+            <circle cx="104" cy="164" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+            <circle cx="108" cy="204" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+            <circle cx="252" cy="130" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+            <circle cx="256" cy="166" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+            <circle cx="252" cy="206" r="4.8" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+            <text x="274" y="112" text-anchor="middle" font-size="9.5" font-weight="900" fill="#065f46" id="lbl_ribo">Ribosoma Lv.1 🧬</text>
+          </g>
+
+          <!-- Mitochondria (Stage 3+) -->
+          <g id="svgMito" class="organelle-node hidden" onclick="tapOrganelle('mito', 88, 96)">
+            <g transform="translate(88, 96) rotate(-22)">
+              <rect x="-34" y="-16" width="68" height="32" rx="16" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="2.2"/>
+              <path d="M-25 0 L-16 -8 L-7 8 L2 -8 L11 8 L20 -8 L26 0" fill="none" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(270, 258) rotate(-18)">
+              <rect x="-32" y="-15" width="64" height="30" rx="15" fill="url(#mitoGrad)" stroke="#9a3412" stroke-width="2.2"/>
+              <path d="M-23 0 L-14 -7 L-5 7 L4 -7 L13 7 L22 0" fill="none" stroke="#fff7ed" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <text x="86" y="70" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9a3412" id="lbl_mito">Mitoxondriya Lv.1 ⚡</text>
+          </g>
+
+          <!-- True Eukaryotic Nucleus & Nucleolus (Stage 4+) -->
+          <g id="svgNuc" class="organelle-node hidden" onclick="tapOrganelle('nuc', 180, 178)">
+            <circle cx="180" cy="178" r="52" fill="url(#nucGrad)" stroke="#4c1d95" stroke-width="3" stroke-dasharray="10,3"/>
+            <circle cx="190" cy="168" r="17" fill="#d8b4fe" opacity="0.9"/>
+            <path d="M156 190 Q168 176 180 190 T204 190" fill="none" stroke="#fae8ff" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="180" y="218" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff" id="lbl_nuc">YADRO Lv.1</text>
+          </g>
+
+          <!-- Golgi Apparatus (Stage 5+) -->
+          <g id="svgGolgi" class="organelle-node hidden" onclick="tapOrganelle('golgi', 84, 248)">
+            <path d="M48 232 Q86 220 122 234" fill="none" stroke="url(#golgiGrad)" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M54 246 Q86 235 118 248" fill="none" stroke="url(#golgiGrad)" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M60 260 Q86 250 112 262" fill="none" stroke="url(#golgiGrad)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="128" cy="244" r="5.5" fill="#0284c7"/>
+            <text x="84" y="279" text-anchor="middle" font-size="9.5" font-weight="900" fill="#075985" id="lbl_golgi">Golji Lv.1 📦</text>
+          </g>
+
+          <!-- Lysosome (Stage 5+) -->
+          <g id="svgLyso" class="organelle-node hidden" onclick="tapOrganelle('lyso', 274, 88)">
+            <circle cx="274" cy="88" r="22" fill="#e11d48" stroke="#881337" stroke-width="2.2"/>
+            <circle cx="267" cy="83" r="3.2" fill="#ffe4e6"/><circle cx="280" cy="86" r="2.8" fill="#ffe4e6"/><circle cx="273" cy="96" r="3" fill="#ffe4e6"/>
+            <text x="274" y="60" text-anchor="middle" font-size="9.5" font-weight="900" fill="#881337" id="lbl_lyso">Lizosoma Lv.1 🛡️</text>
+          </g>
+
+          <!-- Centrosome / Centrioles (Stage 6) -->
+          <g id="svgCentriole" class="organelle-node hidden" onclick="tapOrganelle('cent', 166, 92)">
+            <rect x="148" y="88" width="20" height="8" rx="3" fill="#db2777" stroke="#831843" stroke-width="1.5"/>
+            <rect x="172" y="81" width="8" height="20" rx="3" fill="#db2777" stroke="#831843" stroke-width="1.5"/>
+            <text x="165" y="74" text-anchor="middle" font-size="9" font-weight="900" fill="#831843" id="lbl_cent">Sentriola Lv.1 ✳️</text>
+          </g>
+
+          <!-- Animated Floating Metabolic Particles -->
+          <g class="particle-anim">
+            <circle cx="132" cy="112" r="5.5" fill="#f59e0b"/><text x="132" y="115" text-anchor="middle" font-size="7" font-weight="900" fill="#fff">G</text>
+            <circle cx="222" cy="268" r="6" fill="#ea580c"/><text x="222" y="271" text-anchor="middle" font-size="6.5" font-weight="900" fill="#fff">ATF</text>
+            <circle cx="144" cy="272" r="5.5" fill="#0284c7"/><text x="144" y="275" text-anchor="middle" font-size="7" font-weight="900" fill="#fff">P</text>
+          </g>
+
+          <!-- On-Organelle Upgrade Badges Layer -->
+          <g id="upgradeBadgesLayer"></g>
+
+          <!-- Dynamic Pathogens / Toxins Layer -->
+          <g id="pathogenLayer"></g>
+
+          <!-- Floating Reaction Popups Layer -->
+          <g id="floatingPopupsLayer"></g>
+        </svg>
+
+        <!-- COMPACT 1-LINE INSPECTOR & RESET BAR INSIDE STAGE -->
+        <div class="cell-inspector-bar">
+          <div class="cell-inspector-text" id="cellInspectorText">👆 Organoidlarni bosing; oltin ⬆ nishon chiqsa darajasini oshiring!</div>
+          <button class="cell-mini-reset" onclick="resetCellGame()" data-i18n="cs_restart">↺ Qayta</button>
+        </div>
+      </div>
+
+      <!-- STAGE BIOLOGICAL MISSIONS CHECKLIST -->
+      <div class="quest-box">
+        <div class="quest-title" id="csQuestHeader">🎯 Bosqich vazifalari (Keyingi evolyutsiya uchun):</div>
+        <div id="csQuestList"></div>
+        <button id="csEvolveBtn" class="evolve-btn hidden" onclick="advanceEvolutionStage()">🌟 Keyingi evolyutsiya bosqichiga o‘tish!</button>
+      </div>
+    </div>
+
+    <!-- GAME B: UPGRADED EVOLYUTSIYA 2048 -->
+    <div id="game-2048-card" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" data-i18n="g2048_title">Evolyutsiya 2048</h2>
+          <p class="card-desc" data-i18n="g2048_desc">Bir xil darajalarni birlashtirib Atomdan Biosferagacha yetib boring!</p>
+        </div>
+        <div style="text-align:right;">
+          <div class="badge-pill" id="gameScore">Ball: 0</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="gameBest">Rekord: 0</div>
+        </div>
+      </div>
+
+      <div class="evo-arena">
+        <div id="gameBoard" class="game-board"></div>
+      </div>
+
+      <div class="dpad-grid">
+        <div></div>
+        <button class="dpad-btn" onclick="moveGame('up')" aria-label="Up">▲</button>
+        <div></div>
+        <button class="dpad-btn" onclick="moveGame('left')" aria-label="Left">◀</button>
+        <button class="dpad-btn" onclick="moveGame('down')" aria-label="Down">▼</button>
+        <button class="dpad-btn" onclick="moveGame('right')" aria-label="Right">▶</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="initGame()" data-i18n="g2048_new">Yangi o‘yin</button>
+      </div>
+      <div class="box-panel" style="font-size:11.5px; color:var(--muted);" id="evoLegendBox">
+        <strong>10 daraja:</strong> 2 Atom → 4 Molekula → 8 Organoid → 16 Hujayra → 32 To‘qima → 64 Organ → 128 Organizm → 256 Populyatsiya → 512 Biogeotsenoz → 1024 Biosfera
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchMain('calc', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+      <span data-i18n="nav_calc">Kalkulyator</span>
+    </button>
+    <button class="nav-item" onclick="switchMain('pennet', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      <span data-i18n="nav_pennet">Pennet</span>
+    </button>
+    <button class="nav-item" onclick="switchMain('eng', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="6"/></svg>
+      <span data-i18n="nav_eng">Gen injeneriya</span>
+    </button>
+    <button class="nav-item" onclick="switchMain('game', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="5"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>
+      <span data-i18n="nav_game">O‘yin</span>
+    </button>
+  </nav>
+</div>
+
+<!-- HELP MODAL -->
+<div id="helpModal" class="modal-bg hidden" onclick="if(event.target===this)toggleHelp(false)">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0; font-size:17px;">📘 Biologiya Doimiylari va Formulalar</h3>
+      <button class="btn btn-sec" style="padding:6px 12px;" onclick="toggleHelp(false)">✕</button>
+    </div>
+    <div class="step-box" style="margin-top:0;">
+      <strong>1. DNK va Oqsil biosintezi:</strong><br>
+      • Chargaff qoidasi: A = T, G = S; A + G = T + S = 50%<br>
+      • Vodorod bog‘lari: V = 2A + 3G (yoki N + G)<br>
+      • Fosfodiefir bog‘lari: F = N − 2<br>
+      • 1 nukleotid = 0.34 nm; 1 nukleotid = 345 Da<br>
+      • 1 aminokislota = 3 nukleotid (1 kodon) = 110 Da (yoki 120 Da)
+    </div>
+    <div class="box-panel">
+      <strong>2. Energiya almashinuvi (1 mol glyukoza = 180 g):</strong><br>
+      • 1 mol ATF makroergik bog‘i = <strong>40 kJ</strong><br>
+      • <strong>Chala (glikoliz):</strong> 2 ATF + 2 sut kislota + 200 kJ (80 kJ ATF + 120 kJ issiqlik)<br>
+      • <strong>Kislorodli bosqich:</strong> 6 O₂ → 36 ATF + 6 CO₂ (134.4 L) + 2600 kJ (1440 kJ ATF + 1160 kJ issiqlik)<br>
+      • <strong>To‘liq parchalanish:</strong> 38 ATF + <strong>2800 kJ</strong> (<strong>1520 kJ</strong> ATF + 1280 kJ issiqlik)
+    </div>
+    <div class="box-panel">
+      <strong>3. Ekologiya va Genetika:</strong><br>
+      • <strong>Lindeman 10% qoidasi:</strong> Har keyingi trofik darajaga 10% energiya va biomassa o‘tadi<br>
+      • <strong>Xardi–Vaynberg:</strong> p + q = 1 | p² + 2pq + q² = 1<br>
+      • 1 Morganida (1 cM) = 1% krossingover
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==================== HELPERS & I18N ==================== */
+let currentLang = "uz";
+let activeGameSub = "cell";
+
+function numVal(id) {
+  const el = document.getElementById(id);
+  if (!el || el.value === "" || el.value === null) return null;
+  const v = parseFloat(el.value);
+  return isNaN(v) ? null : v;
+}
+function fracHTML(top, bot) {
+  return `<span class="frac"><span>${top}</span><span>${bot}</span></span>`;
+}
+function toggleHelp(show) {
+  document.getElementById("helpModal").classList.toggle("hidden", !show);
+}
+
+const I18N = {
+  uz: {
+    subtitle: "BIOLOGIYA YORDAMCHISI V4.2",
+    nav_calc: "Kalkulyator", nav_pennet: "Pennet", nav_eng: "Gen injeneriya", nav_game: "O‘yin",
+    tab_dna: "DNK / RNK", tab_eco: "Oziq zanjiri", tab_mit: "Mitoz / Meyoz", tab_eng: "Energiya", tab_pho: "Fotosintez",
+    dna_title: "DNK / i-RNK Mantiqiy Kalkulyatori",
+    dna_desc: "Istalgan 1 yoki 2 ta qiymatni kiriting — qolgan 19 ko‘rsatkich avtomatik yechiladi",
+    btn_calc: "Hisoblash", btn_clear: "Tozalash", btn_sample: "Namuna",
+    g_tab_cell: "Hujayra Evolyutsiyasi", g_tab_2048: "Evolyutsiya 2048",
+    cs_title: "Hujayra Evolyutsiyasi",
+    cs_desc: "Hujayra ichidagi organoidlar va ⬆ nishonlarni bevosita bosib evolyutsiya qiling!",
+    res_glu: "Glyukoza", res_pyr: "Piruvat", res_atf: "ATF", res_aa: "Aminokisl.", res_pro: "Oqsil",
+    cs_restart: "↺ Qayta",
+    g2048_title: "Evolyutsiya 2048",
+    g2048_desc: "Bir xil darajalarni birlashtirib Atomdan Biosferagacha yetib boring!",
+    g2048_new: "Yangi o‘yin"
+  },
+  ru: {
+    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.2",
+    nav_calc: "Калькулятор", nav_pennet: "Пеннет", nav_eng: "Ген. инженерия", nav_game: "Игра",
+    tab_dna: "ДНК / РНК", tab_eco: "Цепь питания", tab_mit: "Митоз / Мейоз", tab_eng: "Энергия", tab_pho: "Фотосинтез",
+    dna_title: "Логический калькулятор ДНК / и-РНК",
+    dna_desc: "Введите любые 1 или 2 значения — остальные 19 показателей решатся автоматически",
+    btn_calc: "Рассчитать", btn_clear: "Очистить", btn_sample: "Пример",
+    g_tab_cell: "Эволюция Клетки", g_tab_2048: "Эволюция 2048",
+    cs_title: "Эволюция Клетки",
+    cs_desc: "Нажимайте прямо на органоиды и значки ⬆ внутри клетки для эволюции!",
+    res_glu: "Глюкоза", res_pyr: "Пируват", res_atf: "АТФ", res_aa: "Аминокисл.", res_pro: "Белок",
+    cs_restart: "↺ Сброс",
+    g2048_title: "Эволюция 2048",
+    g2048_desc: "Объединяйте одинаковые уровни от Атома до Биосферы!",
+    g2048_new: "Новая игра"
+  },
+  en: {
+    subtitle: "BIOLOGY ASSISTANT V4.2",
+    nav_calc: "Calculator", nav_pennet: "Punnett", nav_eng: "Gen. Engineering", nav_game: "Game",
+    tab_dna: "DNA / RNA", tab_eco: "Food Chain", tab_mit: "Mitosis / Meiosis", tab_eng: "Energy", tab_pho: "Photosynthesis",
+    dna_title: "DNA / mRNA Logic Calculator",
+    dna_desc: "Enter any 1 or 2 known values — all remaining 19 parameters solve automatically",
+    btn_calc: "Calculate", btn_clear: "Clear", btn_sample: "Sample",
+    g_tab_cell: "Cell Evolution", g_tab_2048: "Evolution 2048",
+    cs_title: "Cell Evolution",
+    cs_desc: "Tap organelles and ⬆ badges directly inside the cell to evolve!",
+    res_glu: "Glucose", res_pyr: "Pyruvate", res_atf: "ATP", res_aa: "Amino Acids", res_pro: "Protein",
+    cs_restart: "↺ Reset",
+    g2048_title: "Evolution 2048",
+    g2048_desc: "Merge matching tiers from Atom all the way up to Biosphere!",
+    g2048_new: "New Game"
+  }
+};
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const dict = I18N[lang] || I18N.uz;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  renderGame();
+  renderOnCellBadges();
+  renderStageMissions();
+  updateCellHUD();
+}
+
+function switchMain(sec, btn) {
+  ["calc", "pennet", "eng", "game"].forEach(s => {
+    document.getElementById("sec-" + s).classList.add("hidden");
+  });
+  document.getElementById("sec-" + sec).classList.remove("hidden");
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if (sec === "pennet") calcPunnett();
+  if (sec === "game") {
+    renderGame();
+    renderOnCellBadges();
+    renderStageMissions();
+    updateCellHUD();
+  }
+}
+
+function openCalcTab(tab, btn) {
+  ["dna", "eco", "mit", "eng", "pho"].forEach(t => document.getElementById("calc-" + t).classList.add("hidden"));
+  document.getElementById("calc-" + tab).classList.remove("hidden");
+  btn.parentElement.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if (tab === "eco") calcEco();
+  if (tab === "mit") calcMit();
+  if (tab === "pho") calcPho();
+}
+
+function openGenTab(tab, btn) {
+  ["univ", "cross", "blood", "epi", "traits", "gen"].forEach(t => document.getElementById("gen-" + t).classList.add("hidden"));
+  document.getElementById("gen-" + tab).classList.remove("hidden");
+  btn.parentElement.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if (tab === "univ") calcPunnett();
+  if (tab === "cross") calcCross2();
+  if (tab === "blood") calcBlood1();
+  if (tab === "epi") calcEpi();
+  if (tab === "traits") calcTrait();
+}
+
+/* ==================== 1.1 DNA / RNA SOLVER ==================== */
+const DNA_IDS = ["dnaA","dnaT","dnaG","dnaS","dnaAp","dnaTp","dnaGp","dnaSp","dnaN","dnaN2","dnaL","dnaM","dnaV","dnaF","dnaRna","dnaCod","dnaAk","dnaPep","dnaPm","dnaH2o"];
+
+function clearDNA() {
+  DNA_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    el.value = "";
+    el.classList.remove("solved");
+  });
+  document.getElementById("dnaRatio").value = "";
+  document.getElementById("dnaOut").innerHTML = "";
+}
+
+function sampleDNA() {
+  clearDNA();
+  document.getElementById("dnaA").value = 300;
+  document.getElementById("dnaG").value = 200;
+  calcDNA();
+}
+
+function calcDNA() {
+  let A = numVal("dnaA"), T = numVal("dnaT"), G = numVal("dnaG"), S = numVal("dnaS");
+  let Ap = numVal("dnaAp"), Tp = numVal("dnaTp"), Gp = numVal("dnaGp"), Sp = numVal("dnaSp");
+  let N = numVal("dnaN"), N2 = numVal("dnaN2"), L = numVal("dnaL"), M = numVal("dnaM");
+  let V = numVal("dnaV"), F = numVal("dnaF"), rna = numVal("dnaRna"), cod = numVal("dnaCod");
+  let ak = numVal("dnaAk"), pep = numVal("dnaPep"), pm = numVal("dnaPm"), h2o = numVal("dnaH2o");
+  const ratio = numVal("dnaRatio");
+  const akMass = numVal("dnaAkMass") || 110;
+
+  if (A === null && T !== null) A = T;
+  if (T === null && A !== null) T = A;
+  if (G === null && S !== null) G = S;
+  if (S === null && G !== null) S = G;
+
+  if (Ap === null && Tp !== null) Ap = Tp;
+  if (Tp === null && Ap !== null) Tp = Ap;
+  if (Gp === null && Sp !== null) Gp = Sp;
+  if (Sp === null && Gp !== null) Sp = Gp;
+
+  if (Ap !== null && Gp === null) Gp = 50 - Ap;
+  if (Gp !== null && Ap === null) Ap = 50 - Gp;
+
+  if (N === null) {
+    if (A !== null && G !== null) N = 2 * (A + G);
+    else if (N2 !== null) N = N2 * 2;
+    else if (L !== null) N = Math.round((L / 0.34) * 2);
+    else if (M !== null) N = Math.round(M / 345);
+    else if (F !== null) N = F + 2;
+    else if (rna !== null) N = rna * 2;
+    else if (cod !== null) N = cod * 6;
+    else if (ak !== null) N = ak * 6;
+    else if (pep !== null) N = (pep + 1) * 6;
+    else if (h2o !== null) N = (h2o + 1) * 6;
+    else if (pm !== null) N = Math.round(pm / akMass) * 6;
+    else if (V !== null && A !== null) N = V - A;
+    else if (V !== null && G !== null) N = V - G;
+    else if (A !== null && Ap !== null && Ap > 0) N = Math.round((A * 100) / Ap);
+    else if (G !== null && Gp !== null && Gp > 0) N = Math.round((G * 100) / Gp);
+    else if (V !== null && Ap !== null) N = Math.round(V / (1 + (50 - Ap) / 100));
+    else if (V !== null && Gp !== null) N = Math.round(V / (1 + Gp / 100));
+  }
+
+  if (N !== null) {
+    if (A !== null && G === null) G = (N / 2) - A;
+    if (G !== null && A === null) A = (N / 2) - G;
+    if (A === null && G === null) {
+      if (V !== null) { G = V - N; A = (N / 2) - G; }
+      else if (Ap !== null) { A = Math.round((N * Ap) / 100); G = (N / 2) - A; }
+      else if (Gp !== null) { G = Math.round((N * Gp) / 100); A = (N / 2) - G; }
+      else if (ratio !== null && ratio > 0) {
+        G = Math.round((N / 2) / (ratio + 1));
+        A = (N / 2) - G;
+      }
+    }
+  }
+
+  if (A === null || G === null || N === null || N <= 0) {
+    document.getElementById("dnaOut").innerHTML = `<div class="alert-err">⚠️ Yetarli ma’lumot kiritilmadi. Masalan: <strong>A</strong> va <strong>G</strong> ni, yoki <strong>Jami nukleotid (N)</strong> va <strong>A%</strong> ni kiriting.</div>`;
+    return;
+  }
+
+  T = A; S = G; N = 2 * (A + G); N2 = N / 2;
+  Ap = +((A / N) * 100).toFixed(2); Tp = Ap;
+  Gp = +((G / N) * 100).toFixed(2); Sp = Gp;
+  L = +((N2 * 0.34)).toFixed(2);
+  M = N * 345;
+  V = 2 * A + 3 * G;
+  F = N - 2;
+  rna = N2;
+  cod = +(rna / 3).toFixed(2);
+  ak = Math.floor(rna / 3);
+  pep = Math.max(0, ak - 1);
+  pm = ak * akMass;
+  h2o = pep;
+
+  const vals = {
+    dnaA:A, dnaT:T, dnaG:G, dnaS:S, dnaAp:Ap, dnaTp:Tp, dnaGp:Gp, dnaSp:Sp,
+    dnaN:N, dnaN2:N2, dnaL:L, dnaM:M, dnaV:V, dnaF:F, dnaRna:rna, dnaCod:cod, dnaAk:ak, dnaPep:pep, dnaPm:pm, dnaH2o:h2o
+  };
+  Object.entries(vals).forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (el.value === "") el.classList.add("solved");
+    el.value = v;
+  });
+
+  document.getElementById("dnaOut").innerHTML = `
+    <div class="step-box">
+      <strong>✅ Yechim formulalari:</strong><br>
+      • Chargaff: A = T = <strong>${A}</strong> (${Ap}%), G = S = <strong>${G}</strong> (${Gp}%)<br>
+      • Jami nukleotid: N = 2×(${A}+${G}) = <strong>${N}</strong> | Uzunlik: L = ${N2} × 0.34 = <strong>${L} nm</strong><br>
+      • Vodorod bog‘lari: V = 2(${A}) + 3(${G}) = <strong>${V}</strong> | Fosfodiefir: F = ${N} − 2 = <strong>${F}</strong><br>
+      • Oqsil: i-RNK = ${rna} nukl. → <strong>${ak} AK</strong> (${pm.toLocaleString()} Da), peptid bog‘ = <strong>${pep}</strong>
+    </div>
+  `;
+}
+
+/* ==================== 1.2 ECOLOGICAL PYRAMID ==================== */
+function calcEco() {
+  const levels = parseInt(document.getElementById("ecoLevels").value);
+  let kIdx = parseInt(document.getElementById("ecoKnownIdx").value);
+  if (kIdx > levels) kIdx = levels;
+  const val = numVal("ecoVal");
+  const unit = document.getElementById("ecoUnit").value;
+  const water = numVal("ecoWater");
+  const dens = numVal("ecoDensity") || 200;
+  if (val === null || val <= 0) return;
+
+  const names = ["1. Produsent (O‘simlik)", "2. I konsument (O‘txo‘r)", "3. II konsument (Yirtqich)", "4. III konsument", "5. IV konsument", "6. V konsument"];
+  const arr = [];
+  for (let i = 1; i <= levels; i++) {
+    const diff = kIdx - i;
+    const v = val * Math.pow(10, diff);
+    arr.push({ idx: i, name: names[i - 1], val: v });
+  }
+  const prodVal = arr[0].val;
+  const dryMass = water !== null ? prodVal * ((100 - water) / 100) : null;
+  const areaM2 = unit === "kg" ? (prodVal * 1000) / dens : null;
+
+  let svg = `<svg viewBox="0 0 320 ${levels * 34 + 10}" style="width:100%;max-height:210px;">`;
+  arr.slice().reverse().forEach((item, idx) => {
+    const revIdx = levels - idx;
+    const w = 70 + (revIdx / levels) * 230;
+    const x = (320 - w) / 2;
+    const y = idx * 33 + 5;
+    const col = item.idx === kIdx ? "#f97316" : "#0f766e";
+    svg += `<rect x="${x}" y="${y}" width="${w}" height="28" rx="7" fill="${col}" opacity="${0.55 + (revIdx/levels)*0.45}"/>`;
+    svg += `<text x="160" y="${y + 18}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">${item.name}: ${item.val.toLocaleString()} ${unit}</text>`;
+  });
+  svg += `</svg>`;
+
+  document.getElementById("ecoOut").innerHTML = `
+    <div class="box-panel">${svg}</div>
+    <div class="step-box">
+      <strong>📊 Natijalar:</strong><br>
+      • Produsent (1-bo‘g‘in): <strong>${prodVal.toLocaleString()} ${unit}</strong><br>
+      ${dryMass !== null ? `• Quruq biomassa (${100 - water}%): <strong>${dryMass.toLocaleString()} kg</strong><br>` : ""}
+      ${areaM2 !== null ? `• Zarur maydon (${dens} g/m²): <strong>${areaM2.toLocaleString()} m²</strong> (${+(areaM2 / 10000).toFixed(4)} ga)` : ""}
+    </div>
+  `;
+}
+
+/* ==================== 1.3 MITOSIS / MEIOSIS ==================== */
+function calcMit() {
+  const n2 = numVal("mit2n") || 46;
+  const c2 = numVal("mit2c") || n2;
+  const n = n2 / 2;
+  const c = c2 / 2;
+  const type = document.getElementById("mitType").value;
+
+  const diagram = type === "mitoz"
+    ? `<svg viewBox="0 0 320 68" style="width:100%;max-height:72px;">
+        <circle cx="48" cy="34" r="24" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+        <text x="48" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">${n2}n ${c2}c</text>
+        <path d="M80 34h26" stroke="#10b981" stroke-width="2.5"/>
+        <rect x="112" y="10" width="84" height="48" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="154" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">S / Metafaza</text>
+        <text x="154" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">${n2}n ${c2*2}c</text>
+        <path d="M202 34h26" stroke="#10b981" stroke-width="2.5"/>
+        <circle cx="262" cy="20" r="15" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+        <text x="262" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">${n2}n ${c2}c</text>
+        <circle cx="262" cy="50" r="15" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+        <text x="262" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">${n2}n ${c2}c</text>
+      </svg>`
+    : `<svg viewBox="0 0 320 68" style="width:100%;max-height:72px;">
+        <circle cx="42" cy="34" r="22" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+        <text x="42" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${n2}n ${c2*2}c</text>
+        <path d="M70 34h24" stroke="#10b981" stroke-width="2"/>
+        <circle cx="132" cy="20" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="132" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#075985">${n}n ${c2}c</text>
+        <circle cx="132" cy="50" r="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="132" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#075985">${n}n ${c2}c</text>
+        <path d="M154 34h24" stroke="#10b981" stroke-width="2"/>
+        <circle cx="215" cy="18" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <circle cx="250" cy="18" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <circle cx="215" cy="50" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <circle cx="250" cy="50" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <text x="292" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">4×(${n}n ${c}c)</text>
+      </svg>`;
+
+  const rows = type === "mitoz" ? [
+    ["Interfaza (G₁)", `${n2} (2n)`, `${c2} (2c)`, "Hujayra o‘sadi, xromosomalar 1 xromatidali"],
+    ["Interfaza (S/G₂)", `${n2} (2n)`, `${c2*2} (4c)`, "DNK ikki hissa ortadi (replikatsiya)"],
+    ["Profaza", `${n2} (2n)`, `${c2*2} (4c)`, "Xromosomalar spirallashadi, yadro qobig‘i eriydi"],
+    ["Metafaza", `${n2} (2n)`, `${c2*2} (4c)`, "Xromosomalar ekvator tekisligida tiziladi"],
+    ["Anafaza", `${n2*2} (4n)`, `${c2*2} (4c)`, "Xromatidalar mustaqil xromosomaga aylanib qutblarga tortiladi"],
+    ["Telofaza (2 hujayra)", `${n2} (2n)`, `${c2} (2c)`, "2 ta diploid (2n 2c) qiz hujayra hosil bo‘ladi"]
+  ] : [
+    ["Interfaza (S oxiri)", `${n2} (2n)`, `${c2*2} (4c)`, "DNK 2 barobar ortgan"],
+    ["Profaza I", `${n2} (2n)`, `${c2*2} (4c)`, "Konyugatsiya va krossingover sodir bo‘ladi"],
+    ["Metafaza I", `${n2} (2n)`, `${c2*2} (4c)`, "Bivalentlar ekvatorda joylashadi"],
+    ["Anafaza I", `${n2} (2n)`, `${c2*2} (4c)`, "Gomologik xromosomalar qutblarga ajraladi"],
+    ["Telofaza I (2 hujayra)", `${n} (1n)`, `${c2} (2c)`, "2 ta gaploid (1n 2c) hujayra hosil bo‘ladi"],
+    ["Anafaza II", `${n2} (2n)`, `${c2} (2c)`, "Xromatidalar qutblarga tortiladi"],
+    ["Telofaza II (4 gameta)", `${n} (1n)`, `${c} (1c)`, "4 ta gaploid (1n 1c) gameta hosil bo‘ladi"]
+  ];
+
+  document.getElementById("mitOut").innerHTML = `
+    <div class="box-panel">${diagram}</div>
+    <div class="tbl-wrap"><table class="bio-tbl">
+      <thead><tr><th>Faza</th><th>Xromosoma</th><th>DNK</th><th>Jarayon</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:left;font-size:11.5px;">${r[3]}</td></tr>`).join("")}</tbody>
+    </table></div>
+  `;
+}
+
+/* ==================== 1.4 ENERGY METABOLISM ==================== */
+function setEngMode(m) {
+  document.getElementById("engModeSys").classList.toggle("active", m === "sys");
+  document.getElementById("engModeSimple").classList.toggle("active", m === "simple");
+  document.getElementById("engSysPane").classList.toggle("hidden", m !== "sys");
+  document.getElementById("engSimplePane").classList.toggle("hidden", m !== "simple");
+  document.getElementById("engOut").innerHTML = "";
+}
+function clearEngSys() {
+  ["e_gl_mol","e_gl_g","e_atf","e_tot_kj","e_heat","e_atf_kj","e_lac","e_o2","e_co2"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("engOut").innerHTML = "";
+}
+function sampleEngSys() {
+  clearEngSys();
+  document.getElementById("e_gl_mol").value = 5;
+  document.getElementById("e_atf").value = 118;
+  calcEngSys();
+}
+function calcEngSys() {
+  const eqs = [];
+  const glMol = numVal("e_gl_mol"); if (glMol !== null) eqs.push([1, 1, glMol, "x + y = " + glMol + " (jami glyukoza mol)"]);
+  const glG = numVal("e_gl_g"); if (glG !== null) eqs.push([1, 1, glG / 180, "x + y = " + +(glG/180).toFixed(4) + " (" + glG + "g / 180)"]);
+  const atf = numVal("e_atf"); if (atf !== null) eqs.push([2, 38, atf, "2x + 38y = " + atf + " (jami ATF)"]);
+  const totKj = numVal("e_tot_kj"); if (totKj !== null) eqs.push([200, 2800, totKj, "200x + 2800y = " + totKj + " (jami kJ)"]);
+  const heat = numVal("e_heat"); if (heat !== null) eqs.push([120, 1280, heat, "120x + 1280y = " + heat + " (issiqlik kJ)"]);
+  const atfKj = numVal("e_atf_kj"); if (atfKj !== null) eqs.push([80, 1520, atfKj, "80x + 1520y = " + atfKj + " (ATF kJ)"]);
+  const lac = numVal("e_lac"); if (lac !== null) eqs.push([2, 0, lac, "2x = " + lac + " (sut kislota mol)"]);
+  const o2 = numVal("e_o2"); if (o2 !== null) eqs.push([0, 6, o2, "6y = " + o2 + " (O₂ mol)"]);
+  const co2 = numVal("e_co2"); if (co2 !== null) eqs.push([0, 134.4, co2, "134.4y = " + co2 + " (CO₂ litr)"]);
+
+  if (eqs.length < 2) {
+    document.getElementById("engOut").innerHTML = `<div class="alert-err">⚠️ Iltimos, 9 ta ko‘rsatkichdan <strong>kamida 2 tasini</strong> kiriting!</div>`;
+    return;
+  }
+  const [a1, b1, c1, s1] = eqs[0];
+  const [a2, b2, c2, s2] = eqs[1];
+  const det = a1 * b2 - a2 * b1;
+  if (Math.abs(det) < 1e-9) {
+    document.getElementById("engOut").innerHTML = `<div class="alert-err">⚠️ Tanlangan 2 ta ko‘rsatkich bir-biriga bog‘liq (masalan, ATF mol va ATF kJ). Boshqa juftlik kiriting.</div>`;
+    return;
+  }
+  const x = +((c1 * b2 - c2 * b1) / det).toFixed(4);
+  const y = +((a1 * c2 - a2 * c1) / det).toFixed(4);
+
+  if (x < -1e-6 || y < -1e-6) {
+    document.getElementById("engOut").innerHTML = `<div class="alert-err">⚠️ Kiritilgan qiymatlar biologik jihatdan mos kelmadi (manfiy natija: x=${x}, y=${y}).</div>`;
+    return;
+  }
+
+  const totGl = +(x + y).toFixed(4);
+  const totAtf = +(2 * x + 38 * y).toFixed(2);
+  const totE = +(200 * x + 2800 * y).toFixed(2);
+  const totHeat = +(120 * x + 1280 * y).toFixed(2);
+  const totO2 = +(6 * y).toFixed(2);
+  const totCo2L = +(134.4 * y).toFixed(2);
+
+  document.getElementById("engOut").innerHTML = `
+    <div class="step-box">
+      <strong>📐 Tuzilgan tenglamalar sistemasi:</strong><br>
+      1) ${s1}<br>
+      2) ${s2}<br>
+      <hr style="border:none;border-top:1px solid #a7f3d0;margin:6px 0;">
+      • <strong>Chala parchalangan (x):</strong> ${x} mol (${+(x*180).toFixed(2)} g)<br>
+      • <strong>To‘liq parchalangan (y):</strong> ${y} mol (${+(y*180).toFixed(2)} g)<br>
+      • <strong>Jami glyukoza:</strong> ${totGl} mol (${+(totGl*180).toFixed(2)} g)<br>
+      • <strong>Jami ATF:</strong> ${totAtf} mol (${+(totAtf*40).toFixed(2)} kJ) | <strong>Issiqlik:</strong> ${totHeat} kJ<br>
+      • <strong>Jami energiya:</strong> ${totE} kJ | <strong>O₂:</strong> ${totO2} mol (${+(totO2*22.4).toFixed(2)} L) | <strong>CO₂:</strong> ${totCo2L} L
+    </div>
+  `;
+}
+
+function calcEngSimple() {
+  const t = document.getElementById("engSimpleType").value;
+  const g = numVal("engSimpleGl") || 0;
+  const map = {
+    full: { atf: 38, tot: 2800, heat: 1280, o2: 6, co2: 6 },
+    gly:  { atf: 2,  tot: 200,  heat: 120,  o2: 0, co2: 0 },
+    aero: { atf: 36, tot: 2600, heat: 1160, o2: 6, co2: 6 }
+  }[t];
+  document.getElementById("engOut").innerHTML = `
+    <div class="step-box">
+      <strong>⚡ ${g} mol (${g*180} g) glyukoza natijasi:</strong><br>
+      • Hosil bo‘lgan ATF: <strong>${g * map.atf} mol</strong> (${g * map.atf * 40} kJ)<br>
+      • Ajralgan issiqlik: <strong>${g * map.heat} kJ</strong> | Jami energiya: <strong>${g * map.tot} kJ</strong><br>
+      • Sarflangan O₂: <strong>${g * map.o2} mol</strong> (${+(g * map.o2 * 22.4).toFixed(2)} L) | CO₂: <strong>${+(g * map.co2 * 22.4).toFixed(2)} L</strong>
+    </div>
+  `;
+}
+
+/* ==================== 1.5 PHOTOSYNTHESIS ==================== */
+function calcPho() {
+  const t = document.getElementById("phoType").value;
+  const v = numVal("phoVal") || 0;
+  const hr = numVal("phoTime") || 1;
+  const rate = numVal("phoRate") || 1;
+  let glMol = 0;
+  if (t === "gl_g") glMol = v / 180;
+  else if (t === "gl_mol") glMol = v;
+  else if (t === "co2_l") glMol = (v / 22.4) / 6;
+  else if (t === "o2_l") glMol = (v / 22.4) / 6;
+  else if (t === "area_time") glMol = (v * hr * rate) / 180;
+
+  const glG = +(glMol * 180).toFixed(2);
+  const co2Mol = +(glMol * 6).toFixed(3);
+  const co2L = +(co2Mol * 22.4).toFixed(2);
+  const o2L = co2L;
+  const h2oMol = +(glMol * 12).toFixed(2);
+  const atf = +(glMol * 18).toFixed(1);
+  const nadph = +(glMol * 12).toFixed(1);
+
+  document.getElementById("phoOut").innerHTML = `
+    <div class="step-box">
+      <strong>🌿 Fotosintez ko‘rsatkichlari:</strong><br>
+      • Sintezlangan glyukoza: <strong>${glG} g</strong> (${+glMol.toFixed(4)} mol)<br>
+      • Yutilgan CO₂: <strong>${co2L} L</strong> (${co2Mol} mol)<br>
+      • Ajralgan O₂: <strong>${o2L} L</strong> (${co2Mol} mol) | Fotoliz H₂O: <strong>${h2oMol} mol</strong><br>
+      • Yorug‘lik bosqichi: <strong>${atf} mol ATF</strong> va <strong>${nadph} mol NADPH·H⁺</strong>
+    </div>
+  `;
+}
+
+/* ==================== 2.1 UNIVERSAL PUNNETT (UNIQUE GAMETES + SEX CHROMOSOMES) ==================== */
+function getUniqueGametes(pairs) {
+  let res = [""];
+  pairs.forEach(p => {
+    const next = [];
+    const uniq = [...new Set([p[0], p[1]])];
+    res.forEach(pref => {
+      uniq.forEach(al => next.push(pref + al));
+    });
+    res = next;
+  });
+  return [...new Set(res)];
+}
+
+function formatZygote(g1, g2) {
+  let out = "";
+  for (let i = 0; i < g1.length; i++) {
+    const a = g1[i], b = g2[i];
+    if (a === b) out += a + b;
+    else out += (a === a.toUpperCase() ? a + b : b + a);
+  }
+  return out;
+}
+
+const SUP_MAP = { H: "ᴴ", h: "ʰ", A: "ᴬ", a: "ᵃ", B: "ᴮ", b: "ᵇ", D: "ᴰ", d: "ᵈ", W: "ᵂ", w: "ʷ", R: "ᴿ", r: "ʳ", G: "ᴳ", g: "ᵍ", N: "ᴺ", n: "ⁿ" };
+const SUP_REV = Object.fromEntries(Object.entries(SUP_MAP).map(([k, v]) => [v, k]));
+
+function parseSexChromosomes(raw) {
+  const s = (raw || "").replace(/\s+/g, "").replace(/\^/g, "");
+  if (!s) return null;
+  const alleles = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i].toUpperCase();
+    if (ch !== "X" && ch !== "Y" && ch !== "Z" && ch !== "W") return null;
+    let al = ch;
+    if (i + 1 < s.length) {
+      const nxt = s[i + 1];
+      if (SUP_REV[nxt]) {
+        al += nxt;
+        i += 2;
+        alleles.push(al);
+        continue;
+      } else if (SUP_MAP[nxt] && nxt.toUpperCase() !== "X" && nxt.toUpperCase() !== "Y" && nxt.toUpperCase() !== "Z" && nxt.toUpperCase() !== "W") {
+        al += SUP_MAP[nxt];
+        i += 2;
+        alleles.push(al);
+        continue;
+      }
+    }
+    alleles.push(al);
+    i += 1;
+  }
+  return alleles.length === 2 ? alleles : null;
+}
+
+function combineSexAlleles(a1, a2) {
+  const c1 = a1[0], c2 = a2[0];
+  let pair = [a1, a2];
+  if (c1 === "Y" || (c1 === "W" && c2 === "Z")) {
+    pair = [a2, a1];
+  } else if (c1 === c2 && a1 !== a2) {
+    const sup1 = a1.slice(1), sup2 = a2.slice(1);
+    const r1 = SUP_REV[sup1] || sup1, r2 = SUP_REV[sup2] || sup2;
+    if (r2 && r2 === r2.toUpperCase() && (!r1 || r1 === r1.toLowerCase())) {
+      pair = [a2, a1];
+    }
+  }
+  const gen = pair[0] + pair[1];
+  const isMale = gen.includes("Y") || (gen.includes("Z") && gen.includes("W"));
+  return { gen, sexIcon: isMale ? "♂" : "♀" };
+}
+
+function calcPunnett() {
+  const momRaw = (document.getElementById("punMom").value || "").replace(/\s+/g, "");
+  const dadRaw = (document.getElementById("punDad").value || "").replace(/\s+/g, "");
+  const sexMomRaw = (document.getElementById("punSexMom").value || "").trim();
+  const sexDadRaw = (document.getElementById("punSexDad").value || "").trim();
+  const hasSex = sexMomRaw !== "" || sexDadRaw !== "";
+  const totN = numVal("punN");
+  const flt = document.getElementById("punFilter").value;
+
+  let mSexAlleles = null, dSexAlleles = null;
+  if (hasSex) {
+    mSexAlleles = parseSexChromosomes(sexMomRaw);
+    dSexAlleles = parseSexChromosomes(sexDadRaw);
+    if (!mSexAlleles || !dSexAlleles) {
+      document.getElementById("punTableOut").innerHTML = `<div class="alert-err">⚠️ Ikkala ota-ona jinsiy xromosomasini ham to‘g‘ri kiriting (masalan: ♀ <strong>XX</strong> yoki <strong>XᴴXʰ</strong>, ♂ <strong>XY</strong> yoki <strong>XʰY</strong>) yoki ikkalasini ham bo‘sh qoldiring.</div>`;
+      document.getElementById("punStats").innerHTML = "";
+      return;
+    }
+  }
+
+  const autoEmpty = momRaw === "" && dadRaw === "";
+  if (autoEmpty && !hasSex) {
+    document.getElementById("punTableOut").innerHTML = `<div class="alert-err">⚠️ Autosoma genotiplarini (masalan: <strong>Aa</strong>, <strong>AaBb</strong>) yoki jinsiy xromosomalarni kiriting.</div>`;
+    document.getElementById("punStats").innerHTML = "";
+    return;
+  }
+
+  if (!autoEmpty && (momRaw.length < 2 || momRaw.length !== dadRaw.length || momRaw.length % 2 !== 0 || momRaw.length > 6)) {
+    document.getElementById("punTableOut").innerHTML = `<div class="alert-err">⚠️ Autosoma genotiplarini to‘g‘ri kiriting (masalan: <strong>Aa</strong>, <strong>AaBb</strong> yoki <strong>AaBbCc</strong>).</div>`;
+    document.getElementById("punStats").innerHTML = "";
+    return;
+  }
+
+  let autoMg = [""], autoDg = [""];
+  if (!autoEmpty) {
+    const mPairs = [], dPairs = [];
+    for (let i = 0; i < momRaw.length; i += 2) {
+      mPairs.push([momRaw[i], momRaw[i + 1]]);
+      dPairs.push([dadRaw[i], dadRaw[i + 1]]);
+    }
+    autoMg = getUniqueGametes(mPairs);
+    autoDg = getUniqueGametes(dPairs);
+  }
+
+  const mSexUniq = hasSex ? [...new Set(mSexAlleles)] : [""];
+  const dSexUniq = hasSex ? [...new Set(dSexAlleles)] : [""];
+
+  const mgObjs = [], dgObjs = [];
+  autoMg.forEach(ag => mSexUniq.forEach(sg => mgObjs.push({ auto: ag, sex: sg, label: ag + sg })));
+  autoDg.forEach(ag => dSexUniq.forEach(sg => dgObjs.push({ auto: ag, sex: sg, label: ag + sg })));
+
+  const total = mgObjs.length * dgObjs.length;
+  const counts = {};
+  const phenoCounts = {};
+  let matched = 0;
+
+  let tbl = `<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>♀ \\ ♂ (${mgObjs.length}×${dgObjs.length})</th>${dgObjs.map(g => `<th>${g.label}</th>`).join("")}</tr></thead><tbody>`;
+  mgObjs.forEach(g1 => {
+    tbl += `<tr><th style="background:#fff1f2;color:#be123c;">${g1.label}</th>`;
+    dgObjs.forEach(g2 => {
+      const zAuto = autoEmpty ? "" : formatZygote(g1.auto, g2.auto);
+      const sexObj = hasSex ? combineSexAlleles(g1.sex, g2.sex) : null;
+      const zFull = zAuto + (sexObj ? sexObj.gen : "");
+      counts[zFull] = (counts[zFull] || 0) + 1;
+
+      let phAuto = "";
+      if (!autoEmpty) {
+        for (let i = 0; i < zAuto.length; i += 2) {
+          const ch = zAuto[i];
+          phAuto += (ch === ch.toUpperCase()) ? `${ch}_` : `${ch}${ch}`;
+        }
+      }
+      const phFull = hasSex ? `${sexObj.sexIcon} ${phAuto ? phAuto + " " : ""}${sexObj.gen}` : phAuto;
+      phenoCounts[phFull] = (phenoCounts[phFull] || 0) + 1;
+
+      let isMatch = false;
+      if (!autoEmpty) {
+        if (flt === "DOM_ALL") {
+          isMatch = true;
+          for (let i = 0; i < zAuto.length; i += 2) if (zAuto[i] !== zAuto[i].toUpperCase()) isMatch = false;
+        } else if (flt === "REC_ALL") {
+          isMatch = zAuto === zAuto.toLowerCase();
+        } else if (flt === "HET_ALL") {
+          isMatch = true;
+          for (let i = 0; i < zAuto.length; i += 2) if (zAuto[i] === zAuto[i + 1]) isMatch = false;
+        } else if (flt === "HOM_DOM") {
+          isMatch = zAuto === zAuto.toUpperCase();
+        }
+      }
+      if (isMatch) matched++;
+
+      const sexSub = hasSex ? `<br><span style="font-size:10.5px;color:#0f766e;font-weight:700;">${sexObj.sexIcon}</span>` : "";
+      tbl += `<td class="${isMatch ? "hl-cell" : ""}"><strong>${zFull}</strong>${sexSub}</td>`;
+    });
+    tbl += `</tr>`;
+  });
+  tbl += `</tbody></table></div>`;
+  document.getElementById("punTableOut").innerHTML = tbl;
+
+  const ban = document.getElementById("punFilterBanner");
+  if (flt !== "ALL" && !autoEmpty) {
+    ban.classList.remove("hidden");
+    const cntTxt = totN ? ` — <strong>${Math.round((matched / total) * totN)} ta individ</strong>` : "";
+    ban.innerHTML = `🎯 Filtr natijasi: <strong>${matched} / ${total}</strong> (${+((matched / total) * 100).toFixed(2)}%)${cntTxt}`;
+  } else ban.classList.add("hidden");
+
+  document.getElementById("punStats").innerHTML = `
+    <div class="box-panel" style="margin:0; font-size:13px;">
+      <strong>Genotipik nisbat (${Object.keys(counts).length} xil):</strong><br>
+      ${Object.entries(counts).map(([k, v]) => `${v} <strong>${k}</strong> [${+((v / total) * 100).toFixed(1)}%${totN ? `, ${Math.round((v / total) * totN)} ta` : ""}]`).join(" : ")}
+      <hr style="border:none;border-top:1px solid #d9e6e1;margin:7px 0;">
+      <strong>Fenotipik nisbat (${Object.keys(phenoCounts).length} xil):</strong><br>
+      ${Object.entries(phenoCounts).map(([k, v]) => `${v} <strong>(${k})</strong> [${+((v / total) * 100).toFixed(1)}%${totN ? `, ${Math.round((v / total) * totN)} ta` : ""}]`).join(" : ")}
+    </div>
+  `;
+}
+
+/* ==================== 2.2 KROSSINGOVER (2 & 3 GENES + PRACTICE) ==================== */
+let crAction = "auto";
+let crPracticeData = null;
+
+function setCrossGenes(n) {
+  document.getElementById("crGene2Btn").classList.toggle("active", n === 2);
+  document.getElementById("crGene3Btn").classList.toggle("active", n === 3);
+  document.getElementById("cr2Pane").classList.toggle("hidden", n !== 2);
+  document.getElementById("cr3Pane").classList.toggle("hidden", n !== 3);
+  if (n === 2) calcCross2(); else calcCross3();
+}
+
+function setCrossAction(act) {
+  crAction = act;
+  document.getElementById("crModeAuto").classList.toggle("active", act === "auto");
+  document.getElementById("crModePrac").classList.toggle("active", act === "prac");
+  document.getElementById("crCheckBtn").classList.toggle("hidden", act !== "prac");
+  calcCross2();
+}
+
+function combineLinkedZygote(g1, g2) {
+  const domFirst = (a, b) => (a === b ? a + b : (a === a.toUpperCase() ? a + b : b + a));
+  const ph = domFirst(g1[0], g2[0]) + domFirst(g1[1], g2[1]);
+  return { top: g1, bot: g2, pheno: ph };
+}
+
+function calcCross2() {
+  const phase = document.getElementById("crPhase").value;
+  const cross = document.getElementById("crCrossType").value;
+  let pct = numVal("crPct");
+  const tot = numVal("crTot") || 1000;
+  const cCnt = numVal("crCrossCnt");
+  const rCnt = numVal("crRecCnt");
+
+  if (cCnt !== null && tot > 0) pct = +((cCnt / tot) * 100).toFixed(2);
+  else if (rCnt !== null && tot > 0) {
+    const share = rCnt / tot;
+    if (cross === "test") pct = phase === "cis" ? Math.max(0, (0.5 - share) * 200) : Math.min(50, share * 200);
+    else if (cross === "self_cis") pct = Math.max(0, (0.5 - Math.sqrt(share)) * 200);
+    else pct = Math.min(50, Math.sqrt(share) * 200);
+    pct = +pct.toFixed(2);
+  }
+  if (pct === null || pct < 0 || pct > 50) pct = 20;
+
+  const nonP = +((100 - pct) / 2).toFixed(2);
+  const crP = +(pct / 2).toFixed(2);
+
+  const momGam = phase === "cis"
+    ? [{ g: "AB", p: nonP, t: "Nokrossover" }, { g: "ab", p: nonP, t: "Nokrossover" }, { g: "Ab", p: crP, t: "Krossover" }, { g: "aB", p: crP, t: "Krossover" }]
+    : [{ g: "Ab", p: nonP, t: "Nokrossover" }, { g: "aB", p: nonP, t: "Nokrossover" }, { g: "AB", p: crP, t: "Krossover" }, { g: "ab", p: crP, t: "Krossover" }];
+
+  let dadGam = [];
+  if (cross === "test") dadGam = [{ g: "ab", p: 100, t: "Analizlovchi" }];
+  else if (cross === "self_cis") dadGam = [{ g: "AB", p: nonP }, { g: "ab", p: nonP }, { g: "Ab", p: crP }, { g: "aB", p: crP }];
+  else dadGam = [{ g: "Ab", p: nonP }, { g: "aB", p: nonP }, { g: "AB", p: crP }, { g: "ab", p: crP }];
+
+  crPracticeData = { momGam, dadGam, tot };
+  const isPrac = crAction === "prac";
+
+  let tbl = `<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>♀ \\ ♂</th>`;
+  dadGam.forEach((dg, ci) => {
+    tbl += isPrac
+      ? `<th>♂ Gameta ${ci+1}<br><input class="prac-inp" id="pd_g_${ci}" placeholder="ab"/><input class="prac-inp" id="pd_p_${ci}" placeholder="%"/></th>`
+      : `<th><strong>${dg.g}</strong><br><span style="font-size:11px;opacity:0.9;">${dg.p}%</span></th>`;
+  });
+  tbl += `</tr></thead><tbody>`;
+
+  const phenoSummary = {};
+  momGam.forEach((mg, ri) => {
+    tbl += `<tr>`;
+    tbl += isPrac
+      ? `<th style="background:#fff1f2;color:#be123c;">♀ Gameta ${ri+1}<br><input class="prac-inp" id="pm_g_${ri}" placeholder="AB"/><input class="prac-inp" id="pm_p_${ri}" placeholder="%"/></th>`
+      : `<th style="background:#fff1f2;color:#be123c;"><strong>${mg.g}</strong><br><span style="font-size:11px;">${mg.p}%</span></th>`;
+
+    dadGam.forEach((dg, ci) => {
+      const z = combineLinkedZygote(mg.g, dg.g);
+      const cellPct = +((mg.p * dg.p) / 100).toFixed(2);
+      const cellCnt = Math.round((cellPct / 100) * tot);
+      phenoSummary[z.pheno] = (phenoSummary[z.pheno] || 0) + cellPct;
+
+      if (isPrac) {
+        tbl += `<td>
+          <input class="prac-inp" id="pc_g_${ri}_${ci}" placeholder="AB/ab" />
+          <input class="prac-inp" id="pc_p_${ri}_${ci}" placeholder="%" />
+          <div id="pc_fb_${ri}_${ci}" style="font-size:10.5px;"></div>
+        </td>`;
+      } else {
+        tbl += `<td>${fracHTML(z.top, z.bot)}<br><span style="font-size:11px;color:#0f766e;font-weight:700;">${cellPct}%</span><br><span style="font-size:10.5px;color:#5b726a;">${cellCnt} ta</span></td>`;
+      }
+    });
+    tbl += `</tr>`;
+  });
+  tbl += `</tbody></table></div>`;
+
+  const parentStr = phase === "cis" ? fracHTML("AB", "ab") : fracHTML("Ab", "aB");
+  const dadStr = cross === "test" ? fracHTML("ab", "ab") : (cross === "self_cis" ? fracHTML("AB", "ab") : fracHTML("Ab", "aB"));
+
+  document.getElementById("cr2Out").innerHTML = `
+    <div class="box-panel" style="font-size:13px;">
+      <strong>Chatishtirish sxemasi:</strong> ♀ ${parentStr} × ♂ ${dadStr} | Masofa: <strong>${pct} cM (${pct}%)</strong><br>
+      <span style="color:#5b726a;">Nokrossover gametalar: <strong>${nonP}%</strong> tadan | Krossover gametalar: <strong>${crP}%</strong> tadan</span>
+    </div>
+    ${tbl}
+    <div id="crPracResult"></div>
+    ${!isPrac ? `<div class="step-box"><strong>Fenotipik nisbat (N = ${tot}):</strong><br>${Object.entries(phenoSummary).map(([k, v]) => `• <strong>${k}</strong>: ${+v.toFixed(2)}% (<strong>${Math.round((v/100)*tot)} ta</strong>)`).join("<br>")}</div>` : ""}
+  `;
+}
+
+function checkCrossPractice() {
+  if (!crPracticeData) return;
+  const { momGam, dadGam } = crPracticeData;
+  let totalFields = 0, correctFields = 0;
+
+  const normG = s => (s || "").replace(/\s+/g, "").replace(/\/\//g, "/");
+  const checkInp = (id, expected, isNum) => {
+    const el = document.getElementById(id);
+    if (!el) return true;
+    totalFields++;
+    const val = el.value.trim();
+    let ok = false;
+    if (isNum) {
+      const n = parseFloat(val);
+      ok = !isNaN(n) && Math.abs(n - expected) <= 0.25;
+    } else {
+      ok = normG(val) === expected;
+    }
+    el.classList.remove("prac-ok", "prac-bad");
+    el.classList.add(ok ? "prac-ok" : "prac-bad");
+    if (ok) correctFields++;
+    return ok;
+  };
+
+  momGam.forEach((mg, ri) => {
+    checkInp(`pm_g_${ri}`, mg.g, false);
+    checkInp(`pm_p_${ri}`, mg.p, true);
+  });
+  dadGam.forEach((dg, ci) => {
+    checkInp(`pd_g_${ci}`, dg.g, false);
+    checkInp(`pd_p_${ci}`, dg.p, true);
+  });
+  momGam.forEach((mg, ri) => {
+    dadGam.forEach((dg, ci) => {
+      const expPct = +((mg.p * dg.p) / 100).toFixed(2);
+      const okG = (() => {
+        const el = document.getElementById(`pc_g_${ri}_${ci}`);
+        totalFields++;
+        const v = normG(el.value);
+        const ok = v === `${mg.g}/${dg.g}` || v === `${dg.g}/${mg.g}`;
+        el.classList.remove("prac-ok", "prac-bad");
+        el.classList.add(ok ? "prac-ok" : "prac-bad");
+        if (ok) correctFields++;
+        return ok;
+      })();
+      const okP = checkInp(`pc_p_${ri}_${ci}`, expPct, true);
+      const fb = document.getElementById(`pc_fb_${ri}_${ci}`);
+      fb.innerHTML = (okG && okP) ? "✅" : `<span style="color:#b91c1c;">${mg.g}/${dg.g} (${expPct}%)</span>`;
+    });
+  });
+
+  document.getElementById("crPracResult").innerHTML = `
+    <div class="step-box"><strong>📊 Tekshiruv natijasi:</strong> ${correctFields} / ${totalFields} ta katak to‘g‘ri (${Math.round((correctFields/totalFields)*100)}%)</div>
+  `;
+}
+
+function setCross3Sub(sub) {
+  document.getElementById("cr3SubDist").classList.toggle("active", sub === "dist");
+  document.getElementById("cr3SubCounts").classList.toggle("active", sub === "counts");
+  document.getElementById("cr3DistForm").classList.toggle("hidden", sub !== "dist");
+  document.getElementById("cr3CountsForm").classList.toggle("hidden", sub !== "counts");
+  calcCross3();
+}
+
+function calcCross3() {
+  const isCounts = !document.getElementById("cr3CountsForm").classList.contains("hidden");
+  let ab = 0, bc = 0, ac = 0, I = 0, tot = 1000, rows = [];
+
+  if (!isCounts) {
+    ab = numVal("c3_ab") || 10;
+    bc = numVal("c3_bc") || 20;
+    I = numVal("c3_int") || 0;
+    tot = numVal("c3_tot") || 1000;
+    const obsDCO = (ab / 100) * (bc / 100) * (1 - I / 100) * 100;
+    const sco1 = +(ab - obsDCO).toFixed(2);
+    const sco2 = +(bc - obsDCO).toFixed(2);
+    const dco = +obsDCO.toFixed(2);
+    const par = +(100 - sco1 - sco2 - dco).toFixed(2);
+    ac = +(sco1 + sco2 + 2 * dco).toFixed(2);
+
+    rows = [
+      ["Nokrossover (Parental)", "ABC / abc, abc / abc", par, Math.round((par/100)*tot)],
+      ["I krossingover (A–B)", "Abc / abc, aBC / abc", sco1, Math.round((sco1/100)*tot)],
+      ["II krossingover (B–C)", "ABc / abc, abC / abc", sco2, Math.round((sco2/100)*tot)],
+      ["Qo‘sh krossingover (DCO)", "AbC / abc, aBc / abc", dco, Math.round((dco/100)*tot)]
+    ];
+  } else {
+    const nABC = numVal("s_ABC") || 0, nabc = numVal("s_abc") || 0;
+    const nAbc = numVal("s_Abc") || 0, naBC = numVal("s_aBC") || 0;
+    const nABc = numVal("s_ABc") || 0, nabC = numVal("s_abC") || 0;
+    const nAbC = numVal("s_AbC") || 0, naBc = numVal("s_aBc") || 0;
+    tot = nABC + nabc + nAbc + naBC + nABc + nabC + nAbC + naBc;
+    if (tot <= 0) {
+      document.getElementById("cr3Out").innerHTML = `<div class="alert-err">⚠️ Avlodlar sonini kiriting.</div>`;
+      return;
+    }
+    const parN = nABC + nabc;
+    const sco1N = nAbc + naBC;
+    const sco2N = nABc + nabC;
+    const dcoN = nAbC + naBc;
+
+    ab = +(((sco1N + dcoN) / tot) * 100).toFixed(2);
+    bc = +(((sco2N + dcoN) / tot) * 100).toFixed(2);
+    ac = +(((sco1N + sco2N + 2 * dcoN) / tot) * 100).toFixed(2);
+    const expDCO = (ab / 100) * (bc / 100);
+    const obsDCO = dcoN / tot;
+    I = expDCO > 0 ? +((1 - obsDCO / expDCO) * 100).toFixed(1) : 0;
+
+    rows = [
+      ["Nokrossover (Parental)", "ABC / abc, abc / abc", +((parN/tot)*100).toFixed(2), parN],
+      ["I krossingover (A–B)", "Abc / abc, aBC / abc", +((sco1N/tot)*100).toFixed(2), sco1N],
+      ["II krossingover (B–C)", "ABc / abc, abC / abc", +((sco2N/tot)*100).toFixed(2), sco2N],
+      ["Qo‘sh krossingover (DCO)", "AbC / abc, aBc / abc", +((dcoN/tot)*100).toFixed(2), dcoN]
+    ];
+  }
+
+  const wAB = Math.max(45, Math.min(130, ab * 4));
+  const wBC = Math.max(45, Math.min(130, bc * 4));
+  const xA = 40, xB = xA + wAB, xC = xB + wBC;
+
+  const mapSvg = `
+    <svg viewBox="0 0 320 68" style="width:100%;max-height:74px;">
+      <line x1="${xA}" y1="34" x2="${xC}" y2="34" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${xA}" cy="34" r="6" fill="#f97316"/><text x="${xA}" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#132a23">A</text>
+      <circle cx="${xB}" cy="34" r="6" fill="#7c3aed"/><text x="${xB}" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#7c3aed">B</text>
+      <circle cx="${xC}" cy="34" r="6" fill="#f97316"/><text x="${xC}" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#132a23">C</text>
+      <text x="${(xA+xB)/2}" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">${ab} cM</text>
+      <text x="${(xB+xC)/2}" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">${bc} cM</text>
+    </svg>
+  `;
+
+  document.getElementById("cr3Out").innerHTML = `
+    <div class="box-panel">
+      <strong>🧬 Xromosoma xaritasi (Genlar tartibi: A — B — C):</strong>
+      ${mapSvg}
+      <div style="font-size:12.5px;color:#365047;">
+        • A–B: <strong>${ab} cM</strong> | B–C: <strong>${bc} cM</strong> | A–C yig‘indi: <strong>${ac} cM</strong> | Interferensiya (I): <strong>${I}%</strong>
+      </div>
+    </div>
+    <div class="tbl-wrap"><table class="bio-tbl">
+      <thead><tr><th>Sinf turi</th><th>Genotiplar</th><th>Ulushi</th><th>Soni (N=${tot})</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td style="font-family:monospace;">${r[1]}</td><td>${r[2]}%</td><td><strong>${r[3]}</strong></td></tr>`).join("")}</tbody>
+    </table></div>
+  `;
+}
+
+/* ==================== 2.3 QON GURUHLARI (UNIQUE GAMETES) ==================== */
+function setBloodTab(tab) {
+  document.getElementById("blTab1").classList.toggle("active", tab === 1);
+  document.getElementById("blTab2").classList.toggle("active", tab === 2);
+  document.getElementById("blPane1").classList.toggle("hidden", tab !== 1);
+  document.getElementById("blPane2").classList.toggle("hidden", tab !== 2);
+  if (tab === 1) calcBlood1(); else calcBlood2();
+}
+
+function getAboGametes(abo) {
+  if (abo === "ii") return ["i⁰"];
+  if (abo === "IAIA") return ["Iᴬ"];
+  if (abo === "IBIB") return ["Iᴮ"];
+  if (abo === "IAi") return ["Iᴬ", "i⁰"];
+  if (abo === "IBi") return ["Iᴮ", "i⁰"];
+  return ["Iᴬ", "Iᴮ"];
+}
+
+function getRhGametes(rh) {
+  if (rh === "DD") return ["D"];
+  if (rh === "dd") return ["d"];
+  return ["D", "d"];
+}
+
+function combineBloodZygote(a1, r1, a2, r2) {
+  const pair = [a1, a2];
+  let aboGen = "", aboPheno = "";
+  if (pair.includes("Iᴬ") && pair.includes("Iᴮ")) { aboGen = "IᴬIᴮ"; aboPheno = "IV (AB)"; }
+  else if (pair.includes("Iᴬ")) { aboGen = pair.every(x => x === "Iᴬ") ? "IᴬIᴬ" : "Iᴬi⁰"; aboPheno = "II (A)"; }
+  else if (pair.includes("Iᴮ")) { aboGen = pair.every(x => x === "Iᴮ") ? "IᴮIᴮ" : "Iᴮi⁰"; aboPheno = "III (B)"; }
+  else { aboGen = "i⁰i⁰"; aboPheno = "I (0)"; }
+
+  const rhGen = (r1 === r2) ? r1 + r2 : "Dd";
+  const rhPheno = rhGen.includes("D") ? "Rh⁺" : "Rh⁻";
+  return { gen: aboGen + rhGen, pheno: `${aboPheno} ${rhPheno}` };
+}
+
+function calcBlood1() {
+  const mAbo = document.getElementById("blMomAbo").value;
+  const mRh = document.getElementById("blMomRh").value;
+  const dAbo = document.getElementById("blDadAbo").value;
+  const dRh = document.getElementById("blDadRh").value;
+  const totN = numVal("blTotN");
+
+  const mg = [];
+  getAboGametes(mAbo).forEach(a => getRhGametes(mRh).forEach(r => mg.push({ a, r, lbl: a + r })));
+  const dg = [];
+  getAboGametes(dAbo).forEach(a => getRhGametes(dRh).forEach(r => dg.push({ a, r, lbl: a + r })));
+
+  const total = mg.length * dg.length;
+  const counts = {};
+
+  let tbl = `<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>♀ \\ ♂ (${mg.length}×${dg.length})</th>${dg.map(g => `<th>${g.lbl}</th>`).join("")}</tr></thead><tbody>`;
+  mg.forEach(g1 => {
+    tbl += `<tr><th style="background:#fff1f2;color:#be123c;">${g1.lbl}</th>`;
+    dg.forEach(g2 => {
+      const z = combineBloodZygote(g1.a, g1.r, g2.a, g2.r);
+      counts[z.pheno] = (counts[z.pheno] || 0) + 1;
+      tbl += `<td><strong>${z.gen}</strong><br><span style="font-size:11px;color:#0f766e;font-weight:700;">${z.pheno}</span></td>`;
+    });
+    tbl += `</tr>`;
+  });
+  tbl += `</tbody></table></div>`;
+
+  const allGroups = ["I (0) Rh⁺", "I (0) Rh⁻", "II (A) Rh⁺", "II (A) Rh⁻", "III (B) Rh⁺", "III (B) Rh⁻", "IV (AB) Rh⁺", "IV (AB) Rh⁻"];
+  const possible = Object.entries(counts);
+  const impossible = allGroups.filter(g => !counts[g]);
+
+  document.getElementById("bloodOut1").innerHTML = `
+    ${tbl}
+    <div class="step-box">
+      <strong>✅ Mumkin bo‘lgan guruhlar:</strong><br>
+      ${possible.map(([k, v]) => `• <strong>${k}</strong>: ${+((v/total)*100).toFixed(1)}% (${v}/${total})${totN ? ` — <strong>${Math.round((v/total)*totN)} nafar</strong>` : ""}`).join("<br>")}
+    </div>
+    <div class="alert-err">
+      <strong>🚫 Mumkin bo‘lmagan guruhlar:</strong> ${impossible.length ? impossible.join(", ") : "Barcha 8 ta guruh tug‘ilishi mumkin"}
+    </div>
+  `;
+}
+
+function calcBlood2() {
+  const cAbo = document.getElementById("blChildAbo").value;
+  const cRh = document.getElementById("blChildRh").value;
+
+  const aboRules = {
+    "I": "Ota-onaning har ikkisida kamida bittadan <strong>i⁰</strong> alleli bo‘lishi shart. <strong>IV (IᴬIᴮ)</strong> guruhli ota-onadan I (0) bola tug‘ilmaydi.",
+    "II": "Ota yoki onadan kamida birida <strong>Iᴬ</strong> alleli (II yoki IV guruh) bo‘lishi kerak. I × I, I × III yoki III × III nikohdan II guruh tug‘ilmaydi.",
+    "III": "Ota yoki onadan kamida birida <strong>Iᴮ</strong> alleli (III yoki IV guruh) bo‘lishi kerak. I × I, I × II yoki II × II nikohdan III guruh tug‘ilmaydi.",
+    "IV": "Bir ota-onada <strong>Iᴬ</strong> (II yoki IV), ikkinchisida <strong>Iᴮ</strong> (III yoki IV) bo‘lishi shart. Ota-onadan biri <strong>I (0)</strong> bo‘lsa, IV guruhli bola tug‘ilmaydi."
+  };
+  const rhRules = {
+    "Rh+": "Ota yoki onadan kamida biri <strong>Rh⁺ (DD yoki Dd)</strong> bo‘lishi kerak. Ikkala ota-ona ham Rh⁻ (dd) bo‘lsa, Rh⁺ bola tug‘ilmaydi.",
+    "Rh-": "Ota-onaning har ikkisida kamida bittadan retsessiv <strong>d</strong> alleli bo‘lishi kerak (Dd × Dd, Dd × dd yoki dd × dd). Birortasi gomozigota <strong>DD</strong> bo‘lsa, Rh⁻ bola tug‘ilmaydi."
+  };
+
+  document.getElementById("bloodOut2").innerHTML = `
+    <div class="step-box">
+      <strong>🧬 Farzand: ${cAbo} ${cRh} uchun genetik xulosa:</strong><br>
+      • <strong>AB0 tizimi:</strong> ${aboRules[cAbo]}<br>
+      • <strong>Rezus tizimi:</strong> ${rhRules[cRh]}
+    </div>
+  `;
+}
+
+/* ==================== 2.4 EPISTAZ / POLIMERIYA ==================== */
+const EPI_META = {
+  dom_epi_13_3: {
+    preset: ["IiAa", "IiAa"],
+    inh: "I — dominant ingibitor (epistatik gen)",
+    hyp: "A — rang / pat rangi geni (gipostatik gen)",
+    mech: "Dominant <strong>I</strong> alleli mavjud bo‘lganda (<strong>I_A_</strong> va <strong>I_aa</strong>) <strong>A</strong> genining ta’sirini to‘liq ingibirlaydi (to‘xtatadi) va oq rang yuzaga chiqadi (13 oq : 3 rangli)."
+  },
+  dom_epi_12_3_1: {
+    preset: ["WwYy", "WwYy"],
+    inh: "W — dominant ingibitor (epistatik gen)",
+    hyp: "Y — sariq rang geni (gipostatik gen)",
+    mech: "Dominant <strong>W</strong> alleli (<strong>W_Y_</strong> va <strong>W_yy</strong>) <strong>Y</strong> sariq rang genini bo‘g‘ib qo‘yadi (12 oq : 3 sariq : 1 yashil)."
+  },
+  rec_epi_9_3_4: {
+    preset: ["CcAa", "CcAa"],
+    inh: "cc — retsessiv ingibitor (gomozigota holatda epistatik)",
+    hyp: "A — kulrang (aguti) pigment geni (gipostatik gen)",
+    mech: "Retsessiv <strong>cc</strong> gomozigota holatida (<strong>ccA_</strong> va <strong>ccaa</strong>) pigment sintezini to‘xtatadi va <strong>A</strong> genining yuzaga chiqishiga yo‘l qo‘ymaydi (9 kulrang : 3 qora : 4 oq albinos)."
+  },
+  rec_epi_aa_B: {
+    preset: ["AaBb", "AaBb"],
+    inh: "aa — retsessiv ingibitor (gomozigota holatda epistatik)",
+    hyp: "B — asosiy belgi geni (gipostatik gen)",
+    mech: "Retsessiv <strong>aa</strong> gomozigota holatida (<strong>aaB_</strong> va <strong>aabb</strong>) <strong>B</strong> genining namoyon bo‘lishini to‘xtatadi (9 : 3 : 4)."
+  },
+  comp_9_7: {
+    preset: ["AaBb", "AaBb"],
+    inh: "Komplementar ta’sir (ingibitor yo‘q — o‘zaro to‘ldiruvchi A + B)",
+    hyp: "A va B — har ikkisi dominant bo‘lgandagina yangi belgi hosil bo‘ladi",
+    mech: "<strong>A_B_</strong> birga kelganda qizil gul (9), alohida <strong>A_bb</strong>, <strong>aaB_</strong> yoki <strong>aabb</strong> holatda oq gul (7) hosil bo‘ladi."
+  },
+  comp_9_6_1: {
+    preset: ["AaBb", "AaBb"],
+    inh: "Komplementar ta’sir (A + B → disksimon shakl)",
+    hyp: "A va B genlari alohida kelganda (A_bb, aaB_) sharsimon shakl beradi",
+    mech: "<strong>A_B_</strong> (9 disksimon) : <strong>A_bb + aaB_</strong> (6 sharsimon) : <strong>aabb</strong> (1 uzunchoq)."
+  },
+  poly_15_1: {
+    preset: ["A₁a₁A₂a₂", "A₁a₁A₂a₂"],
+    inh: "Polimeriya (ingibitor yo‘q — bir xil ta’sirli polimer genlar A₁ va A₂)",
+    hyp: "A₁ va A₂ — bir belgini boshqaruvchi ikki juft polimer gen",
+    mech: "Genotipda kamida bitta dominant <strong>A₁</strong> yoki <strong>A₂</strong> alleli bo‘lsa uchburchak meva (15), faqat <strong>a₁a₁a₂a₂</strong> bo‘lsa tuxumsimon meva (1) hosil bo‘ladi."
+  },
+  poly_1_4_6_4_1: {
+    preset: ["A₁a₁A₂a₂", "A₁a₁A₂a₂"],
+    inh: "Kumulyativ polimeriya (dominant allellar soni yig‘indisi ta’sir qiladi)",
+    hyp: "A₁ va A₂ — belgi darajasini kuchaytiruvchi polimer genlar",
+    mech: "Dominant <strong>A₁</strong> va <strong>A₂</strong> allellar soniga (4, 3, 2, 1, 0 ta) qarab belgi intensivligi <strong>1 : 4 : 6 : 4 : 1</strong> nisbatda taqsimlanadi."
+  }
+};
+
+function updateEpiInhibitorBox(t) {
+  const m = EPI_META[t] || EPI_META.rec_epi_9_3_4;
+  document.getElementById("epiInhibitorBox").innerHTML = `
+    <strong>🔬 Epistatik / Noallel ta’sir ko‘rsatkichi:</strong><br>
+    • <strong>Ingibitor (epistatik) gen:</strong> ${m.inh}<br>
+    • <strong>Ta’sir ko‘rsatiladigan (gipostatik) gen:</strong> ${m.hyp}<br>
+    • <strong>Mexanizmi:</strong> ${m.mech}
+  `;
+}
+
+function parsePolyAlleles(raw) {
+  const clean = (raw || "").replace(/\s+/g, "").replace(/1/g, "₁").replace(/2/g, "₂");
+  const tokens = clean.match(/[A-Za-z][₁₂]?/g) || [];
+  if (tokens.length !== 4) return null;
+  const norm = tokens.map((tok, idx) => {
+    const base = tok[0];
+    const sub = tok.length > 1 ? tok[1] : (idx < 2 ? "₁" : "₂");
+    return base + sub;
+  });
+  return [[norm[0], norm[1]], [norm[2], norm[3]]];
+}
+
+function formatPolyZygote(g1, g2) {
+  const orderPair = (x, y) => {
+    if (x === y) return x + y;
+    return x[0] === x[0].toUpperCase() ? x + y : y + x;
+  };
+  return orderPair(g1[0], g2[0]) + orderPair(g1[1], g2[1]);
+}
+
+function setEpiPreset() {
+  const t = document.getElementById("epiType").value;
+  const presets = (EPI_META[t] && EPI_META[t].preset) || ["AaBb", "AaBb"];
+  document.getElementById("epiMom").value = presets[0];
+  document.getElementById("epiDad").value = presets[1];
+  updateEpiInhibitorBox(t);
+  calcEpi();
+}
+
+function classifyEpiPheno(t, z) {
+  if (t === "poly_15_1" || t === "poly_1_4_6_4_1") {
+    const tokens = z.match(/[A-Za-z][₁₂]?/g) || [];
+    const domCount = tokens.filter(tk => tk[0] === tk[0].toUpperCase()).length;
+    if (t === "poly_15_1") {
+      return domCount > 0
+        ? { lbl: "Uchburchak meva (dominant)", col: "#bbf7d0" }
+        : { lbl: "Tuxumsimon meva (a₁a₁a₂a₂)", col: "#fef08a" };
+    }
+    const grades = [
+      { lbl: "0 dom. — Oq don (a₁a₁a₂a₂)", col: "#f1f5f9" },
+      { lbl: "1 dom. — Och pushti don", col: "#fee2e2" },
+      { lbl: "2 dom. — O‘rtacha qizil don", col: "#fca5a5" },
+      { lbl: "3 dom. — To‘q qizil don", col: "#f87171" },
+      { lbl: "4 dom. — Juda to‘q qizil (A₁A₁A₂A₂)", col: "#ef4444" }
+    ];
+    return grades[domCount] || grades[0];
+  }
+
+  const g1Dom = z[0] === z[0].toUpperCase();
+  const g2Dom = z[2] === z[2].toUpperCase();
+
+  if (t === "dom_epi_13_3") return g1Dom || !g2Dom ? { lbl: "Oq (I_ _ _ / iiaa)", col: "#f1f5f9" } : { lbl: "Rangli (iiA_)", col: "#fef08a" };
+  if (t === "dom_epi_12_3_1") return g1Dom ? { lbl: "Oq (W_ _ _)", col: "#f1f5f9" } : (g2Dom ? { lbl: "Sariq (wwY_)", col: "#fef08a" } : { lbl: "Yashil (wwyy)", col: "#bbf7d0" });
+  if (t === "rec_epi_9_3_4") return !g1Dom ? { lbl: "Oq albinos (cc_ _)", col: "#f1f5f9" } : (g2Dom ? { lbl: "Kulrang (C_A_)", col: "#cbd5e1" } : { lbl: "Qora (C_aa)", col: "#94a3b8" });
+  if (t === "rec_epi_aa_B") return !g1Dom ? { lbl: "Oq / ingibirlangan (aa_ _)", col: "#f1f5f9" } : (g2Dom ? { lbl: "Asosiy belgi (A_B_)", col: "#bbf7d0" } : { lbl: "Oraliq belgi (A_bb)", col: "#fef08a" });
+  if (t === "comp_9_7") return (g1Dom && g2Dom) ? { lbl: "Qizil gul (A_B_)", col: "#fecdd3" } : { lbl: "Oq gul (A_bb / aaB_ / aabb)", col: "#f1f5f9" };
+  return (g1Dom && g2Dom) ? { lbl: "Disksimon (A_B_)", col: "#fed7aa" } : ((g1Dom || g2Dom) ? { lbl: "Sharsimon (A_bb / aaB_)", col: "#fef08a" } : { lbl: "Uzunchoq (aabb)", col: "#bbf7d0" });
+}
+
+function calcEpi() {
+  const t = document.getElementById("epiType").value;
+  updateEpiInhibitorBox(t);
+  const isPoly = t === "poly_15_1" || t === "poly_1_4_6_4_1";
+  const momRaw = (document.getElementById("epiMom").value || "").trim();
+  const dadRaw = (document.getElementById("epiDad").value || "").trim();
+  const totN = numVal("epiN");
+
+  let mg = [], dg = [];
+  if (isPoly) {
+    const mPairs = parsePolyAlleles(momRaw);
+    const dPairs = parsePolyAlleles(dadRaw);
+    if (!mPairs || !dPairs) {
+      document.getElementById("epiOut").innerHTML = `<div class="alert-err">⚠️ Polimeriya genotiplarini qoidaga muvofiq indeks bilan kiriting (masalan: <strong>A₁a₁A₂a₂</strong> yoki <strong>A1a1A2a2</strong>).</div>`;
+      return;
+    }
+    document.getElementById("epiMom").value = mPairs[0].join("") + mPairs[1].join("");
+    document.getElementById("epiDad").value = dPairs[0].join("") + dPairs[1].join("");
+    mg = getUniqueGametes(mPairs);
+    dg = getUniqueGametes(dPairs);
+  } else {
+    if (momRaw.length !== 4 || dadRaw.length !== 4) {
+      document.getElementById("epiOut").innerHTML = `<div class="alert-err">⚠️ Diduragay genotip kiriting (masalan: <strong>CcAa</strong>, <strong>IiAa</strong> yoki <strong>AaBb</strong>).</div>`;
+      return;
+    }
+    mg = getUniqueGametes([[momRaw[0], momRaw[1]], [momRaw[2], momRaw[3]]]);
+    dg = getUniqueGametes([[dadRaw[0], dadRaw[1]], [dadRaw[2], dadRaw[3]]]);
+  }
+
+  const total = mg.length * dg.length;
+  const phCounts = {};
+
+  let tbl = `<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>♀ \\ ♂</th>${dg.map(g => `<th>${g}</th>`).join("")}</tr></thead><tbody>`;
+  mg.forEach(g1 => {
+    tbl += `<tr><th style="background:#fff1f2;color:#be123c;">${g1}</th>`;
+    dg.forEach(g2 => {
+      let z = "";
+      if (isPoly) {
+        const g1Toks = g1.match(/[A-Za-z][₁₂]/g);
+        const g2Toks = g2.match(/[A-Za-z][₁₂]/g);
+        z = formatPolyZygote(g1Toks, g2Toks);
+      } else {
+        z = formatZygote(g1, g2);
+      }
+      const info = classifyEpiPheno(t, z);
+      phCounts[info.lbl] = (phCounts[info.lbl] || 0) + 1;
+      tbl += `<td style="background:${info.col};"><strong>${z}</strong><br><span style="font-size:10.5px;">${info.lbl}</span></td>`;
+    });
+    tbl += `</tr>`;
+  });
+  tbl += `</tbody></table></div>`;
+
+  document.getElementById("epiOut").innerHTML = `
+    ${tbl}
+    <div class="step-box"><strong>📊 Fenotipik ajralish:</strong><br>${Object.entries(phCounts).map(([k, v]) => `• <strong>${k}</strong>: ${v}/${total} (${+((v/total)*100).toFixed(2)}%)${totN ? ` — <strong>${Math.round((v/total)*totN)} ta</strong>` : ""}`).join("<br>")}</div>
+  `;
+}
+
+/* ==================== 2.5 HEREDITARY TRAITS ==================== */
+const TRAITS_DB = [
+  { name: "Daltonizm (rang ajratmaslik)", mode: "x", dom: "Sog‘lom (Xᴰ)", rec: "Daltonik (Xᵈ)", desc: "X-xromosomaga birikkan retsessiv gen (Xᵈ). Onasi tashuvchi (XᴰXᵈ) va otasi sog‘lom (XᴰY) bo‘lsa, o‘g‘illarning 50% kasal tug‘iladi." },
+  { name: "Gemofiliya (qon ivimasligi)", mode: "x", dom: "Sog‘lom (Xᴴ)", rec: "Gemofiliya (Xʰ)", desc: "X-xromosomaga birikkan retsessiv gen (Xʰ)." },
+  { name: "Polidaktiliya (6 barmoqlilik)", mode: "auto", dom: "Polidaktiliya (A)", rec: "Normal 5 barmoq (a)", desc: "Autosoma dominant belgi." },
+  { name: "Albinizm (pigment yo‘qligi)", mode: "auto", dom: "Normal pigment (A)", rec: "Albinos (a)", desc: "Autosoma retsessiv belgi (aa)." },
+  { name: "Ko‘z rangi (To‘q / Och ko‘z)", mode: "auto", dom: "To‘q ko‘z (A)", rec: "Ko‘k/kulrang ko‘z (a)", desc: "To‘q ko‘z rangi och ko‘z ustidan dominantlik qiladi." },
+  { name: "Soch shakli (Jingalak / Silliq)", mode: "auto", dom: "Jingalak soch (A)", rec: "Silliq soch (a)", desc: "Jingalak soch dominant, silliq soch retsessiv." },
+  { name: "Rezus-omil (Rh⁺ / Rh⁻)", mode: "auto", dom: "Rh⁺ musbat (D)", rec: "Rh⁻ manfiy (d)", desc: "Rh⁺ dominant belgi." },
+  { name: "Yuzdagi kulgich", mode: "auto", dom: "Kulgich bor (A)", rec: "Kulgich yo‘q (a)", desc: "Autosoma dominant irsiylanadi." },
+  { name: "Tilni naycha qilib o‘rash", mode: "auto", dom: "O‘ray oladi (A)", rec: "O‘ray olmaydi (a)", desc: "Autosoma dominant belgi." },
+  { name: "Yuzdagi sepkillar", mode: "auto", dom: "Sepkil bor (A)", rec: "Sepkil yo‘q (a)", desc: "Autosoma dominant irsiylanadi." }
+];
+
+function initTraits() {
+  const sel = document.getElementById("traitSel");
+  sel.innerHTML = TRAITS_DB.map((t, i) => `<option value="${i}">${t.name}</option>`).join("");
+  renderTraitForm();
+}
+
+function renderTraitForm() {
+  const t = TRAITS_DB[parseInt(document.getElementById("traitSel").value) || 0];
+  document.getElementById("traitInfo").innerHTML = `<strong>${t.name}:</strong> ${t.desc}`;
+  const mom = document.getElementById("traitMom");
+  const dad = document.getElementById("traitDad");
+  if (t.mode === "x") {
+    mom.innerHTML = `<option value="XDXd" selected>♀ Tashuvchi (XᴰXᵈ)</option><option value="XDXD">♀ Sog‘lom gomozigota (XᴰXᴰ)</option><option value="XdXd">♀ Kasal (XᵈXᵈ)</option>`;
+    dad.innerHTML = `<option value="XDY" selected>♂ Sog‘lom (XᴰY)</option><option value="XdY">♂ Kasal (XᵈY)</option>`;
+  } else {
+    mom.innerHTML = `<option value="Aa" selected>♀ Geterozigota (Aa)</option><option value="AA">♀ Gomozigota dominant (AA)</option><option value="aa">♀ Gomozigota retsessiv (aa)</option>`;
+    dad.innerHTML = `<option value="Aa" selected>♂ Geterozigota (Aa)</option><option value="AA">♂ Gomozigota dominant (AA)</option><option value="aa">♂ Gomozigota retsessiv (aa)</option>`;
+  }
+  calcTrait();
+}
+
+function calcTrait() {
+  const t = TRAITS_DB[parseInt(document.getElementById("traitSel").value) || 0];
+  const mVal = document.getElementById("traitMom").value;
+  const dVal = document.getElementById("traitDad").value;
+
+  if (t.mode === "x") {
+    const mg = mVal === "XDXD" ? ["Xᴰ"] : mVal === "XdXd" ? ["Xᵈ"] : ["Xᴰ", "Xᵈ"];
+    const dg = dVal === "XDY" ? ["Xᴰ", "Y"] : ["Xᵈ", "Y"];
+    const total = mg.length * dg.length;
+    const stats = {};
+    let tbl = `<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>♀ \\ ♂</th>${dg.map(g => `<th>${g}</th>`).join("")}</tr></thead><tbody>`;
+    mg.forEach(g1 => {
+      tbl += `<tr><th style="background:#fff1f2;color:#be123c;">${g1}</th>`;
+      dg.forEach(g2 => {
+        let z = "", ph = "";
+        if (g2 === "Y") {
+          z = g1 + "Y";
+          ph = g1 === "Xᴰ" ? `♂ Sog‘lom o‘g‘il` : `♂ ${t.rec} o‘g‘il`;
+        } else {
+          z = (g1 === g2) ? g1 + g2 : "XᴰXᵈ";
+          ph = z === "XᵈXᵈ" ? `♀ ${t.rec} qiz` : (z === "XᴰXᵈ" ? `♀ Tashuvchi qiz` : `♀ Sog‘lom qiz`);
+        }
+        stats[ph] = (stats[ph] || 0) + 1;
+        tbl += `<td><strong>${z}</strong><br><span style="font-size:11px;color:#0f766e;">${ph}</span></td>`;
+      });
+      tbl += `</tr>`;
+    });
+    tbl += `</tbody></table></div>`;
+    document.getElementById("traitOut").innerHTML = `${tbl}<div class="step-box">${Object.entries(stats).map(([k, v]) => `• <strong>${k}</strong>: ${+(v/total*100).toFixed(1)}% (${v}/${total})`).join("<br>")}</div>`;
+  } else {
+    const mg = [...new Set(mVal.split(""))];
+    const dg = [...new Set(dVal.split(""))];
+    const total = mg.length * dg.length;
+    const stats = {};
+    let tbl = `<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>♀ \\ ♂</th>${dg.map(g => `<th>${g}</th>`).join("")}</tr></thead><tbody>`;
+    mg.forEach(g1 => {
+      tbl += `<tr><th style="background:#fff1f2;color:#be123c;">${g1}</th>`;
+      dg.forEach(g2 => {
+        const z = formatZygote(g1, g2);
+        const ph = z.includes("A") ? t.dom : t.rec;
+        stats[ph] = (stats[ph] || 0) + 1;
+        tbl += `<td><strong>${z}</strong><br><span style="font-size:11px;color:#0f766e;">${ph}</span></td>`;
+      });
+      tbl += `</tr>`;
+    });
+    tbl += `</tbody></table></div>`;
+    document.getElementById("traitOut").innerHTML = `${tbl}<div class="step-box">${Object.entries(stats).map(([k, v]) => `• <strong>${k}</strong>: ${+(v/total*100).toFixed(1)}% (${v}/${total})`).join("<br>")}</div>`;
+  }
+}
+
+/* ==================== 2.6 OFFLINE PROBLEM GENERATOR ==================== */
+function generateProblem() {
+  const topic = document.getElementById("genTopic").value;
+  let q = "", a = "";
+  if (topic === "mono") {
+    const n = (Math.floor(Math.random() * 6) + 2) * 40;
+    q = `Geterozigota ota-onalar (<strong>Aa × Aa</strong>) chatishtirilganda jami <strong>${n} ta</strong> avlod olindi. Retsessiv belgili (aa) avlodlar sonini aniqlang.`;
+    a = `Aa × Aa ⇒ 1 AA : 2 Aa : 1 aa (aa ulushi = 25% = 1/4).<br>Javob: ${n} × 0.25 = <strong>${n / 4} ta</strong> avlod.`;
+  } else if (topic === "di") {
+    const n = (Math.floor(Math.random() * 5) + 2) * 80;
+    q = `Digeterozigota (<strong>AaBb × AaBb</strong>) o‘simliklar o‘zaro chatishtirilganda <strong>${n} ta</strong> urug‘ olindi. Har ikkala belgi bo‘yicha dominant (A_B_) avlodlar sonini toping.`;
+    a = `AaBb × AaBb ⇒ 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb (A_B_ = 9/16).<br>Javob: ${n} × (9/16) = <strong>${(n * 9) / 16} ta</strong>.`;
+  } else if (topic === "blood") {
+    q = `Onaning qon guruhi <strong>II (Iᴬi⁰, Dd)</strong>, otaniki <strong>III (Iᴮi⁰, dd)</strong>. Oilada <strong>IV (AB) Rh⁻</strong> qon guruhli farzand tug‘ilish ehtimoli necha foiz?`;
+    a = `IV (AB) ehtimoli = 1/4 (25%), Rh⁻ (dd) ehtimoli = 1/2 (50%).<br>Javob: 0.25 × 0.50 = <strong>12.5%</strong>.`;
+  } else if (topic === "sex") {
+    q = `Gemofiliya bo‘yicha tashuvchi ayol (<strong>XᴴXʰ</strong>) va sog‘lom erkak (<strong>XᴴY</strong>) nikohidan tug‘iladigan barcha farzandlarning necha foizi kasal o‘g‘il bo‘ladi?`;
+    a = `Avlodlar: XᴴXᴴ (25%), XᴴXʰ (25%), XᴴY (25%), XʰY (25%).<br>Javob: Jami farzandlarning <strong>25%</strong> (o‘g‘illarning 50%) kasal bo‘ladi.`;
+  } else if (topic === "cross") {
+    const p = [12, 16, 20, 24][Math.floor(Math.random() * 4)];
+    q = `Digeterozigota (AB / ab) organizmni analizlovchi chatishtirishda <strong>1000 ta</strong> avlod olindi. Genlar orasidagi masofa <strong>${p} cM</strong> bo‘lsa, nechta krossover avlod olingan?`;
+    a = `${p} cM = ${p}% krossingover. 1000 × ${p}% = <strong>${p * 10} ta</strong> krossover avlod.`;
+  } else if (topic === "dna") {
+    const ak = (Math.floor(Math.random() * 4) + 2) * 100;
+    q = `Oqsil molekulasi <strong>${ak} ta</strong> aminokislotadan iborat. Ushbu oqsilni kodlovchi ikki zanjirli DNK molekulasining uzunligini (nm) aniqlang.`;
+    a = `i-RNK nukleotidlari = ${ak} × 3 = ${ak * 3}. 1 zanjir DNK = ${ak * 3} nukl.<br>Uzunlik L = ${ak * 3} × 0.34 nm = <strong>${+(ak * 3 * 0.34).toFixed(2)} nm</strong>.`;
+  } else if (topic === "eng") {
+    q = `Hujayrada <strong>6 mol</strong> glyukoza parchalanishi natijasida jami <strong>156 mol ATF</strong> sintezlandi. Glyukozaning necha moli chala (glikoliz) parchalangan?`;
+    a = `x + y = 6 va 2x + 38y = 156 ⇒ 36y = 144 ⇒ y = 4 mol (to‘liq), x = <strong>2 mol</strong> (chala).`;
+  } else {
+    q = `Retsessiv epistaz (cc > A) bo‘yicha digeterozigota (<strong>CcAa × CcAa</strong>) sichqonlar chatishtirilganda <strong>320 ta</strong> avloddan nechtasi oq albinos bo‘ladi?`;
+    a = `Ajralish 9 : 3 : 4 (oq albinos cc_ _ = 4/16 = 25%).<br>Javob: 320 × 25% = <strong>80 ta</strong> oq albinos.`;
+  }
+  document.getElementById("genBox").innerHTML = `<strong>📝 Masala:</strong><br>${q}`;
+  const ans = document.getElementById("genAns");
+  ans.classList.add("hidden");
+  ans.innerHTML = `<strong>✅ Yechim:</strong><br>${a}`;
+}
+
+function toggleGenAns() {
+  document.getElementById("genAns").classList.toggle("hidden");
+}
+
+/* ==================== 3. GENETIC ENGINEERING ATLAS ==================== */
+const ATLAS_ITEMS = [
+  { title: "1. Plazmid", desc: "Bakteriya hujayrasida xromosomadan tashqari joylashgan kichik halqasimon ikki zanjirli DNK molekulasi. Gen injeneriyasida asosiy vektor sifatida ishlatiladi.", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><circle cx="52" cy="29" r="20" fill="none" stroke="#0f766e" stroke-width="5"/><path d="M52 9 A20 20 0 0 1 72 29" fill="none" stroke="#f97316" stroke-width="6"/><text x="145" y="26" font-size="11" font-weight="800" fill="#0f766e">Halqasimon plazmid</text><text x="145" y="42" font-size="10" fill="#ea580c">Oranjeviy: yot gen</text></svg>` },
+  { title: "2. Restriktaza (Molekulyar qaychi)", desc: "DNK molekulasini maxsus nukleotidlar ketma-ketligidan (palindrom saytlardan) kesuvchi ferment (masalan: EcoRI, HindIII).", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><line x1="20" y1="22" x2="95" y2="22" stroke="#0f766e" stroke-width="4"/><line x1="125" y1="22" x2="200" y2="22" stroke="#0f766e" stroke-width="4"/><line x1="20" y1="36" x2="95" y2="36" stroke="#10b981" stroke-width="4"/><line x1="125" y1="36" x2="200" y2="36" stroke="#10b981" stroke-width="4"/><text x="110" y="33" text-anchor="middle" font-size="16">✂️</text></svg>` },
+  { title: "3. DNK-Ligaza (Molekulyar yelim)", desc: "Kesilgan DNK bo‘laklari va yot gen uchlarini fosfodiefir bog‘lari bilan o‘zaro biriktiruvchi ferment.", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><rect x="24" y="20" width="66" height="18" rx="5" fill="#0f766e"/><rect x="90" y="20" width="40" height="18" rx="5" fill="#f97316"/><rect x="130" y="20" width="66" height="18" rx="5" fill="#0f766e"/><text x="110" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Kovalent bog‘lanish (Ligaza)</text></svg>` },
+  { title: "4. Rekombinant DNK", desc: "Turli organizmlar DNK bo‘laklarini sun’iy ravishda birlashtirish natijasida olingan gibrid DNK molekulasi (masalan: odam insulin geni + E.coli plazmidi).", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><circle cx="110" cy="29" r="21" fill="none" stroke="#0f766e" stroke-width="5"/><path d="M95 14 A21 21 0 0 1 125 14" fill="none" stroke="#e11d48" stroke-width="6"/><text x="110" y="33" text-anchor="middle" font-size="9.5" font-weight="800" fill="#132a23">rDNK</text></svg>` },
+  { title: "5. Vektor", desc: "Kerakli genni retsipiyent hujayra ichiga olib kiruvchi va ko‘paytiruvchi tashuvchi molekula (plazmidlar, bakteriofaglar, kosmidlar).", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><circle cx="55" cy="29" r="16" fill="none" stroke="#7c3aed" stroke-width="4"/><path d="M82 29h44" stroke="#7c3aed" stroke-width="3"/><rect x="134" y="12" width="64" height="34" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="166" y="33" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Hujayra</text></svg>` },
+  { title: "6. Genlarni klonlash", desc: "Bitta rekombinant DNK molekulasining bakteriya hujayrasi bo‘linishi hisobiga millionlab aynan o‘xshash nusxalarini olish jarayoni.", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><circle cx="40" cy="29" r="13" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><path d="M62 29h26" stroke="#10b981" stroke-width="2"/><circle cx="115" cy="18" r="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><circle cx="115" cy="42" r="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><circle cx="155" cy="18" r="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><circle cx="155" cy="42" r="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/></svg>` },
+  { title: "7. PZR (Polimeraza zanjir reaksiyasi)", desc: "Taq-polimeraza fermenti yordamida probirkada DNKning ma’lum qismini bir necha soat ichida milliardlab marta ko‘paytirish usuli (Denaturatsiya → Otjig → Elongatsiya).", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><text x="35" y="33" font-size="11" font-weight="800" fill="#dc2626">95°C</text><path d="M68 29h24" stroke="#94a3b8" stroke-width="2"/><text x="112" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">55°C</text><path d="M132 29h24" stroke="#94a3b8" stroke-width="2"/><text x="182" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">72°C (2ⁿ)</text></svg>` },
+  { title: "8. CRISPR-Cas9 (Genom tahrirlash)", desc: "Yo‘naltiruvchi RNK (gRNA) va Cas9 nukleaza oqsili yordamida tirik hujayra genomidagi aniq joyni kesish va o‘zgartirish texnologiyasi.", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><rect x="65" y="10" width="90" height="38" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><line x1="25" y1="29" x2="195" y2="29" stroke="#0f766e" stroke-width="4"/><text x="110" y="33" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Cas9 + gRNA</text></svg>` },
+  { title: "9. Transgen organizmlar (GMO)", desc: "Genomiga boshqa turdagi organizmdan olingan foydali gen kiritilgan o‘simlik, hayvon yoki mikroorganizmlar (masalan: oltin guruch, insulin sintezlovchi E.coli).", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><rect x="30" y="14" width="160" height="30" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="110" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Organizm + Yot foydali gen</text></svg>` },
+  { title: "10. Gel-elektroforez", desc: "Elektr maydoni ta’sirida manfiy zaryadlangan DNK bo‘laklarini o‘lchamiga (uzunligiga) qarab agaroz gelida ajratish usuli.", svg: `<svg viewBox="0 0 220 58" style="width:100%;max-height:60px;"><rect x="30" y="8" width="160" height="42" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><rect x="55" y="16" width="22" height="5" fill="#1d4ed8"/><rect x="55" y="30" width="22" height="5" fill="#1d4ed8"/><rect x="105" y="22" width="22" height="5" fill="#1d4ed8"/><rect x="145" y="36" width="22" height="5" fill="#1d4ed8"/></svg>` }
+];
+
+function initAtlas() {
+  document.getElementById("atlasList").innerHTML = ATLAS_ITEMS.map(item => `
+    <div class="box-panel" style="margin-top:8px;">
+      <strong style="color:var(--emerald); font-size:14px;">${item.title}</strong>
+      <div style="margin:6px 0;">${item.svg}</div>
+      <div style="font-size:12.5px; color:#365047;">${item.desc}</div>
+    </div>
+  `).join("");
+}
+
+/* ==================== GAME SWITCHER ==================== */
+function switchGameSub(sub) {
+  activeGameSub = sub;
+  document.getElementById("gameTabCell").classList.toggle("active", sub === "cell");
+  document.getElementById("gameTab2048").classList.toggle("active", sub === "2048");
+  document.getElementById("game-cell-card").classList.toggle("hidden", sub !== "cell");
+  document.getElementById("game-2048-card").classList.toggle("hidden", sub !== "2048");
+  if (sub === "2048") renderGame();
+  else {
+    updateCellHUD();
+    renderOnCellBadges();
+    renderStageMissions();
+  }
+}
+
+/* ==================== GAME 1: UPGRADED EVOLYUTSIYA 2048 ==================== */
+let board = [], gameScore = 0, bestScore = 0;
+let lastSpawnIdx = -1, mergedIndices = new Set();
+
+const TIERS = {
+  2:    { uz: "Atom",         ru: "Атом",         en: "Atom",       bg: "linear-gradient(135deg, #64748b, #475569)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="2.5" fill="#fff"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg>` },
+  4:    { uz: "Molekula",     ru: "Молекула",     en: "Molecule",   bg: "linear-gradient(135deg, #0ea5e9, #0284c7)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="6" cy="15" r="3" fill="#fff"/><circle cx="18" cy="15" r="3" fill="#fff"/><circle cx="12" cy="7" r="4" fill="#fff"/><line x1="8.5" y1="13" x2="10.5" y2="10"/><line x1="15.5" y1="13" x2="13.5" y2="10"/></svg>` },
+  8:    { uz: "Organoid",     ru: "Органоид",     en: "Organelle",  bg: "linear-gradient(135deg, #14b8a6, #0f766e)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M6 12l2.5-2.5L11 14.5l2.5-5L16 14.5l2-2.5"/></svg>` },
+  16:   { uz: "Hujayra",      ru: "Клетка",       en: "Cell",       bg: "linear-gradient(135deg, #10b981, #047857)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg>` },
+  32:   { uz: "To‘qima",      ru: "Ткань",        en: "Tissue",     bg: "linear-gradient(135deg, #84cc16, #4d7c0f)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polygon points="8,4 14,4 17,9 14,14 8,14 5,9"/><polygon points="14,10 20,10 22,15 20,20 14,20 12,15"/></svg>` },
+  64:   { uz: "Organ",        ru: "Орган",        en: "Organ",      bg: "linear-gradient(135deg, #f59e0b, #b45309)", svg: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.4 1.1 4 2.4C12.6 5.1 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>` },
+  128:  { uz: "Organizm",     ru: "Организм",     en: "Organism",   bg: "linear-gradient(135deg, #f97316, #c2410c)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5" fill="#fff"/><path d="M12 8v6M7 10h10M12 14l-3 6M12 14l3 6"/></svg>` },
+  256:  { uz: "Populyatsiya", ru: "Популяция",    en: "Population", bg: "linear-gradient(135deg, #f43f5e, #be123c)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="2.5" fill="#fff"/><circle cx="16" cy="9" r="2" fill="#fff"/><path d="M4 19c0-3 2.2-5 5-5s5 2 5 5M14 19c0-2.2 1.6-3.8 3.6-3.8s3.4 1.6 3.4 3.8"/></svg>` },
+  512:  { uz: "Biogeotsenoz", ru: "Биогеоценоз",  en: "Ecosystem",  bg: "linear-gradient(135deg, #8b5cf6, #5b21b6)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z" fill="rgba(255,255,255,0.25)"/><line x1="12" y1="17" x2="12" y2="21"/></svg>` },
+  1024: { uz: "Biosfera",     ru: "Биосфера",     en: "Biosphere",  bg: "linear-gradient(135deg, #ec4899, #831843)", svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>` }
+};
+
+function initGame() {
+  board = Array(16).fill(0);
+  gameScore = 0;
+  lastSpawnIdx = -1;
+  mergedIndices.clear();
+  try { bestScore = parseInt(localStorage.getItem("biocalc_best") || "0"); } catch (e) {}
+  addRandomTile();
+  addRandomTile();
+  renderGame();
+}
+
+function addRandomTile() {
+  const empty = [];
+  board.forEach((v, i) => { if (v === 0) empty.push(i); });
+  if (!empty.length) return;
+  const idx = empty[Math.floor(Math.random() * empty.length)];
+  board[idx] = Math.random() < 0.85 ? 2 : 4;
+  lastSpawnIdx = idx;
+}
+
+function renderGame() {
+  const bEl = document.getElementById("gameBoard");
+  if (!bEl) return;
+  const ballLabel = currentLang === "ru" ? "Счёт: " : (currentLang === "en" ? "Score: " : "Ball: ");
+  const rekLabel = currentLang === "ru" ? "Рекорд: " : (currentLang === "en" ? "Best: " : "Rekord: ");
+  document.getElementById("gameScore").textContent = ballLabel + gameScore;
+  document.getElementById("gameBest").textContent = rekLabel + bestScore;
+
+  bEl.innerHTML = board.map((v, idx) => {
+    if (!v) return `<div class="tile-slot"></div>`;
+    const tier = TIERS[v] || { uz: "Super", ru: "Супер", en: "Super", bg: "linear-gradient(135deg,#0f766e,#065f46)", svg: "" };
+    const lbl = tier[currentLang] || tier.uz;
+    const animCls = mergedIndices.has(idx) ? "tile-merge" : (idx === lastSpawnIdx ? "tile-pop" : "");
+    return `
+      <div class="tile-slot">
+        <div class="tile-card ${animCls}" style="background:${tier.bg};">
+          <div class="tile-icon">${tier.svg}</div>
+          <div class="tile-num">${v}</div>
+          <div class="tile-lbl">${lbl}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function slideLine(line) {
+  const arr = line.filter(v => v !== 0);
+  const res = [];
+  const mergedPos = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (i + 1 < arr.length && arr[i] === arr[i + 1]) {
+      const nv = arr[i] * 2;
+      res.push(nv);
+      mergedPos.push(res.length - 1);
+      gameScore += nv;
+      i++;
+    } else res.push(arr[i]);
+  }
+  while (res.length < 4) res.push(0);
+  return { res, mergedPos };
+}
+
+function moveGame(dir) {
+  const prev = board.join(",");
+  mergedIndices.clear();
+
+  for (let i = 0; i < 4; i++) {
+    let line = [];
+    const indices = [];
+    for (let j = 0; j < 4; j++) {
+      const idx = (dir === "left" || dir === "right") ? i * 4 + j : j * 4 + i;
+      indices.push(idx);
+      line.push(board[idx]);
+    }
+    if (dir === "right" || dir === "down") {
+      line.reverse();
+      indices.reverse();
+    }
+    const { res, mergedPos } = slideLine(line);
+    mergedPos.forEach(p => mergedIndices.add(indices[p]));
+    for (let j = 0; j < 4; j++) {
+      board[indices[j]] = res[j];
+    }
+  }
+
+  if (board.join(",") !== prev) {
+    if (gameScore > bestScore) {
+      bestScore = gameScore;
+      try { localStorage.setItem("biocalc_best", String(bestScore)); } catch (e) {}
+    }
+    addRandomTile();
+    renderGame();
+  }
+}
+
+/* ==================== GAME 2: HUJAYRA EVOLYUTSIYASI (6-STAGE DIRECT-TOUCH SIMULATOR) ==================== */
+const EVO_STAGES = [
+  {
+    id: 1,
+    uz: "1-bosqich: Prototsit (Membrana & Sitoplazma)",
+    ru: "Этап 1: Протоцит (Мембрана и Цитоплазма)",
+    en: "Stage 1: Protocell (Membrane & Cytoplasm)",
+    note_uz: "Hali organoidlar yo‘q. Membrana orqali glyukoza kiritib, sitoplazmada glikoliz (1 Glyukoza → 2 Piruvat + 2 ATF) bajaring.",
+    note_ru: "Органоидов ещё нет. Впускайте глюкозу через мембрану и проводите гликолиз в цитоплазме.",
+    note_en: "No organelles yet. Import glucose via membrane channels and run glycolysis in cytoplasm.",
+    tasks: [
+      { id: "t1_mem", label_uz: "Membrana kanalini 2-darajaga ko‘taring", label_ru: "Улучшить каналы мембраны до Lv.2", label_en: "Upgrade Membrane Channels to Lv.2", check: s => s.levels.mem >= 2, prog: s => `${Math.min(2, s.levels.mem)}/2` },
+      { id: "t1_gly", label_uz: "Sitoplazmani bosib 5 marta glikoliz o‘tkazing", label_ru: "Нажать на цитоплазму 5 раз (гликолиз)", label_en: "Tap cytoplasm 5 times to run glycolysis", check: s => s.clicks.cyto >= 5, prog: s => `${Math.min(5, s.clicks.cyto)}/5` },
+      { id: "t1_pyr", label_uz: "35 birlik Piruvat va 45 ATF to‘plang", label_ru: "Накопить 35 Пирувата и 45 АТФ", label_en: "Accumulate 35 Pyruvate & 45 ATP", check: s => s.pyr >= 35 && s.atf >= 45, prog: s => `${Math.min(35, Math.floor(s.pyr))}/35 | ${Math.min(45, Math.floor(s.atf))}/45` }
+    ]
+  },
+  {
+    id: 2,
+    uz: "2-bosqich: Prokariot Hujayra (Ribosoma & Nukleoid)",
+    ru: "Этап 2: Прокариотическая клетка (Рибосомы)",
+    en: "Stage 2: Prokaryotic Cell (Ribosomes & Nucleoid)",
+    note_uz: "Ribosomalar paydo bo‘ldi! Aminokislota va ATF sarflab hujayra qurilish materiali — Oqsil sintezlang.",
+    note_ru: "Появились рибосомы! Синтезируйте белок из аминокислот и АТФ.",
+    note_en: "Ribosomes unlocked! Synthesize structural Proteins from Amino Acids and ATP.",
+    tasks: [
+      { id: "t2_ribo", label_uz: "Ribosomani 2-darajaga ko‘taring", label_ru: "Улучшить Рибосомы до Lv.2", label_en: "Upgrade Ribosomes to Lv.2", check: s => s.levels.ribo >= 2, prog: s => `${Math.min(2, s.levels.ribo)}/2` },
+      { id: "t2_tap", label_uz: "Ribosomani bosib 5 marta translyatsiya qiling", label_ru: "Нажать на рибосомы 5 раз (трансляция)", label_en: "Tap Ribosomes 5 times for translation", check: s => s.clicks.ribo >= 5, prog: s => `${Math.min(5, s.clicks.ribo)}/5` },
+      { id: "t2_pro", label_uz: "30 birlik Oqsil zaxirasini yarating", label_ru: "Накопить 30 единиц Белка", label_en: "Accumulate 30 Protein units", check: s => s.pro >= 30, prog: s => `${Math.min(30, Math.floor(s.pro))}/30` }
+    ]
+  },
+  {
+    id: 3,
+    uz: "3-bosqich: Endosimbioz (Mitoxondriya Energetikasi)",
+    ru: "Этап 3: Эндосимбиоз (Митохондрии)",
+    en: "Stage 3: Endosymbiosis (Mitochondria)",
+    note_uz: "Aerob bakteriya hujayra bilan simbiozga kirishib Mitoxondriyaga aylandi: Piruvatdan 18 barobar ko‘p ATF olinadi!",
+    note_ru: "Аэробная бактерия стала Митохондрией: окисление пирувата даёт мощный поток АТФ!",
+    note_en: "Symbiotic aerobic bacteria became Mitochondria: oxidize Pyruvate into massive ATP!",
+    tasks: [
+      { id: "t3_mito", label_uz: "Mitoxondriyani 2-darajaga ko‘taring", label_ru: "Улучшить Митохондрию до Lv.2", label_en: "Upgrade Mitochondria to Lv.2", check: s => s.levels.mito >= 2, prog: s => `${Math.min(2, s.levels.mito)}/2` },
+      { id: "t3_tap", label_uz: "Mitoxondriyani bosib 6 marta aerob nafas o‘tkazing", label_ru: "Нажать на митохондрию 6 раз", label_en: "Tap Mitochondria 6 times", check: s => s.clicks.mito >= 6, prog: s => `${Math.min(6, s.clicks.mito)}/6` },
+      { id: "t3_atf", label_uz: "140 ATF energiya zaxirasiga yeting", label_ru: "Накопить 140 АТФ", label_en: "Reach 140 ATP energy reserve", check: s => s.atf >= 140, prog: s => `${Math.min(140, Math.floor(s.atf))}/140` }
+    ]
+  },
+  {
+    id: 4,
+    uz: "4-bosqich: Haqiqiy Eukariot (Yadro & Endoplazmatik To‘r)",
+    ru: "Этап 4: Эукариот (Ядро и ЭПС)",
+    en: "Stage 4: True Eukaryote (Nucleus & Rough ER)",
+    note_uz: "DNK qo‘sh membranali Yadro ichiga o‘raldi va Donador ET shakllandi. i-RNK signali barcha organoidlarni tezlashtiradi!",
+    note_ru: "ДНК окружена двойной мембраной Ядра. Сигналы и-РНК ускоряют весь метаболизм!",
+    note_en: "DNA is enclosed in a double-membrane Nucleus with Rough ER, boosting all organelle output!",
+    tasks: [
+      { id: "t4_nuc", label_uz: "Yadro (i-RNK) ni 2-darajaga ko‘taring", label_ru: "Улучшить Ядро (и-РНК) до Lv.2", label_en: "Upgrade Nucleus (mRNA) to Lv.2", check: s => s.levels.nuc >= 2, prog: s => `${Math.min(2, s.levels.nuc)}/2` },
+      { id: "t4_tap", label_uz: "Yadroni bosib 5 marta transkripsiya yuboring", label_ru: "Нажать на Ядро 5 раз (транскрипция)", label_en: "Tap Nucleus 5 times to send mRNA", check: s => s.clicks.nuc >= 5, prog: s => `${Math.min(5, s.clicks.nuc)}/5` },
+      { id: "t4_pro", label_uz: "75 Oqsil va 180 ATF to‘plang", label_ru: "Накопить 75 Белка и 180 АТФ", label_en: "Accumulate 75 Protein & 180 ATP", check: s => s.pro >= 75 && s.atf >= 180, prog: s => `${Math.min(75, Math.floor(s.pro))}/75 | ${Math.min(180, Math.floor(s.atf))}/180` }
+    ]
+  },
+  {
+    id: 5,
+    uz: "5-bosqich: Logistika va Himoya (Golji & Lizosoma)",
+    ru: "Этап 5: Логистика и Защита (Гольджи и Лизосомы)",
+    en: "Stage 5: Logistics & Defense (Golgi & Lysosome)",
+    note_uz: "Golji majmuasi oqsillarni qadoqlab membranani tiklaydi, Lizosoma esa kirgan virus va toksinlarni fermentlar bilan parchalaydi!",
+    note_ru: "Аппарат Гольджи чинит мембрану, а Лизосомы переваривают вирусы ферментами!",
+    note_en: "Golgi repairs membrane damage while Lysosomes digest invading pathogens!",
+    tasks: [
+      { id: "t5_gl", label_uz: "Golji majmuasi va Lizosomani Lv.2 ga ko‘taring", label_ru: "Улучшить Гольджи и Лизосому до Lv.2", label_en: "Upgrade Golgi & Lysosome to Lv.2", check: s => s.levels.golgi >= 2 && s.levels.lyso >= 2, prog: s => `G:${Math.min(2, s.levels.golgi)}/2 L:${Math.min(2, s.levels.lyso)}/2` },
+      { id: "t5_kill", label_uz: "Kamida 4 ta virusni Lizosoma/bosish bilan yo‘q qiling", label_ru: "Уничтожить минимум 4 вируса", label_en: "Neutralize at least 4 pathogens", check: s => s.killed >= 4, prog: s => `${Math.min(4, s.killed)}/4` },
+      { id: "t5_hp", label_uz: "Hujayra barqarorligini 95+ HP da saqlang", label_ru: "Поддерживать целостность клетки 95+ HP", label_en: "Maintain cell integrity at 95+ HP", check: s => s.hp >= 95, prog: s => `${Math.round(s.hp)}/95 HP` }
+    ]
+  },
+  {
+    id: 6,
+    uz: "6-bosqich: Mukammal Eukariot (Sentriola & Mitozga tayyor)",
+    ru: "Этап 6: Совершенный Эукариот (Центриоли и Митоз)",
+    en: "Stage 6: Complete Eukaryote (Centrioles & Mitosis)",
+    note_uz: "Hujayra markazi (Sentriola) shakllandi! Barcha organoidlarni yuqori darajaga olib chiqib hujayrani bo‘linishga tayyorlang.",
+    note_ru: "Сформировался клеточный центр (Центриоли)! Подготовьте клетку к делению.",
+    note_en: "Centrioles formed! Max out cellular energetics and prepare for mitotic division.",
+    tasks: [
+      { id: "t6_cent", label_uz: "Sentriolani 2-darajaga ko‘taring", label_ru: "Улучшить Центриоли до Lv.2", label_en: "Upgrade Centrioles to Lv.2", check: s => s.levels.cent >= 2, prog: s => `${Math.min(2, s.levels.cent)}/2` },
+      { id: "t6_all", label_uz: "Mitoxondriya va Yadroni Lv.3 ga yetkazing", label_ru: "Довести Митохондрию и Ядро до Lv.3", label_en: "Reach Lv.3 on Mitochondria & Nucleus", check: s => s.levels.mito >= 3 && s.levels.nuc >= 3, prog: s => `M:${Math.min(3, s.levels.mito)}/3 N:${Math.min(3, s.levels.nuc)}/3` },
+      { id: "t6_res", label_uz: "300 ATF va 120 Oqsil to‘plab Mitozni yakunlang", label_ru: "Накопить 300 АТФ и 120 Белка", label_en: "Reach 300 ATP & 120 Protein for Mitosis", check: s => s.atf >= 300 && s.pro >= 120, prog: s => `${Math.min(300, Math.floor(s.atf))}/300 | ${Math.min(120, Math.floor(s.pro))}/120` }
+    ]
+  }
+];
+
+let csState = {
+  stage: 1,
+  glu: 30,
+  pyr: 10,
+  atf: 25,
+  aa: 15,
+  pro: 5,
+  hp: 100,
+  maxHp: 100,
+  score: 0,
+  killed: 0,
+  tickCount: 0,
+  gameOver: false,
+  completedAll: false,
+  levels: { mem: 1, mito: 1, ribo: 1, golgi: 1, lyso: 1, nuc: 1, cent: 1 },
+  clicks: { cyto: 0, mem: 0, ribo: 0, mito: 0, nuc: 0, golgi: 0, lyso: 0, cent: 0 },
+  pathogens: []
+};
+
+const ORG_CATALOG = [
+  {
+    key: "mem", unlockStage: 1, icon: "🚪", bx: 245, by: 29,
+    uz: "Membrana kanali", ru: "Каналы мембраны", en: "Membrane Channels",
+    desc_uz: "+2 Glyukoza va +1.5 AK / sek",
+    desc_ru: "+2 Глюкоза и +1.5 АК / сек",
+    desc_en: "+2 Glucose & +1.5 AA / sec",
+    costAtf: lvl => lvl * 18, costPro: lvl => (lvl === 1 && csState.stage === 1) ? 0 : lvl * 5
+  },
+  {
+    key: "ribo", unlockStage: 2, icon: "🧬", bx: 280, by: 145,
+    uz: "Ribosoma & ET", ru: "Рибосомы и ЭПС", en: "Ribosomes & ER",
+    desc_uz: "Aminokislota + ATF → +2 Oqsil / sek",
+    desc_ru: "Аминокислоты + АТФ → +2 Белка / сек",
+    desc_en: "AA + ATP → +2 Protein / sec",
+    costAtf: lvl => lvl * 22, costPro: lvl => lvl * 6
+  },
+  {
+    key: "mito", unlockStage: 3, icon: "⚡", bx: 88, by: 122,
+    uz: "Mitoxondriya", ru: "Митохондрия", en: "Mitochondria",
+    desc_uz: "Piruvatni oksidlab +7 ATF / sek beradi",
+    desc_ru: "Окисляет пируват: +7 АТФ / сек",
+    desc_en: "Oxidizes Pyruvate for +7 ATP / sec",
+    costAtf: lvl => lvl * 28, costPro: lvl => lvl * 10
+  },
+  {
+    key: "nuc", unlockStage: 4, icon: "👑", bx: 180, by: 136,
+    uz: "Yadro (i-RNK)", ru: "Ядро (и-РНК)", en: "Nucleus (mRNA)",
+    desc_uz: "Barcha organoidlar unumdorligini +25% oshiradi",
+    desc_ru: "Ускоряет все органоиды на +25%",
+    desc_en: "Boosts all organelle efficiency by +25%",
+    costAtf: lvl => lvl * 35, costPro: lvl => lvl * 14
+  },
+  {
+    key: "golgi", unlockStage: 5, icon: "📦", bx: 84, by: 215,
+    uz: "Golji majmuasi", ru: "Аппарат Гольджи", en: "Golgi Apparatus",
+    desc_uz: "Membrana tiklaydi (+1.5 HP/s) va oqsil qadoqlaydi",
+    desc_ru: "Восстанавливает мембрану (+1.5 HP/с)",
+    desc_en: "Repairs membrane (+1.5 HP/s) & packages proteins",
+    costAtf: lvl => lvl * 30, costPro: lvl => lvl * 12
+  },
+  {
+    key: "lyso", unlockStage: 5, icon: "🛡️", bx: 274, by: 118,
+    uz: "Lizosoma", ru: "Лизосомы", en: "Lysosomes",
+    desc_uz: "Viruslarga avtomatik ferment zarbasi beradi",
+    desc_ru: "Авто-атака ферментами по вирусам",
+    desc_en: "Auto-digests attacking viruses with enzymes",
+    costAtf: lvl => lvl * 30, costPro: lvl => lvl * 12
+  },
+  {
+    key: "cent", unlockStage: 6, icon: "✳️", bx: 118, by: 82,
+    uz: "Sentriola", ru: "Центриоли", en: "Centrioles",
+    desc_uz: "Bo‘linish urchug‘ini shakllantiradi (+50 ball/s)",
+    desc_ru: "Формирует веретено деления (+50 очков/с)",
+    desc_en: "Builds mitotic spindle (+50 score/s)",
+    costAtf: lvl => lvl * 45, costPro: lvl => lvl * 20
+  }
+];
+
+function saveCellProgress() {
+  try {
+    localStorage.setItem("biocalc_cell_evo_v42", JSON.stringify({
+      stage: csState.stage, glu: csState.glu, pyr: csState.pyr, atf: csState.atf,
+      aa: csState.aa, pro: csState.pro, hp: csState.hp, score: csState.score,
+      killed: csState.killed, levels: csState.levels, clicks: csState.clicks,
+      completedAll: csState.completedAll
+    }));
+  } catch (e) {}
+}
+
+function loadCellProgress() {
+  try {
+    const raw = localStorage.getItem("biocalc_cell_evo_v42");
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (d && d.stage >= 1 && d.stage <= 6 && d.hp > 0) {
+      Object.assign(csState, d);
+      csState.pathogens = [];
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function syncCellVisuals() {
+  const st = csState.stage;
+  document.getElementById("svgNucleoid").classList.toggle("hidden", st < 2 || st >= 4);
+  document.getElementById("svgRibo").classList.toggle("hidden", st < 2);
+  document.getElementById("svgErRibbons").classList.toggle("hidden", st < 4);
+  document.getElementById("svgMito").classList.toggle("hidden", st < 3);
+  document.getElementById("svgNuc").classList.toggle("hidden", st < 4);
+  document.getElementById("svgGolgi").classList.toggle("hidden", st < 5);
+  document.getElementById("svgLyso").classList.toggle("hidden", st < 5);
+  document.getElementById("svgCentriole").classList.toggle("hidden", st < 6);
+}
+
+function spawnFloatingText(x, y, text, color) {
+  const layer = document.getElementById("floatingPopupsLayer");
+  if (!layer) return;
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("class", "float-popup");
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", String(x));
+  t.setAttribute("y", String(y));
+  t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-size", "11");
+  t.setAttribute("font-weight", "900");
+  t.setAttribute("fill", color || "#065f46");
+  t.setAttribute("stroke", "#ffffff");
+  t.setAttribute("stroke-width", "2.4");
+  t.setAttribute("paint-order", "stroke");
+  t.textContent = text;
+  g.appendChild(t);
+  layer.appendChild(g);
+  setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 1150);
+}
+
+function updateInspector(key) {
+  const el = document.getElementById("cellInspectorText");
+  if (!el) return;
+  if (key === "cyto") {
+    el.innerHTML = `🧪 <strong>Sitoplazma:</strong> Glikoliz (3 Glyukoza → +6 Piruvat, +6 ATF)`;
+    return;
+  }
+  const item = ORG_CATALOG.find(o => o.key === key);
+  if (!item) return;
+  const lvl = csState.levels[key];
+  const cAtf = item.costAtf(lvl);
+  const cPro = item.costPro(lvl);
+  const name = item[currentLang] || item.uz;
+  const desc = item["desc_" + currentLang] || item.desc_uz;
+  el.innerHTML = `${item.icon} <strong>${name} (Lv.${lvl}):</strong> ${desc} • <em>Lv.${lvl+1}: ${cAtf}⚡${cPro > 0 ? ` ${cPro}🧬` : ""}</em>`;
+}
+
+let toastTimer = null;
+function showCellToast(msg) {
+  const el = document.getElementById("cellToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 1550);
+}
+
+function tapOrganelle(key, px, py) {
+  if (csState.gameOver) return;
+  updateInspector(key);
+  const nucMult = csState.stage >= 4 ? (1 + (csState.levels.nuc - 1) * 0.25) : 1;
+
+  if (key === "mem") {
+    csState.clicks.mem++;
+    const gain = Math.round(5 * csState.levels.mem * nucMult);
+    csState.glu += gain;
+    csState.aa += Math.max(2, Math.round(gain * 0.5));
+    spawnFloatingText(px || 180, py || 36, `+${gain} 🍬  +${Math.max(2, Math.round(gain * 0.5))} 🧱`, "#b45309");
+  } else if (key === "cyto") {
+    if (csState.glu >= 3) {
+      csState.glu -= 3;
+      csState.clicks.cyto++;
+      const pGain = Math.round(6 * nucMult);
+      const aGain = Math.round(6 * nucMult);
+      csState.pyr += pGain;
+      csState.atf += aGain;
+      spawnFloatingText(px || 180, py || 275, `+${pGain} 🧪  +${aGain} ⚡`, "#065f46");
+    } else {
+      showCellToast("⚠️ Glyukoza kam! Tepada Membrana kanalini bosing");
+    }
+  } else if (key === "ribo") {
+    if (csState.stage < 2) return;
+    if (csState.aa >= 3 && csState.atf >= 3) {
+      csState.aa -= 3;
+      csState.atf -= 3;
+      csState.clicks.ribo++;
+      const gain = Math.round(5 * csState.levels.ribo * nucMult);
+      csState.pro += gain;
+      spawnFloatingText(px || 268, py || 132, `+${gain} 🧬 Oqsil`, "#065f46");
+    } else {
+      showCellToast("⚠️ Aminokislota yoki ATF kam (Membrana/Sitoplazma bosing)");
+    }
+  } else if (key === "mito") {
+    if (csState.stage < 3) return;
+    if (csState.pyr >= 4) {
+      csState.pyr -= 4;
+      csState.clicks.mito++;
+      const gain = Math.round(18 * csState.levels.mito * nucMult);
+      csState.atf += gain;
+      spawnFloatingText(px || 88, py || 96, `+${gain} ⚡ ATF!`, "#c2410c");
+    } else {
+      showCellToast("⚠️ Piruvat kam! Sitoplazmani bosib glikoliz qiling");
+    }
+  } else if (key === "nuc") {
+    if (csState.stage < 4) return;
+    csState.clicks.nuc++;
+    csState.score += 15;
+    const gain = 6 * csState.levels.nuc;
+    csState.atf += gain;
+    spawnFloatingText(px || 180, py || 178, `i-RNK +${gain} ⚡`, "#5b21b6");
+  } else if (key === "golgi") {
+    if (csState.stage < 5) return;
+    if (csState.pro >= 3) {
+      csState.pro -= 3;
+      csState.clicks.golgi++;
+      const heal = 8 * csState.levels.golgi;
+      csState.hp = Math.min(csState.maxHp, csState.hp + heal);
+      spawnFloatingText(px || 84, py || 248, `+${heal} 🛡️ HP`, "#0369a1");
+    } else {
+      showCellToast("⚠️ Oqsil kerak (Ribosomani bosing)");
+    }
+  } else if (key === "lyso") {
+    if (csState.stage < 5) return;
+    if (csState.pathogens.length > 0 && csState.atf >= 4) {
+      csState.atf -= 4;
+      csState.clicks.lyso++;
+      const dmg = 32 * csState.levels.lyso;
+      csState.pathogens[0].hp -= dmg;
+      spawnFloatingText(px || 274, py || 88, `Ferment -${dmg}`, "#be123c");
+      if (csState.pathogens[0].hp <= 0) {
+        csState.pathogens.shift();
+        csState.killed++;
+        csState.score += 40 * csState.stage;
+      }
+      renderPathogens();
+    } else {
+      showCellToast("🛡️ Lizosoma tayyor — virus kelganda bosing!");
+    }
+  } else if (key === "cent") {
+    if (csState.stage < 6) return;
+    csState.clicks.cent++;
+    csState.score += 50;
+    spawnFloatingText(px || 166, py || 92, `+50 Mitoz!`, "#9d174d");
+  }
+  updateCellHUD();
+  renderOnCellBadges();
+  renderStageMissions();
+}
+
+function upgradeOrganelle(key) {
+  if (csState.gameOver) return;
+  const item = ORG_CATALOG.find(o => o.key === key);
+  if (!item || csState.stage < item.unlockStage) return;
+  const lvl = csState.levels[key];
+  const cAtf = item.costAtf(lvl);
+  const cPro = item.costPro(lvl);
+  if (csState.atf < cAtf || csState.pro < cPro) return;
+  csState.atf -= cAtf;
+  csState.pro -= cPro;
+  csState.levels[key] += 1;
+  csState.score += 60 * lvl;
+  spawnFloatingText(item.bx, item.by - 8, `⬆ Lv.${csState.levels[key]}!`, "#d97706");
+  showCellToast(`${item.icon} ${item[currentLang] || item.uz} → Lv.${csState.levels[key]}!`);
+  updateInspector(key);
+  saveCellProgress();
+  updateCellHUD();
+  renderOnCellBadges();
+  renderStageMissions();
+}
+
+function advanceEvolutionStage() {
+  const stObj = EVO_STAGES[csState.stage - 1];
+  if (!stObj || !stObj.tasks.every(t => t.check(csState))) return;
+
+  if (csState.stage < 6) {
+    csState.stage++;
+    csState.hp = 100;
+    csState.score += 250 * csState.stage;
+    syncCellVisuals();
+    saveCellProgress();
+    const nextTitle = EVO_STAGES[csState.stage - 1][currentLang] || EVO_STAGES[csState.stage - 1].uz;
+    showCellToast(`🎉 ${nextTitle}`);
+    updateCellHUD();
+    renderOnCellBadges();
+    renderStageMissions();
+  } else {
+    csState.completedAll = true;
+    csState.score += 1000;
+    saveCellProgress();
+    showCellToast("🏆 Tabriklaymiz! Mukammal Eukariot hujayra mitozga tayyor!");
+    renderStageMissions();
+  }
+}
+
+function spawnPathogen() {
+  const angle = Math.random() * Math.PI * 2;
+  const cx = 180 + Math.cos(angle) * 168;
+  const cy = 182 + Math.sin(angle) * 154;
+  const maxHp = 24 + csState.stage * 14;
+  csState.pathogens.push({ id: Date.now() + Math.random(), x: cx, y: cy, hp: maxHp, maxHp });
+}
+
+function tapPathogen(id) {
+  if (csState.gameOver) return;
+  const idx = csState.pathogens.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  if (csState.atf < 2) {
+    showCellToast("⚠️ Zarba uchun kamida 2 ATF kerak!");
+    return;
+  }
+  csState.atf -= 2;
+  const p = csState.pathogens[idx];
+  const dmg = 18 + csState.levels.lyso * 6;
+  p.hp -= dmg;
+  spawnFloatingText(p.x, p.y - 10, `-${dmg} 💥`, "#be123c");
+  if (p.hp <= 0) {
+    csState.pathogens.splice(idx, 1);
+    csState.killed++;
+    csState.score += 35 * csState.stage;
+  }
+  renderPathogens();
+  updateCellHUD();
+  renderOnCellBadges();
+  renderStageMissions();
+}
+
+function renderPathogens() {
+  const layer = document.getElementById("pathogenLayer");
+  if (!layer) return;
+  layer.innerHTML = csState.pathogens.map(p => `
+    <g class="virus-anim" style="cursor:pointer;" onclick="tapPathogen(${p.id})">
+      <circle cx="${p.x}" cy="${p.y}" r="15" fill="#be123c" stroke="#ffe4e6" stroke-width="2.2"/>
+      <line x1="${p.x-19}" y1="${p.y}" x2="${p.x+19}" y2="${p.y}" stroke="#be123c" stroke-width="2.5"/>
+      <line x1="${p.x}" y1="${p.y-19}" x2="${p.x}" y2="${p.y+19}" stroke="#be123c" stroke-width="2.5"/>
+      <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#fef08a"/>
+      <text x="${p.x}" y="${p.y-20}" text-anchor="middle" font-size="9" font-weight="900" fill="#881337" stroke="#fff" stroke-width="2" paint-order="stroke">🦠 ${Math.max(0, Math.round(p.hp))}</text>
+    </g>
+  `).join("");
+}
+
+function renderOnCellBadges() {
+  const lblMap = {
+    lbl_mem: `Membrana Lv.${csState.levels.mem} 🍬`,
+    lbl_ribo: `Ribosoma Lv.${csState.levels.ribo} 🧬`,
+    lbl_mito: `Mitoxondriya Lv.${csState.levels.mito} ⚡`,
+    lbl_nuc: `YADRO Lv.${csState.levels.nuc}`,
+    lbl_golgi: `Golji Lv.${csState.levels.golgi} 📦`,
+    lbl_lyso: `Lizosoma Lv.${csState.levels.lyso} 🛡️`,
+    lbl_cent: `Sentriola Lv.${csState.levels.cent} ✳️`
+  };
+  Object.entries(lblMap).forEach(([id, txt]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  });
+
+  const layer = document.getElementById("upgradeBadgesLayer");
+  if (!layer) return;
+  let html = "";
+  ORG_CATALOG.forEach(o => {
+    if (csState.stage < o.unlockStage || csState.gameOver) return;
+    const lvl = csState.levels[o.key];
+    const cAtf = o.costAtf(lvl);
+    const cPro = o.costPro(lvl);
+    if (csState.atf >= cAtf && csState.pro >= cPro) {
+      html += `
+        <g class="upg-badge-node" onclick="upgradeOrganelle('${o.key}')">
+          <rect x="${o.bx - 27}" y="${o.by - 10}" width="54" height="19" rx="9.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8"/>
+          <text x="${o.bx}" y="${o.by + 3}" text-anchor="middle" font-size="9" font-weight="900" fill="#ffffff">⬆ Lv.${lvl + 1}</text>
+        </g>
+      `;
+    }
+  });
+  layer.innerHTML = html;
+}
+
+function renderStageMissions() {
+  const stObj = EVO_STAGES[csState.stage - 1] || EVO_STAGES[0];
+  document.getElementById("csStageTitle").textContent = stObj[currentLang] || stObj.uz;
+  document.getElementById("csStageNote").textContent = stObj["note_" + currentLang] || stObj.note_uz;
+
+  let doneCount = 0;
+  const listHtml = stObj.tasks.map(t => {
+    const isDone = t.check(csState);
+    if (isDone) doneCount++;
+    const lbl = t["label_" + currentLang] || t.label_uz;
+    return `<div class="quest-item ${isDone ? "done" : ""}"><span>${isDone ? "✅" : "⬜"} ${lbl}</span><span>${t.prog(csState)}</span></div>`;
+  }).join("");
+
+  document.getElementById("csQuestList").innerHTML = listHtml;
+  document.getElementById("csStagePct").textContent = Math.round((doneCount / stObj.tasks.length) * 100) + "%";
+
+  document.getElementById("csStageDots").innerHTML = EVO_STAGES.map(s => {
+    const cls = s.id < csState.stage ? "done" : (s.id === csState.stage ? "curr" : "");
+    return `<div class="stage-dot ${cls}"></div>`;
+  }).join("");
+
+  const evBtn = document.getElementById("csEvolveBtn");
+  if (csState.completedAll) {
+    evBtn.classList.remove("hidden");
+    evBtn.textContent = "🏆 Mukammal Eukariot yaratildi! (Yangi o‘yin uchun Qayta bosing)";
+  } else if (doneCount === stObj.tasks.length) {
+    evBtn.classList.remove("hidden");
+    evBtn.textContent = csState.stage < 6
+      ? `🌟 ${csState.stage + 1}-bosqichga evolyutsiya qilish!`
+      : "🌟 Mukammal Eukariot hujayrani yakunlash!";
+  } else {
+    evBtn.classList.add("hidden");
+  }
+}
+
+function updateCellHUD() {
+  const nucMult = csState.stage >= 4 ? (1 + (csState.levels.nuc - 1) * 0.25) : 1;
+  const gluRate = +(2 * csState.levels.mem * nucMult).toFixed(1);
+  const aaRate = +(1.5 * csState.levels.mem * nucMult).toFixed(1);
+  const pyrRate = +(1.2 * nucMult).toFixed(1);
+  const atfRate = csState.stage >= 3 ? +(4.5 * csState.levels.mito * nucMult).toFixed(1) : +(1.5 * nucMult).toFixed(1);
+  const proRate = csState.stage >= 2 ? +(1.5 * csState.levels.ribo * nucMult).toFixed(1) : 0;
+
+  document.getElementById("resGluVal").textContent = Math.floor(csState.glu);
+  document.getElementById("resPyrVal").textContent = Math.floor(csState.pyr);
+  document.getElementById("resAtfVal").textContent = Math.floor(csState.atf);
+  document.getElementById("resAaVal").textContent = Math.floor(csState.aa);
+  document.getElementById("resProVal").textContent = Math.floor(csState.pro);
+
+  document.getElementById("resGluRate").textContent = `+${gluRate}/s`;
+  document.getElementById("resPyrRate").textContent = `+${pyrRate}/s`;
+  document.getElementById("resAtfRate").textContent = `+${atfRate}/s`;
+  document.getElementById("resAaRate").textContent = `+${aaRate}/s`;
+  document.getElementById("resProRate").textContent = `+${proRate}/s`;
+
+  const stWord = currentLang === "ru" ? "Этап: " : (currentLang === "en" ? "Stage: " : "Bosqich: ");
+  const bWord = currentLang === "ru" ? "Счёт: " : (currentLang === "en" ? "Score: " : "Ball: ");
+  document.getElementById("csWaveBadge").textContent = `${stWord}${csState.stage}/6`;
+  document.getElementById("csScoreBadge").textContent = bWord + csState.score;
+
+  const hpPct = Math.max(0, Math.min(100, (csState.hp / csState.maxHp) * 100));
+  document.getElementById("csHpFill").style.width = hpPct + "%";
+  const hpLbl = currentLang === "ru" ? "Гомеостаз клетки" : (currentLang === "en" ? "Cell Homeostasis" : "Gomeostaz va Membrana");
+  document.getElementById("csHpText").textContent = `🛡️ ${hpLbl}: ${Math.max(0, Math.round(csState.hp))} / ${csState.maxHp} HP`;
+}
+
+function resetCellGame() {
+  try { localStorage.removeItem("biocalc_cell_evo_v42"); } catch (e) {}
+  csState = {
+    stage: 1, glu: 30, pyr: 10, atf: 25, aa: 15, pro: 5,
+    hp: 100, maxHp: 100, score: 0, killed: 0, tickCount: 0, gameOver: false, completedAll: false,
+    levels: { mem: 1, mito: 1, ribo: 1, golgi: 1, lyso: 1, nuc: 1, cent: 1 },
+    clicks: { cyto: 0, mem: 0, ribo: 0, mito: 0, nuc: 0, golgi: 0, lyso: 0, cent: 0 },
+    pathogens: []
+  };
+  syncCellVisuals();
+  renderPathogens();
+  updateCellHUD();
+  renderOnCellBadges();
+  renderStageMissions();
+}
+
+function tickCellSimulation() {
+  if (csState.gameOver) return;
+  const gameVisible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameSub === "cell";
+  if (!gameVisible) return;
+
+  csState.tickCount++;
+  const nucMult = csState.stage >= 4 ? (1 + (csState.levels.nuc - 1) * 0.25) : 1;
+
+  csState.glu += 2 * csState.levels.mem * nucMult;
+  csState.aa += 1.5 * csState.levels.mem * nucMult;
+
+  if (csState.glu >= 1.2) {
+    csState.glu -= 1.2;
+    csState.pyr += 1.5 * nucMult;
+    csState.atf += 1.5 * nucMult;
+  }
+
+  if (csState.stage >= 2 && csState.aa >= 1.1 && csState.atf >= 1.1) {
+    csState.aa -= 1.1;
+    csState.atf -= 1.1;
+    csState.pro += 1.5 * csState.levels.ribo * nucMult;
+  }
+
+  if (csState.stage >= 3 && csState.pyr >= 1) {
+    const burn = Math.min(csState.pyr, 1.2 * csState.levels.mito);
+    csState.pyr -= burn;
+    csState.atf += burn * 3.8 * nucMult;
+  }
+
+  if (csState.stage >= 5 && csState.levels.golgi > 1 && csState.hp < csState.maxHp) {
+    csState.hp = Math.min(csState.maxHp, csState.hp + (csState.levels.golgi - 1) * 0.9);
+  }
+
+  if (csState.stage >= 6) {
+    csState.score += 20 * csState.levels.cent;
+  }
+
+  const spawnInterval = csState.stage <= 2 ? 22 : (csState.stage <= 4 ? 15 : 11);
+  if (csState.tickCount % spawnInterval === 0 && csState.pathogens.length < 3) {
+    spawnPathogen();
+  }
+
+  if (csState.pathogens.length > 0) {
+    if (csState.stage >= 5) {
+      const autoDmg = csState.levels.lyso * 5;
+      csState.pathogens[0].hp -= autoDmg;
+      if (csState.pathogens[0].hp <= 0) {
+        csState.pathogens.shift();
+        csState.killed++;
+        csState.score += 30 * csState.stage;
+      }
+    }
+    const incomingDmg = csState.pathogens.length * (0.6 + csState.stage * 0.25);
+    csState.hp -= incomingDmg;
+    renderPathogens();
+  }
+
+  if (csState.hp <= 0) {
+    csState.hp = 0;
+    csState.gameOver = true;
+    showCellToast("💥 Hujayra gomeostazi buzildi! Qayta bosing.");
+  }
+
+  if (csState.tickCount % 5 === 0) saveCellProgress();
+  updateCellHUD();
+  renderOnCellBadges();
+  renderStageMissions();
+}
+
+/* ==================== BOOTSTRAP ==================== */
+document.addEventListener("DOMContentLoaded", () => {
+  initTraits();
+  initAtlas();
+  generateProblem();
+  initGame();
+  calcPunnett();
+  if (!loadCellProgress()) {
+    resetCellGame();
+  } else {
+    syncCellVisuals();
+    renderPathogens();
+    updateCellHUD();
+    renderOnCellBadges();
+    renderStageMissions();
+  }
+
+  setInterval(tickCellSimulation, 1000);
+
+  let sx = 0, sy = 0;
+  const gb = document.getElementById("gameBoard");
+  if (gb) {
+    gb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    gb.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return;
+      if (Math.abs(dx) > Math.abs(dy)) moveGame(dx > 0 ? "right" : "left");
+      else moveGame(dy > 0 ? "down" : "up");
+    }, { passive: true });
+  }
+});
+</script>
+</body>
+</html>
