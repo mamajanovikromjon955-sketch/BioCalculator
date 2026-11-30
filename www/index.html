@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BioCalculator v4.5</title>
+  <title>BioCalculator v4.6</title>
   <style>
     :root {
-      --emerald: #0d9488;
-      --emerald-light: #059669;
-      --emerald-dark: #065f46;
+      --emerald: #059669;
+      --emerald-light: #10b981;
+      --emerald-dark: #047857;
       --emerald-soft: #ecfdf5;
       --orange: #f97316;
       --orange-dark: #ea580c;
-      --bg: #f8fafc;
+      --bg: #eef2f5;
       --card: #ffffff;
       --text: #132a23;
-      --muted: #5b726a;
-      --border: #d9e6e1;
+      --muted: #556b65;
+      --border: #dce3e8;
       --ok-bg: #dcfce7;
       --ok-bd: #16a34a;
       --err-bg: #fee2e2;
@@ -25,7 +25,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
-      background: #e7efec;
+      background: #e2e8ef;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
@@ -42,15 +42,16 @@
     }
     /* TOP HEADER */
     .top-header {
-      background: linear-gradient(135deg, #0d9488, #059669);
+      background: linear-gradient(135deg, #10b981 0%, #059669 52%, #047857 100%);
       color: #fff;
-      border-radius: 20px;
-      padding: 12px 14px;
+      border-radius: 22px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.24);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.24), inset 0 1px 0 rgba(255,255,255,0.25);
       margin-bottom: 12px;
     }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -208,10 +209,11 @@
     .bottom-nav {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 20px); max-width: 460px;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      border-radius: 22px; padding: 6px;
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
+      border-radius: 23px; padding: 6px;
+      border: 1px solid rgba(255,255,255,0.26);
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.35);
+      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
       z-index: 50;
     }
     .nav-item {
@@ -297,19 +299,60 @@
     }
     .dpad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8d8ce; }
 
-    /* ==================== GAME 2: CELL MATCH-3 PUZZLE ==================== */
+    /* ==================== 7-GAME SELECTOR GRID ==================== */
+    .game-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .game-sub-grid .g-tab:nth-child(1),
+    .game-sub-grid .g-tab:nth-child(2),
+    .game-sub-grid .g-tab:nth-child(3),
+    .game-sub-grid .g-tab:nth-child(4) { grid-column: span 3; }
+    .game-sub-grid .g-tab:nth-child(5),
+    .game-sub-grid .g-tab:nth-child(6),
+    .game-sub-grid .g-tab:nth-child(7) { grid-column: span 4; }
+    .g-tab {
+      background: #ffffff;
+      border: 1.5px solid #dce3e8;
+      border-radius: 14px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 10.8px;
+      font-weight: 800;
+      color: #334155;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .g-tab svg { width: 22px; height: 22px; }
+    .g-tab.active {
+      border-color: #10b981;
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      color: #065f46;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== GAME 2: CELL MATCH-3 PUZZLE (BRIGHT AQUA THEME) ==================== */
     @keyframes gemPopIn {
       0% { transform: scale(0.3) translateY(-18px); opacity: 0; }
       75% { transform: scale(1.08) translateY(0); opacity: 1; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
     @keyframes gemPulseSel {
-      0%, 100% { transform: scale(1.08); box-shadow: 0 0 0 3px #fde047, 0 6px 14px rgba(250,204,21,0.65); }
-      50% { transform: scale(1.14); box-shadow: 0 0 0 4px #fef08a, 0 8px 18px rgba(250,204,21,0.85); }
+      0%, 100% { transform: scale(1.08); box-shadow: 0 0 0 3px #f59e0b, 0 6px 14px rgba(245,158,11,0.45); }
+      50% { transform: scale(1.14); box-shadow: 0 0 0 4px #fbbf24, 0 8px 18px rgba(245,158,11,0.65); }
     }
     @keyframes gemBlast {
       0% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.32); opacity: 0.8; filter: brightness(1.5); }
+      50% { transform: scale(1.32); opacity: 0.85; filter: brightness(1.3); }
       100% { transform: scale(0.1); opacity: 0; }
     }
     @keyframes comboFloat {
@@ -318,12 +361,12 @@
       100% { opacity: 0; transform: translate(-50%, -32px) scale(1); }
     }
     .m3-shell {
-      background: linear-gradient(180deg, #0c4a6e 0%, #0369a1 45%, #0284c7 100%);
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 55%, #cffafe 100%);
       border-radius: 22px;
       padding: 10px;
-      border: 2.5px solid #38bdf8;
-      box-shadow: 0 10px 24px rgba(3, 105, 161, 0.28), inset 0 2px 10px rgba(255,255,255,0.25);
-      color: #fff;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.14), inset 0 2px 6px rgba(255,255,255,0.7);
+      color: #0c4a6e;
       position: relative;
       overflow: hidden;
     }
@@ -335,40 +378,40 @@
       margin-bottom: 9px;
     }
     .m3-panel {
-      background: linear-gradient(180deg, rgba(12, 74, 110, 0.88), rgba(7, 89, 133, 0.94));
-      border: 1.5px solid #7dd3fc;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #93c5fd;
       border-radius: 15px;
       padding: 5px 6px;
       text-align: center;
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), 0 3px 8px rgba(0,0,0,0.22);
+      box-shadow: 0 3px 8px rgba(14, 165, 233, 0.1);
     }
     .m3-panel-lbl {
-      font-size: 9.5px; font-weight: 900; text-transform: uppercase; color: #bae6fd; letter-spacing: 0.4px;
+      font-size: 9.5px; font-weight: 900; text-transform: uppercase; color: #0284c7; letter-spacing: 0.4px;
     }
     .m3-panel-num {
-      font-size: 18px; font-weight: 900; color: #fff; line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.1;
     }
     .m3-goals-row {
-      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; flex-wrap: wrap;
     }
     .m3-goal-chip {
       display: flex; align-items: center; gap: 4px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
       border-radius: 10px;
       padding: 2px 6px;
-      font-size: 12px; font-weight: 900;
+      font-size: 12px; font-weight: 900; color: #0369a1;
     }
     .m3-goal-chip.done {
-      background: rgba(16, 185, 129, 0.35); border-color: #6ee7b7; color: #a7f3d0;
+      background: #dcfce7; border-color: #34d399; color: #065f46;
     }
     .m3-grid-wrap {
-      background: rgba(7, 46, 73, 0.72);
-      border: 2px solid #38bdf8;
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px solid #7dd3fc;
       border-radius: 18px;
       padding: 6px;
       position: relative;
-      box-shadow: inset 0 4px 14px rgba(0,0,0,0.45);
+      box-shadow: inset 0 2px 8px rgba(14, 165, 233, 0.12);
     }
     .m3-grid {
       display: grid;
@@ -380,8 +423,8 @@
     .m3-cell {
       aspect-ratio: 1 / 1;
       border-radius: 12px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(186, 230, 253, 0.16);
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -394,8 +437,8 @@
       border-radius: 11px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       position: relative;
-      border: 1.5px solid rgba(255,255,255,0.55);
-      box-shadow: 0 3px 6px rgba(0,0,0,0.32), inset 0 2px 3px rgba(255,255,255,0.55);
+      border: 1.5px solid rgba(255,255,255,0.75);
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.16), inset 0 2px 3px rgba(255,255,255,0.55);
       transition: transform 0.12s ease;
     }
     .m3-gem::after {
@@ -405,7 +448,7 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0));
       pointer-events: none;
     }
-    .m3-gem svg { width: 74%; height: 74%; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35)); }
+    .m3-gem svg { width: 74%; height: 74%; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.22)); }
     .m3-gem.selected { animation: gemPulseSel 0.9s infinite; z-index: 4; }
     .m3-gem.spawn { animation: gemPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
     .m3-gem.blast { animation: gemBlast 0.24s ease-out forwards; }
@@ -413,49 +456,50 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
     }
     .m3-boost-btn {
-      background: linear-gradient(180deg, #f59e0b, #d97706);
-      border: 1.5px solid #fef08a;
+      background: linear-gradient(180deg, #fb923c, #ea580c);
+      border: 1.5px solid #fed7aa;
       border-radius: 13px;
       padding: 6px 4px;
       color: #fff;
       font-size: 11px; font-weight: 900;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 4px;
-      box-shadow: 0 3px 0 #92400e;
+      box-shadow: 0 3px 0 #c2410c;
     }
-    .m3-boost-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #92400e; }
-    .m3-boost-btn.armed { background: linear-gradient(180deg, #ef4444, #b91c1c); box-shadow: 0 0 12px #fde047; }
+    .m3-boost-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #c2410c; }
+    .m3-boost-btn.armed { background: linear-gradient(180deg, #ef4444, #dc2626); box-shadow: 0 0 10px #fbbf24; }
     .m3-combo-banner {
       position: absolute; top: 44%; left: 50%;
       background: linear-gradient(135deg, #f59e0b, #ea580c);
       border: 2px solid #fef08a;
       color: #fff; font-size: 14px; font-weight: 900;
       padding: 5px 14px; border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      box-shadow: 0 6px 18px rgba(234,88,12,0.3);
       pointer-events: none; z-index: 15;
       animation: comboFloat 0.95s ease-out forwards;
       white-space: nowrap;
     }
     .m3-overlay {
       position: absolute; inset: 0;
-      background: rgba(7, 46, 73, 0.88);
-      backdrop-filter: blur(3px);
+      background: rgba(240, 249, 255, 0.94);
+      backdrop-filter: blur(4px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 16px; text-align: center; z-index: 20; border-radius: 16px;
+      color: #0c4a6e;
     }
 
-    /* ==================== GAME 3: BIO-KVEST ESCAPE ROOM ==================== */
+    /* ==================== GAME 3: BIO-KVEST ESCAPE ROOM (BRIGHT DAYLIGHT LAB) ==================== */
     @keyframes hotspotRing {
       0%, 100% { r: 11; opacity: 0.95; stroke-width: 2.5; }
       50% { r: 15; opacity: 0.45; stroke-width: 1.5; }
     }
     .quest-shell {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      background: linear-gradient(180deg, #f0f9ff 0%, #e6f4f1 100%);
       border-radius: 22px;
       padding: 10px;
-      border: 2.5px solid #334155;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.32);
-      color: #f8fafc;
+      border: 2px solid #99f6e4;
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.12);
+      color: #0f172a;
       position: relative;
       overflow: hidden;
     }
@@ -464,33 +508,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid #475569;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
       border-radius: 14px;
       padding: 6px 9px;
       margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .quest-room-title { font-size: 12.5px; font-weight: 900; color: #38bdf8; }
+    .quest-room-title { font-size: 12.5px; font-weight: 900; color: #047857; }
     .quest-timer {
-      background: #0f172a; border: 1px solid #fbbf24; color: #fde047;
+      background: #fefce8; border: 1.5px solid #f59e0b; color: #b45309;
       font-family: "Courier New", monospace; font-size: 13px; font-weight: 900;
       padding: 2px 8px; border-radius: 8px;
     }
     .quest-hint-btn {
-      background: linear-gradient(180deg, #f59e0b, #d97706);
-      border: 1.5px solid #fef08a;
+      background: linear-gradient(180deg, #fb923c, #ea580c);
+      border: 1.5px solid #fed7aa;
       color: #fff; font-size: 11px; font-weight: 900;
       padding: 4px 9px; border-radius: 10px; cursor: pointer;
     }
     .quest-main-area {
       display: grid;
-      grid-template-columns: 56px 1fr;
+      grid-template-columns: 58px 1fr;
       gap: 7px;
       align-items: stretch;
     }
     .quest-inv-bar {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1.5px solid #475569;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
       border-radius: 14px;
       padding: 5px 4px;
       display: flex;
@@ -498,76 +543,238 @@
       gap: 5px;
     }
     .quest-inv-lbl {
-      font-size: 8.5px; font-weight: 900; text-align: center; color: #94a3b8; text-transform: uppercase;
+      font-size: 8.5px; font-weight: 900; text-align: center; color: #0f766e; text-transform: uppercase;
     }
     .quest-slot {
       aspect-ratio: 1 / 1;
       border-radius: 10px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1.5px solid #334155;
+      background: #f1f5f9;
+      border: 1.5px dashed #cbd5e1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       cursor: pointer; position: relative; padding: 2px;
       transition: all 0.15s ease;
     }
     .quest-slot.filled {
-      background: linear-gradient(135deg, #1e3a8a, #0f766e);
-      border-color: #38bdf8;
+      background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
+      border: 1.5px solid #10b981;
     }
     .quest-slot.selected {
-      border-color: #fde047;
-      box-shadow: 0 0 0 2.5px #facc15;
+      border-color: #f97316;
+      box-shadow: 0 0 0 2.5px #fb923c;
       transform: scale(1.05);
     }
     .quest-slot span {
-      font-size: 7.5px; font-weight: 800; color: #e2e8f0; line-height: 1; margin-top: 1px;
+      font-size: 7.5px; font-weight: 800; color: #0f172a; line-height: 1; margin-top: 1px;
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .quest-room-view {
-      background: #1e293b;
-      border: 2px solid #475569;
+      background: #e6f4f7;
+      border: 2px solid #94a3b8;
       border-radius: 16px;
       overflow: hidden;
       position: relative;
     }
     .quest-hotspot { cursor: pointer; }
     .quest-hs-ring {
-      fill: rgba(250, 204, 21, 0.18);
-      stroke: #fde047;
+      fill: rgba(249, 115, 22, 0.22);
+      stroke: #ea580c;
       animation: hotspotRing 1.5s infinite;
     }
     .quest-msg-bar {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1.5px solid #334155;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       padding: 7px 10px;
       margin-top: 8px;
       font-size: 12px;
-      color: #e2e8f0;
+      color: #1e293b;
       min-height: 36px;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     .quest-zoom-overlay {
       position: absolute; inset: 0;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(248, 250, 252, 0.97);
       backdrop-filter: blur(4px);
       z-index: 25;
       padding: 12px;
       display: flex; flex-direction: column; justify-content: space-between;
       border-radius: 18px;
+      color: #0f172a;
     }
     .quest-keypad {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px;
     }
     .quest-key {
-      background: #334155; border: 1.5px solid #64748b; color: #fff;
+      background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a;
       border-radius: 10px; padding: 8px 4px; font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 2px 0 #cbd5e1;
     }
-    .quest-key:active { background: #0d9488; }
+    .quest-key:active { background: #d1fae5; transform: translateY(1px); }
     .quest-disp {
-      background: #020617; border: 2px solid #10b981; color: #34d399;
+      background: #ecfdf5; border: 2px solid #10b981; color: #065f46;
       font-family: "Courier New", monospace; font-size: 20px; font-weight: 900;
       text-align: center; padding: 6px; border-radius: 10px; letter-spacing: 4px;
       margin-top: 6px;
+    }
+
+    /* ==================== GAME 4: DNK SPRINT (BRIGHT LAB ARENA) ==================== */
+    @keyframes sprintShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .sprint-shell {
+      background: linear-gradient(180deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 2px solid #5eead4;
+      border-radius: 22px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sprint-hud {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px;
+    }
+    .sprint-stat {
+      background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 12px;
+      padding: 5px 6px; text-align: center;
+    }
+    .sprint-stat-lbl { font-size: 9.5px; font-weight: 800; color: #0d9488; text-transform: uppercase; }
+    .sprint-stat-val { font-size: 16px; font-weight: 900; color: #0f172a; }
+    .sprint-arena {
+      position: relative;
+      height: 235px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 72%, #fee2e2 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .sprint-arena.shake { animation: sprintShake 0.25s ease; }
+    .sprint-danger-line {
+      position: absolute; bottom: 26px; left: 0; right: 0; height: 2px;
+      border-top: 2px dashed #f87171;
+      pointer-events: none;
+    }
+    .sprint-orb {
+      position: absolute;
+      width: 58px; height: 58px;
+      margin-left: -29px;
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 900;
+      border: 2.5px solid rgba(255,255,255,0.88);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16), inset 0 2px 4px rgba(255,255,255,0.5);
+    }
+    .sprint-orb.active-target {
+      box-shadow: 0 0 0 4px #fbbf24, 0 8px 18px rgba(245, 158, 11, 0.42);
+      transform: scale(1.07);
+    }
+    .sprint-btns {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 9px;
+    }
+    .sprint-key {
+      border: 2px solid rgba(255,255,255,0.75);
+      border-radius: 15px;
+      padding: 11px 4px;
+      color: #fff;
+      font-size: 18px; font-weight: 900;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; line-height: 1.05;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18);
+    }
+    .sprint-key small { font-size: 9px; font-weight: 800; opacity: 0.94; margin-top: 2px; }
+    .sprint-key:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(15,23,42,0.18); }
+
+    /* ==================== GAME 5: BIO-DETEKTIV (BRIGHT FORENSIC DOSSIER) ==================== */
+    .det-shell {
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%, #ecfdf5 100%);
+      border: 2px solid #fcd34d;
+      border-radius: 22px;
+      padding: 11px;
+    }
+    .det-evidence-box {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
+    }
+    .det-opt-card {
+      background: #ffffff;
+      border: 2px solid #dce3e8;
+      border-radius: 15px;
+      padding: 10px 11px;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .det-opt-card:hover { border-color: #10b981; background: #f0fdf4; }
+    .det-opt-card.correct { border-color: #16a34a; background: #dcfce7; }
+    .det-opt-card.wrong { border-color: #dc2626; background: #fee2e2; }
+
+    /* ==================== GAME 6: IMMUNITET MUDOFAASI (BRIGHT VESSEL TD) ==================== */
+    .imm-shell {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 2px solid #fda4af;
+      border-radius: 22px;
+      padding: 10px;
+      color: #881337;
+    }
+    .imm-hud {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px;
+    }
+    .imm-stat {
+      background: #ffffff; border: 1.5px solid #fecdd3; border-radius: 12px;
+      padding: 4px 3px; text-align: center;
+    }
+    .imm-stat-lbl { font-size: 8.8px; font-weight: 800; color: #be123c; text-transform: uppercase; }
+    .imm-stat-val { font-size: 14px; font-weight: 900; color: #0f172a; }
+    .imm-vessel-box {
+      background: #fff;
+      border: 2px solid #fb7185;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .imm-tower-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .imm-tbtn {
+      background: #ffffff;
+      border: 2px solid #fecdd3;
+      border-radius: 14px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; font-weight: 800; color: #1e293b; text-align: center;
+    }
+    .imm-tbtn.selected {
+      border-color: #059669; background: #ecfdf5; color: #065f46;
+      box-shadow: 0 0 0 2px #6ee7b7;
+    }
+
+    /* ==================== GAME 7: EKOTIZIM BALANSI (BRIGHT NATURE SIM) ==================== */
+    .eco-sim-shell {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%);
+      border: 2px solid #86efac;
+      border-radius: 22px;
+      padding: 10px;
+    }
+    .eco-slider-card {
+      background: #ffffff;
+      border: 1.5px solid #d1fae5;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-top: 7px;
+    }
+    .eco-slider-row {
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800;
+    }
+    .eco-slider-card input[type="range"] {
+      width: 100%; accent-color: #059669; margin: 4px 0 0 0;
     }
 
     /* ==================== VIRTUAL LABORATORIES ==================== */
@@ -631,7 +838,7 @@
       </div>
       <div>
         <div class="brand-title">BioCalculator</div>
-        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.5</div>
+        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.6</div>
       </div>
     </div>
     <div class="header-actions">
@@ -1334,12 +1541,37 @@
       <button class="seg-btn" id="mainGameModeLabs" onclick="switchGameMain('labs')">🔬 <span data-i18n="gm_labs">Laboratoriya</span></button>
     </div>
 
-    <!-- SUB-SECTION A: O'YINLAR (1. EVOLYUTSIYA 2048, 2. HUJAYRA MATCH-3, 3. BIO-KVEST) -->
+    <!-- SUB-SECTION A: O'YINLAR (7 TA INTERAKTIV BIOLOGIK O'YIN) -->
     <div id="pane-games">
-      <div class="seg-bar" style="background:#e6f4f1;">
-        <button class="seg-btn active" id="subGame2048" onclick="switchGameSub('2048')">🧬 <span data-i18n="g_tab_2048">Evolyutsiya 2048</span></button>
-        <button class="seg-btn" id="subGameMatch3" onclick="switchGameSub('match3')">🧫 <span data-i18n="g_tab_m3">Match-3</span></button>
-        <button class="seg-btn" id="subGameQuest" onclick="switchGameSub('quest')">🔐 <span data-i18n="g_tab_quest">Bio-Kvest</span></button>
+      <div class="game-sub-grid">
+        <button class="g-tab active" id="subGame2048" onclick="switchGameSub('2048')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M7 3c0 5 10 5 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>
+          <span data-i18n="g_tab_2048">2048</span>
+        </button>
+        <button class="g-tab" id="subGameMatch3" onclick="switchGameSub('match3')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="12" cy="16" r="3.5"/></svg>
+          <span data-i18n="g_tab_m3">Match-3</span>
+        </button>
+        <button class="g-tab" id="subGameQuest" onclick="switchGameSub('quest')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span data-i18n="g_tab_quest">Bio-Kvest</span>
+        </button>
+        <button class="g-tab" id="subGameSprint" onclick="switchGameSub('sprint')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.2"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/></svg>
+          <span data-i18n="g_tab_sprint">DNK Sprint</span>
+        </button>
+        <button class="g-tab" id="subGameDetective" onclick="switchGameSub('detective')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="g_tab_det">Bio-Detektiv</span>
+        </button>
+        <button class="g-tab" id="subGameImmune" onclick="switchGameSub('immune')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="g_tab_imm">Immunitet</span>
+        </button>
+        <button class="g-tab" id="subGameEcoSim" onclick="switchGameSub('ecosim')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-i18n="g_tab_eco">Ekotizim</span>
+        </button>
       </div>
 
       <!-- GAME 1: EVOLYUTSIYA 2048 -->
@@ -1418,7 +1650,7 @@
         </div>
       </div>
 
-      <!-- GAME 3: BIO-KVEST ESCAPE ROOM (MICROSCOPE MITOSIS, CHARGAFF SAFE, TRANSLATION DOOR) -->
+      <!-- GAME 3: BIO-KVEST ESCAPE ROOM -->
       <div id="game-quest-card" class="card hidden">
         <div class="card-head">
           <div>
@@ -1436,30 +1668,202 @@
           </div>
 
           <div class="quest-main-area">
-            <!-- LEFT INVENTORY SLOTS -->
             <div class="quest-inv-bar">
               <div class="quest-inv-lbl" data-i18n="bq_inv">Inventar</div>
               <div id="bqInvSlots" style="display:flex;flex-direction:column;gap:5px;"></div>
             </div>
 
-            <!-- INTERACTIVE LABORATORY ROOM SVG -->
             <div class="quest-room-view">
               <svg id="bqRoomSvg" viewBox="0 0 300 330" style="width:100%; height:335px; display:block;"></svg>
             </div>
           </div>
 
-          <!-- STATUS / DIALOGUE BAR -->
           <div class="quest-msg-bar">
             <span id="bqMsgText">🔍 Laboratoriyani ko‘zdan kechiring va miltillayotgan nuqtalarni bosing!</span>
           </div>
 
-          <!-- ZOOM-IN PUZZLE / CLUE MODAL INSIDE QUEST SHELL -->
           <div id="bqZoomModal" class="quest-zoom-overlay hidden"></div>
         </div>
 
         <div class="btn-row">
           <button class="btn btn-primary" onclick="resetBioQuest()" data-i18n="g2048_new">Yangi o‘yin</button>
           <button class="btn btn-soft" onclick="showBioQuestHint()">💡 <span data-i18n="bq_hint">Yordam</span></button>
+        </div>
+      </div>
+
+      <!-- GAME 4: DNK SPRINT (KOMPLEMENTARLIK & TEZKOR REPLIKATSIYA) -->
+      <div id="game-sprint-card" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="sp_title">DNK Sprint</h2>
+            <p class="card-desc" data-i18n="sp_desc">Yuqoridan tushayotgan DNK nukleotidiga vaqt tugamasidan komplementar juftini bosing!</p>
+          </div>
+          <span class="badge-pill" id="spBestBadge">Rekord: 0</span>
+        </div>
+
+        <div class="seg-bar">
+          <button class="seg-btn active" id="spModeRep" onclick="setSprintMode('rep')">🧬 <span data-i18n="sp_m_rep">Replikatsiya (A↔T, G↔C)</span></button>
+          <button class="seg-btn" id="spModeTr" onclick="setSprintMode('tr')">📜 <span data-i18n="sp_m_tr">Transkripsiya (A→U)</span></button>
+        </div>
+
+        <div class="sprint-shell">
+          <div class="sprint-hud">
+            <div class="sprint-stat">
+              <div class="sprint-stat-lbl" data-i18n="m3_score">Ball</div>
+              <div class="sprint-stat-val" id="spScoreVal">0</div>
+            </div>
+            <div class="sprint-stat">
+              <div class="sprint-stat-lbl" data-i18n="sp_combo">Seriya</div>
+              <div class="sprint-stat-val" id="spComboVal">×1</div>
+            </div>
+            <div class="sprint-stat">
+              <div class="sprint-stat-lbl" data-i18n="sp_lives">Jon</div>
+              <div class="sprint-stat-val" id="spLivesVal">❤️❤️❤️</div>
+            </div>
+          </div>
+
+          <div class="sprint-arena" id="spArena">
+            <svg viewBox="0 0 320 235" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.22;pointer-events:none;">
+              <path d="M55,0 Q130,58 55,117 T55,235" fill="none" stroke="#0d9488" stroke-width="5"/>
+              <path d="M115,0 Q40,58 115,117 T115,235" fill="none" stroke="#0284c7" stroke-width="5"/>
+              <path d="M215,0 Q290,58 215,117 T215,235" fill="none" stroke="#059669" stroke-width="5"/>
+              <path d="M275,0 Q200,58 275,117 T275,235" fill="none" stroke="#f97316" stroke-width="5"/>
+            </svg>
+            <div class="sprint-danger-line"></div>
+            <div id="spOrbsLayer" style="position:absolute;inset:0;"></div>
+            <div id="spFeedback" style="position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:#0f766e;"></div>
+            <div id="spOverlay" class="m3-overlay"></div>
+          </div>
+
+          <div class="sprint-btns" id="spBtnsRow"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="spStartBtn" onclick="startSprintGame()" data-i18n="sp_start">▶ Boshlash</button>
+          <button class="btn btn-sec" onclick="toggleSprintPause()" id="spPauseBtn" data-i18n="sp_pause">⏸ Pauza</button>
+        </div>
+      </div>
+
+      <!-- GAME 5: BIO-DETEKTIV: QON VA IRSIYAT -->
+      <div id="game-detective-card" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="det_title">Bio-Detektiv: Qon va Irsiyat</h2>
+            <p class="card-desc" data-i18n="det_desc">Pennet qoidalari, qon guruhlari va irsiy belgilarga qarab haqiqiy egasi yoki ota-onani toping!</p>
+          </div>
+          <span class="badge-pill" id="detProgBadge">1 / 6</span>
+        </div>
+
+        <div class="det-shell">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12.5px;font-weight:900;color:#b45309;" id="detCaseTag">🔎 Ish #1</span>
+            <span class="badge-pill" id="detScoreBadge">Ball: 0</span>
+          </div>
+
+          <div class="det-evidence-box">
+            <div id="detVisualSvg" style="margin-bottom:7px;"></div>
+            <div id="detStoryText" style="font-size:13px;color:#1e293b;font-weight:600;"></div>
+          </div>
+
+          <div id="detOptionsBox"></div>
+          <div id="detFeedbackBox" class="hidden" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-soft" onclick="showDetHint()" data-i18n="det_hint">💡 Pennet maslahati</button>
+          <button class="btn btn-primary hidden" id="detNextBtn" onclick="nextDetCase()" data-i18n="det_next">Keyingi ish ▶</button>
+          <button class="btn btn-sec" onclick="resetDetective()" data-i18n="cs_restart">↺ Qayta</button>
+        </div>
+      </div>
+
+      <!-- GAME 6: IMMUNITET MUDOFAASI (TOWER DEFENSE) -->
+      <div id="game-immune-card" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="imm_title">Immunitet Mudofaasi</h2>
+            <p class="card-desc" data-i18n="imm_desc">Qon tomiri bo‘ylab kelayotgan patogenlarga mos immun hujayralarni joylashtiring!</p>
+          </div>
+          <span class="badge-pill" id="immWaveBadge">To‘lqin 1/5</span>
+        </div>
+
+        <div class="imm-shell">
+          <div class="imm-hud">
+            <div class="imm-stat">
+              <div class="imm-stat-lbl" data-i18n="imm_hp">Sog‘liq</div>
+              <div class="imm-stat-val" id="immHpVal">❤️ 10</div>
+            </div>
+            <div class="imm-stat">
+              <div class="imm-stat-lbl">ATF</div>
+              <div class="imm-stat-val" id="immAtpVal">⚡ 120</div>
+            </div>
+            <div class="imm-stat">
+              <div class="imm-stat-lbl" data-i18n="imm_def">Yo‘qotildi</div>
+              <div class="imm-stat-val" id="immKillVal">0</div>
+            </div>
+            <div class="imm-stat">
+              <div class="imm-stat-lbl" data-i18n="imm_wave">To‘lqin</div>
+              <div class="imm-stat-val" id="immWaveNum">1/5</div>
+            </div>
+          </div>
+
+          <div class="imm-vessel-box">
+            <svg id="immSvg" viewBox="0 0 360 195" style="width:100%;height:198px;display:block;"></svg>
+            <div id="immOverlay" class="m3-overlay hidden"></div>
+          </div>
+
+          <div class="imm-tower-bar" id="immTowerBar"></div>
+          <div id="immTipBar" style="margin-top:7px;font-size:11.5px;font-weight:700;color:#9f1239;background:#fff;border:1px solid #fecdd3;border-radius:10px;padding:6px 8px;"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="immWaveBtn" onclick="startImmuneWave()" data-i18n="imm_start">▶ To‘lqinni boshlash</button>
+          <button class="btn btn-sec" onclick="resetImmuneGame()" data-i18n="cs_restart">↺ Qayta</button>
+        </div>
+      </div>
+
+      <!-- GAME 7: EKOTIZIM BALANSI (OZIQ ZANJIRI SIMULYATORI) -->
+      <div id="game-eco-card" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="es_title">Ekotizim Balansi</h2>
+            <p class="card-desc" data-i18n="es_desc">O‘t, o‘txo‘r va yirtqichlar sonini boshqarib ekotizimni 10 yil barqaror saqlang!</p>
+          </div>
+          <span class="badge-pill" id="esYearBadge">Yil: 0 / 10</span>
+        </div>
+
+        <div class="seg-bar">
+          <button class="seg-btn active" id="esBiomeForest" onclick="setEcoBiome('forest')">🌲 <span data-i18n="es_forest">O‘rmon ekotizimi</span></button>
+          <button class="seg-btn" id="esBiomeLake" onclick="setEcoBiome('lake')">🌊 <span data-i18n="es_lake">Ko‘l ekotizimi</span></button>
+        </div>
+
+        <div class="eco-sim-shell">
+          <div style="background:#fff;border:1.5px solid #a7f3d0;border-radius:16px;overflow:hidden;">
+            <svg id="esSceneSvg" viewBox="0 0 360 140" style="width:100%;height:142px;display:block;"></svg>
+          </div>
+
+          <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:6px;margin-top:8px;">
+            <div style="font-size:11px;font-weight:800;color:#0f766e;margin-bottom:3px;" data-i18n="es_chart_lbl">📈 Populyatsiya to‘lqinlari grafigi (0–10 yil)</div>
+            <svg id="esChartSvg" viewBox="0 0 340 105" style="width:100%;height:105px;display:block;"></svg>
+          </div>
+
+          <div class="eco-slider-card">
+            <div class="eco-slider-row"><span id="esLblP" style="color:#15803d;">🌿 O‘tlar</span><strong id="esValP" style="color:#15803d;">80</strong></div>
+            <input type="range" id="esSlideP" min="10" max="140" value="80" oninput="onEcoSliderChange()" />
+
+            <div class="eco-slider-row" style="margin-top:6px;"><span id="esLblH" style="color:#d97706;">🐇 Quyonlar</span><strong id="esValH" style="color:#d97706;">36</strong></div>
+            <input type="range" id="esSlideH" min="5" max="100" value="36" oninput="onEcoSliderChange()" />
+
+            <div class="eco-slider-row" style="margin-top:6px;"><span id="esLblC" style="color:#0284c7;">🐺 Bo‘rilar</span><strong id="esValC" style="color:#0284c7;">12</strong></div>
+            <input type="range" id="esSlideC" min="2" max="50" value="12" oninput="onEcoSliderChange()" />
+          </div>
+
+          <div id="esStatusBox" class="step-box" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="esStepBtn" onclick="stepEcoSimYear()" data-i18n="es_step">⏭ +1 Yil</button>
+          <button class="btn btn-orange" id="esAutoBtn" onclick="toggleEcoAuto()" data-i18n="es_auto">▶ 10 Yil Avto</button>
+          <button class="btn btn-sec" onclick="resetEcoSim()" data-i18n="cs_restart">↺ Qayta</button>
         </div>
       </div>
     </div>
@@ -1570,7 +1974,7 @@ function toggleHelp(show) {
 
 const I18N = {
   uz: {
-    subtitle: "BIOLOGIYA YORDAMCHISI V4.5",
+    subtitle: "BIOLOGIYA YORDAMCHISI V4.6",
     nav_calc: "Kalkulyator", nav_pennet: "Pennet", nav_eng: "Gen injeneriya", nav_game: "O‘yin",
     tab_dna: "DNK / RNK", tab_eco: "Oziq zanjiri", tab_mit: "Mitoz / Meyoz", tab_eng: "Energiya", tab_pho: "Fotosintez",
     btn_calc: "Hisoblash", btn_clear: "Tozalash", btn_sample: "Namuna", btn_reset: "Tiklash",
@@ -1699,7 +2103,23 @@ const I18N = {
     atl_badge: "10 ta atama",
 
     gm_games: "O‘yinlar", gm_labs: "Laboratoriya",
-    g_tab_2048: "Evolyutsiya 2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Kvest",
+    g_tab_2048: "2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Kvest",
+    g_tab_sprint: "DNK Sprint", g_tab_det: "Bio-Detektiv", g_tab_imm: "Immunitet", g_tab_eco: "Ekotizim",
+    sp_title: "DNK Sprint",
+    sp_desc: "Yuqoridan tushayotgan DNK nukleotidiga vaqt tugamasidan komplementar juftini bosing!",
+    sp_m_rep: "Replikatsiya (A↔T, G↔C)", sp_m_tr: "Transkripsiya (A→U)",
+    sp_combo: "Seriya", sp_lives: "Jon", sp_start: "▶ Boshlash", sp_pause: "⏸ Pauza",
+    det_title: "Bio-Detektiv: Qon va Irsiyat",
+    det_desc: "Pennet qoidalari, qon guruhlari va irsiy belgilarga qarab haqiqiy egasi yoki ota-onani toping!",
+    det_hint: "💡 Pennet maslahati", det_next: "Keyingi ish ▶",
+    imm_title: "Immunitet Mudofaasi",
+    imm_desc: "Qon tomiri bo‘ylab kelayotgan patogenlarga mos immun hujayralarni joylashtiring!",
+    imm_hp: "Sog‘liq", imm_def: "Yo‘qotildi", imm_wave: "To‘lqin", imm_start: "▶ To‘lqinni boshlash",
+    es_title: "Ekotizim Balansi",
+    es_desc: "O‘t, o‘txo‘r va yirtqichlar sonini boshqarib ekotizimni 10 yil barqaror saqlang!",
+    es_forest: "O‘rmon ekotizimi", es_lake: "Ko‘l ekotizimi",
+    es_chart_lbl: "📈 Populyatsiya to‘lqinlari grafigi (0–10 yil)",
+    es_step: "⏭ +1 Yil", es_auto: "▶ 10 Yil Avto",
     g2048_title: "Evolyutsiya 2048",
     g2048_desc: "Bir xil darajalarni birlashtirib Atomdan Biosferagacha yetib boring!",
     g2048_new: "Yangi o‘yin",
@@ -1722,7 +2142,7 @@ const I18N = {
     l2_p1: "1. Transkripsiya (Yadro)", l2_p2: "2. Translyatsiya (Ribosoma)"
   },
   ru: {
-    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.5",
+    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.6",
     nav_calc: "Калькулятор", nav_pennet: "Пеннет", nav_eng: "Ген. инженерия", nav_game: "Игра",
     tab_dna: "ДНК / РНК", tab_eco: "Цепь питания", tab_mit: "Митоз / Мейоз", tab_eng: "Энергия", tab_pho: "Фотосинтез",
     btn_calc: "Рассчитать", btn_clear: "Очистить", btn_sample: "Пример", btn_reset: "Сброс",
@@ -1851,7 +2271,23 @@ const I18N = {
     atl_badge: "10 терминов",
 
     gm_games: "Игры", gm_labs: "Лаборатория",
-    g_tab_2048: "Эволюция 2048", g_tab_m3: "Match-3", g_tab_quest: "Био-Квест",
+    g_tab_2048: "2048", g_tab_m3: "Match-3", g_tab_quest: "Био-Квест",
+    g_tab_sprint: "ДНК Спринт", g_tab_det: "Био-Детектив", g_tab_imm: "Иммунитет", g_tab_eco: "Экосистема",
+    sp_title: "ДНК Спринт",
+    sp_desc: "Успейте нажать комплементарный нуклеотид к падающему основанию ДНК!",
+    sp_m_rep: "Репликация (A↔T, G↔C)", sp_m_tr: "Транскрипция (A→U)",
+    sp_combo: "Серия", sp_lives: "Жизни", sp_start: "▶ Старт", sp_pause: "⏸ Пауза",
+    det_title: "Био-Детектив: Кровь и Наследственность",
+    det_desc: "Используя законы Пеннета, группы крови и сцепленные признаки, раскройте генетические дела!",
+    det_hint: "💡 Подсказка Пеннета", det_next: "Следующее дело ▶",
+    imm_title: "Иммунная Оборона",
+    imm_desc: "Разместите нужные иммунные клетки вдоль сосуда против бактерий и вирусов!",
+    imm_hp: "Здоровье", imm_def: "Уничтожено", imm_wave: "Волна", imm_start: "▶ Начать волну",
+    es_title: "Баланс Экосистемы",
+    es_desc: "Настройте численность растений, травоядных и хищников и удержите равновесие 10 лет!",
+    es_forest: "Лесная экосистема", es_lake: "Озёрная экосистема",
+    es_chart_lbl: "📈 График популяционных волн (0–10 лет)",
+    es_step: "⏭ +1 Год", es_auto: "▶ 10 Лет Авто",
     g2048_title: "Эволюция 2048",
     g2048_desc: "Объединяйте одинаковые уровни от Атома до Биосферы!",
     g2048_new: "Новая игра",
@@ -1874,7 +2310,7 @@ const I18N = {
     l2_p1: "1. Транскрипция (Ядро)", l2_p2: "2. Трансляция (Рибосома)"
   },
   en: {
-    subtitle: "BIOLOGY ASSISTANT V4.5",
+    subtitle: "BIOLOGY ASSISTANT V4.6",
     nav_calc: "Calculator", nav_pennet: "Punnett", nav_eng: "Gen. Engineering", nav_game: "Game",
     tab_dna: "DNA / RNA", tab_eco: "Food Chain", tab_mit: "Mitosis / Meiosis", tab_eng: "Energy", tab_pho: "Photosynthesis",
     btn_calc: "Calculate", btn_clear: "Clear", btn_sample: "Sample", btn_reset: "Reset",
@@ -2003,7 +2439,23 @@ const I18N = {
     atl_badge: "10 Terms",
 
     gm_games: "Games", gm_labs: "Virtual Lab",
-    g_tab_2048: "Evolution 2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Quest",
+    g_tab_2048: "2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Quest",
+    g_tab_sprint: "DNA Sprint", g_tab_det: "Bio-Detective", g_tab_imm: "Immunity TD", g_tab_eco: "Ecosystem",
+    sp_title: "DNA Sprint",
+    sp_desc: "Tap the complementary nucleotide before the falling DNA base reaches the danger line!",
+    sp_m_rep: "Replication (A↔T, G↔C)", sp_m_tr: "Transcription (A→U)",
+    sp_combo: "Streak", sp_lives: "Lives", sp_start: "▶ Start", sp_pause: "⏸ Pause",
+    det_title: "Bio-Detective: Blood & Heredity",
+    det_desc: "Use Punnett rules, blood types, and sex-linked traits to solve forensic genetics mysteries!",
+    det_hint: "💡 Punnett Hint", det_next: "Next Case ▶",
+    imm_title: "Immunity Defense",
+    imm_desc: "Deploy matching immune cells along the blood vessel to neutralize bacteria and viruses!",
+    imm_hp: "Health", imm_def: "Defeated", imm_wave: "Wave", imm_start: "▶ Start Wave",
+    es_title: "Ecosystem Balance",
+    es_desc: "Balance producers, herbivores, and predators to keep the ecosystem thriving for 10 years!",
+    es_forest: "Forest Ecosystem", es_lake: "Lake Ecosystem",
+    es_chart_lbl: "📈 Population Waves Chart (Years 0–10)",
+    es_step: "⏭ +1 Year", es_auto: "▶ 10-Yr Auto",
     g2048_title: "Evolution 2048",
     g2048_desc: "Merge matching biological levels from Atom all the way to Biosphere!",
     g2048_new: "New Game",
@@ -2069,6 +2521,10 @@ function setLang(lang, btn) {
   renderGame();
   renderM3HUD();
   renderBioQuest();
+  renderSprintUI();
+  renderDetectiveCase();
+  renderImmuneUI();
+  renderEcoSim();
   renderLab1();
   renderLab2();
   if (!document.getElementById("helpModal").classList.contains("hidden")) renderHelpModal();
@@ -2160,10 +2616,17 @@ function switchMain(sec, btn) {
   document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   if (sec === "pennet") calcPunnett();
+  if (sec !== "game") {
+    pauseLiveGameLoops();
+  }
   if (sec === "game") {
     renderGame();
     renderM3HUD();
     renderBioQuest();
+    renderSprintUI();
+    renderDetectiveCase();
+    renderImmuneUI();
+    renderEcoSim();
     renderLab1();
     renderLab2();
   }
@@ -3977,23 +4440,52 @@ function switchGameMain(mode) {
     renderGame();
     renderM3HUD();
     renderBioQuest();
+    renderSprintUI();
+    renderDetectiveCase();
+    renderImmuneUI();
+    renderEcoSim();
   } else {
+    pauseLiveGameLoops();
     renderLab1();
     renderLab2();
   }
 }
 
+function pauseLiveGameLoops() {
+  if (typeof spState !== "undefined" && spState.running && !spState.paused) {
+    spState.paused = true;
+    renderSprintUI();
+  }
+  if (typeof esState !== "undefined" && esState.autoTimer) {
+    clearInterval(esState.autoTimer);
+    esState.autoTimer = null;
+    renderEcoSim();
+  }
+}
+
 function switchGameSub(sub) {
   activeGameSub = sub;
-  document.getElementById("subGame2048").classList.toggle("active", sub === "2048");
-  document.getElementById("subGameMatch3").classList.toggle("active", sub === "match3");
-  document.getElementById("subGameQuest").classList.toggle("active", sub === "quest");
-  document.getElementById("game-2048-card").classList.toggle("hidden", sub !== "2048");
-  document.getElementById("game-match3-card").classList.toggle("hidden", sub !== "match3");
-  document.getElementById("game-quest-card").classList.toggle("hidden", sub !== "quest");
+  pauseLiveGameLoops();
+  const map = {
+    "2048": ["subGame2048", "game-2048-card"],
+    "match3": ["subGameMatch3", "game-match3-card"],
+    "quest": ["subGameQuest", "game-quest-card"],
+    "sprint": ["subGameSprint", "game-sprint-card"],
+    "detective": ["subGameDetective", "game-detective-card"],
+    "immune": ["subGameImmune", "game-immune-card"],
+    "ecosim": ["subGameEcoSim", "game-eco-card"]
+  };
+  Object.entries(map).forEach(([k, [btnId, cardId]]) => {
+    document.getElementById(btnId).classList.toggle("active", k === sub);
+    document.getElementById(cardId).classList.toggle("hidden", k !== sub);
+  });
   if (sub === "2048") renderGame();
   else if (sub === "match3") renderM3HUD();
-  else renderBioQuest();
+  else if (sub === "quest") renderBioQuest();
+  else if (sub === "sprint") renderSprintUI();
+  else if (sub === "detective") renderDetectiveCase();
+  else if (sub === "immune") renderImmuneUI();
+  else if (sub === "ecosim") renderEcoSim();
 }
 
 function switchLabSub(num) {
@@ -4691,19 +5183,19 @@ function openBqHotspot(spot) {
       zm.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#38bdf8;font-size:14px;">${title}</strong>
+            <strong style="color:#0369a1;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
-          <svg viewBox="0 0 260 105" style="width:100%;height:105px;background:#020617;border-radius:12px;margin-top:6px;border:1.5px solid #0d9488;">
-            <ellipse cx="130" cy="52" rx="95" ry="42" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+          <svg viewBox="0 0 260 105" style="width:100%;height:105px;background:#ecfdf5;border-radius:12px;margin-top:6px;border:1.5px solid #10b981;">
+            <ellipse cx="130" cy="52" rx="95" ry="42" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
             <circle cx="48" cy="52" r="5" fill="#fbbf24"/><circle cx="212" cy="52" r="5" fill="#fbbf24"/>
             <path d="M48 52 L98 28 M48 52 L98 44 M48 52 L98 60 M48 52 L98 76" stroke="#6ee7b7" stroke-dasharray="3,2"/>
             <path d="M212 52 L162 28 M212 52 L162 44 M212 52 L162 60 M212 52 L162 76" stroke="#6ee7b7" stroke-dasharray="3,2"/>
             <path d="M104 24 L94 28 L104 32 M104 40 L94 44 L104 48 M104 56 L94 60 L104 64 M104 72 L94 76 L104 80" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
             <path d="M156 24 L166 28 L156 32 M156 40 L166 44 L156 48 M156 56 L166 60 L156 64 M156 72 L166 76 L156 80" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-            <text x="130" y="16" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">2n = 4 (Anafaza)</text>
+            <text x="130" y="16" text-anchor="middle" font-size="9.5" font-weight="900" fill="#065f46">2n = 4 (Anafaza)</text>
           </svg>
-          <div style="font-size:12px;margin-top:6px;color:#e2e8f0;">${qTxt}</div>
+          <div style="font-size:12px;margin-top:6px;color:#1e293b;">${qTxt}</div>
           <div class="quest-disp" id="bqKeypadDisp">—</div>
           <div class="quest-keypad">
             ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
@@ -4726,7 +5218,7 @@ function openBqHotspot(spot) {
       zm.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#fbbf24;font-size:14px;">${title}</strong>
+            <strong style="color:#b45309;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
           <div class="box-panel" style="background:#fefce8;color:#422006;border-color:#fde047;font-size:13px;margin-top:10px;">
@@ -4754,10 +5246,10 @@ function openBqHotspot(spot) {
       zm.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#38bdf8;font-size:14px;">${title}</strong>
+            <strong style="color:#0369a1;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
-          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
           <div class="quest-disp" id="bqKeypadDisp">—</div>
           <div class="quest-keypad">
             ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
@@ -4778,17 +5270,17 @@ function openBqHotspot(spot) {
       }
       bqState.codeTableRead = true;
       const title = L === "ru" ? "3. Трансляция и Генетический Код" : (L === "en" ? "3. Translation & Genetic Code" : "3. Translyatsiya va Genetik Kod");
-      const qTxt = L === "ru" ? "Цепь и-РНК: <strong style='color:#fde047;'>AUG - UUU - GCA</strong><br>По таблице ниже составьте 3-буквенный код белка и введите его:"
-        : (L === "en" ? "mRNA sequence: <strong style='color:#fde047;'>AUG - UUU - GCA</strong><br>Translate into the 3-letter amino acid code using the table below:"
-        : "i-RNK zanjiri: <strong style='color:#fde047;'>AUG - UUU - GCA</strong><br>Quyidagi jadvaldan foydalanib 3 harfli oqsil kodini tering:");
+      const qTxt = L === "ru" ? "Цепь и-РНК: <strong style='color:#0f766e;'>AUG - UUU - GCA</strong><br>По таблице ниже составьте 3-буквенный код белка и введите его:"
+        : (L === "en" ? "mRNA sequence: <strong style='color:#0f766e;'>AUG - UUU - GCA</strong><br>Translate into the 3-letter amino acid code using the table below:"
+        : "i-RNK zanjiri: <strong style='color:#0f766e;'>AUG - UUU - GCA</strong><br>Quyidagi jadvaldan foydalanib 3 harfli oqsil kodini tering:");
       zm.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#34d399;font-size:14px;">${title}</strong>
+            <strong style="color:#047857;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
-          <div style="font-size:12px;margin-top:6px;color:#e2e8f0;">${qTxt}</div>
-          <div class="box-panel" style="background:#0f172a;border-color:#38bdf8;color:#f8fafc;font-size:12px;margin-top:6px;padding:7px;">
+          <div style="font-size:12px;margin-top:6px;color:#1e293b;">${qTxt}</div>
+          <div class="box-panel" style="background:#f0f9ff;border-color:#38bdf8;color:#0c4a6e;font-size:12px;margin-top:6px;padding:7px;">
             • <strong>AUG</strong> → Met (<strong>M</strong>) &nbsp;|&nbsp; • <strong>UUU</strong> → Fen (<strong>F</strong>)<br>
             • <strong>GCA</strong> → Ala (<strong>A</strong>) &nbsp;|&nbsp; • <strong>UGG</strong> → Trp (<strong>W</strong>)
           </div>
@@ -4849,7 +5341,7 @@ function openBqHotspot(spot) {
             <strong style="color:#f43f5e;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
-          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
           <div class="quest-disp" id="bqKeypadDisp">—</div>
           <div class="quest-keypad">
             ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
@@ -4879,10 +5371,10 @@ function openBqHotspot(spot) {
       zm.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#a78bfa;font-size:14px;">${title}</strong>
+            <strong style="color:#6d28d9;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
-          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
           <div class="quest-disp" id="bqKeypadDisp">—</div>
           <div class="quest-keypad">
             ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
@@ -4912,10 +5404,10 @@ function openBqHotspot(spot) {
       zm.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#34d399;font-size:14px;">${title}</strong>
+            <strong style="color:#047857;font-size:14px;">${title}</strong>
             <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
           </div>
-          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
           <div class="quest-disp" id="bqKeypadDisp">—</div>
           <div class="quest-keypad">
             ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
@@ -4973,9 +5465,9 @@ function renderBioQuest() {
     const doorCol = bqState.puzzle3Solved ? "#10b981" : "#64748b";
     svgEl.innerHTML = `
       <!-- Room Walls & Floor -->
-      <rect x="0" y="0" width="300" height="240" fill="#1e293b"/>
-      <polygon points="0,240 300,240 300,330 0,330" fill="#0f172a"/>
-      <line x1="85" y1="0" x2="85" y2="240" stroke="#334155" stroke-width="2"/>
+      <rect x="0" y="0" width="300" height="240" fill="#e6f4f7"/>
+      <polygon points="0,240 300,240 300,330 0,330" fill="#d7e6ec"/>
+      <line x1="85" y1="0" x2="85" y2="240" stroke="#cbd5e1" stroke-width="2"/>
 
       <!-- UV Ceiling Lamp -->
       <rect x="18" y="34" width="60" height="14" rx="5" fill="#7e22ce" stroke="#c084fc" stroke-width="1.5"/>
@@ -4983,7 +5475,7 @@ function renderBioQuest() {
 
       <!-- Glass Cabinet Left (Hotspot: cabinet) -->
       <g class="quest-hotspot" onclick="openBqHotspot('cabinet')">
-        <rect x="14" y="64" width="62" height="150" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
+        <rect x="14" y="64" width="62" height="150" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
         <line x1="14" y1="114" x2="76" y2="114" stroke="#64748b" stroke-width="2"/>
         <line x1="14" y1="164" x2="76" y2="164" stroke="#64748b" stroke-width="2"/>
         <!-- Flask & Slide inside -->
@@ -5007,16 +5499,16 @@ function renderBioQuest() {
 
       <!-- Bio-Safe on Cabinet (Hotspot: safe) -->
       <g class="quest-hotspot" onclick="openBqHotspot('safe')">
-        <rect x="165" y="84" width="58" height="56" rx="7" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
-        <circle cx="184" cy="112" r="9" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
-        <rect x="199" y="100" width="16" height="22" rx="3" fill="${bqState.puzzle2Solved ? '#10b981' : '#0f172a'}"/>
+        <rect x="165" y="84" width="58" height="56" rx="7" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <circle cx="184" cy="112" r="9" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+        <rect x="199" y="100" width="16" height="22" rx="3" fill="${bqState.puzzle2Solved ? '#10b981' : '#e2e8f0'}"/>
         ${bqState.puzzle1Solved && !bqState.puzzle2Solved ? `<circle class="quest-hs-ring" cx="207" cy="111" r="11"/>` : ""}
       </g>
 
       <!-- Exit Door Right (Hotspot: door) -->
       <g class="quest-hotspot" onclick="openBqHotspot('door')">
-        <rect x="234" y="64" width="58" height="176" rx="5" fill="#334155" stroke="${doorCol}" stroke-width="3"/>
-        <rect x="242" y="76" width="42" height="58" rx="3" fill="#1e293b"/>
+        <rect x="234" y="64" width="58" height="176" rx="5" fill="#f1f5f9" stroke="${doorCol}" stroke-width="3"/>
+        <rect x="242" y="76" width="42" height="58" rx="3" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
         <rect x="274" y="138" width="12" height="18" rx="2" fill="${doorCol}"/>
         ${bqState.puzzle3Solved ? `<circle class="quest-hs-ring" cx="263" cy="145" r="12"/>` : ""}
       </g>
@@ -5046,8 +5538,8 @@ function renderBioQuest() {
 
       <!-- Computer Terminal on Desk (Hotspot: pc) -->
       <g class="quest-hotspot" onclick="openBqHotspot('pc')">
-        <rect x="164" y="162" width="52" height="36" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-        <text x="190" y="183" text-anchor="middle" font-size="8" font-weight="900" fill="#34d399">i-RNK</text>
+        <rect x="164" y="162" width="52" height="36" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="190" y="183" text-anchor="middle" font-size="8" font-weight="900" fill="#0369a1">i-RNK</text>
         <rect x="184" y="198" width="12" height="8" fill="#64748b"/>
         ${bqState.puzzle2Solved && !bqState.puzzle3Solved ? `<circle class="quest-hs-ring" cx="190" cy="180" r="12"/>` : ""}
       </g>
@@ -5056,12 +5548,12 @@ function renderBioQuest() {
     // ROOM 2 SVG SCENE
     const doorCol = bqState.r2EcoSolved ? "#10b981" : "#64748b";
     svgEl.innerHTML = `
-      <rect x="0" y="0" width="300" height="240" fill="#1e293b"/>
-      <polygon points="0,240 300,240 300,330 0,330" fill="#0f172a"/>
+      <rect x="0" y="0" width="300" height="240" fill="#e6f4f7"/>
+      <polygon points="0,240 300,240 300,330 0,330" fill="#d7e6ec"/>
 
       <!-- Pipette Rack Left (Hotspot: rack) -->
       <g class="quest-hotspot" onclick="openBqHotspot('rack')">
-        <rect x="16" y="72" width="54" height="84" rx="8" fill="#334155" stroke="#64748b" stroke-width="2"/>
+        <rect x="16" y="72" width="54" height="84" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
         <line x1="30" y1="84" x2="30" y2="142" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
         <line x1="44" y1="84" x2="44" y2="142" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
         <line x1="58" y1="84" x2="58" y2="142" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
@@ -5080,7 +5572,7 @@ function renderBioQuest() {
 
       <!-- Final Exit Door (Hotspot: finaldoor) -->
       <g class="quest-hotspot" onclick="openBqHotspot('finaldoor')">
-        <rect x="234" y="64" width="58" height="176" rx="5" fill="#334155" stroke="${doorCol}" stroke-width="3"/>
+        <rect x="234" y="64" width="58" height="176" rx="5" fill="#f1f5f9" stroke="${doorCol}" stroke-width="3"/>
         <text x="263" y="105" text-anchor="middle" font-size="9.5" font-weight="900" fill="${doorCol}">EXIT</text>
         ${bqState.r2EcoSolved ? `<circle class="quest-hs-ring" cx="263" cy="145" r="12"/>` : ""}
       </g>
@@ -5100,7 +5592,7 @@ function renderBioQuest() {
 
       <!-- Ecological Pyramid Terminal (Hotspot: ecoterm) -->
       <g class="quest-hotspot" onclick="openBqHotspot('ecoterm')">
-        <rect x="150" y="156" width="64" height="44" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+        <rect x="150" y="156" width="64" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
         <polygon points="182,164 202,192 162,192" fill="#10b981" opacity="0.7"/>
         ${bqState.r2CrossSolved && !bqState.r2EcoSolved ? `<circle class="quest-hs-ring" cx="182" cy="178" r="12"/>` : ""}
       </g>
@@ -5118,6 +5610,942 @@ setInterval(() => {
   const tEl = document.getElementById("bqTimerVal");
   if (tEl) tEl.textContent = `${m}:${s}`;
 }, 1000);
+
+
+/* ==================== GAME 4: DNK SPRINT (KOMPLEMENTARLIK & REPLIKATSIYA) ==================== */
+let spState = {
+  mode: "rep", // "rep" (DNA->DNA) or "tr" (DNA->mRNA)
+  running: false,
+  paused: false,
+  score: 0,
+  best: 0,
+  combo: 0,
+  lives: 3,
+  orbs: [], // { id, base, xPct, yPx }
+  nextId: 1,
+  spawnTick: 0,
+  speed: 1.55
+};
+
+const SP_BASES_STYLE = {
+  A: { bg: "linear-gradient(135deg, #10b981, #047857)", uz: "Adenin", ru: "Аденин", en: "Adenine" },
+  T: { bg: "linear-gradient(135deg, #f43f5e, #be123c)", uz: "Timin",  ru: "Тимин",  en: "Thymine" },
+  G: { bg: "linear-gradient(135deg, #f59e0b, #b45309)", uz: "Guanin", ru: "Гуанин", en: "Guanine" },
+  C: { bg: "linear-gradient(135deg, #0ea5e9, #0369a1)", uz: "Sitozin",ru: "Цитозин",en: "Cytosine" },
+  U: { bg: "linear-gradient(135deg, #8b5cf6, #6d28d9)", uz: "Uratsil",ru: "Урацил", en: "Uracil" }
+};
+
+function getSprintExpected(dnaBase) {
+  if (spState.mode === "rep") return { A:"T", T:"A", G:"C", C:"G" }[dnaBase];
+  return { A:"U", T:"A", G:"C", C:"G" }[dnaBase];
+}
+
+function setSprintMode(m) {
+  spState.mode = m;
+  document.getElementById("spModeRep").classList.toggle("active", m === "rep");
+  document.getElementById("spModeTr").classList.toggle("active", m === "tr");
+  spState.running = false;
+  spState.paused = false;
+  spState.orbs = [];
+  renderSprintUI();
+}
+
+function startSprintGame() {
+  try { spState.best = parseInt(localStorage.getItem("biocalc_sprint_best") || "0"); } catch(e) {}
+  spState.running = true;
+  spState.paused = false;
+  spState.score = 0;
+  spState.combo = 0;
+  spState.lives = 3;
+  spState.orbs = [];
+  spState.spawnTick = 0;
+  spState.speed = 1.45;
+  spawnSprintOrb();
+  renderSprintUI();
+}
+
+function toggleSprintPause() {
+  if (!spState.running) return;
+  spState.paused = !spState.paused;
+  renderSprintUI();
+}
+
+function spawnSprintOrb() {
+  const letters = ["A", "T", "G", "C"];
+  const lanes = [18, 40, 62, 82];
+  const base = letters[Math.floor(Math.random() * 4)];
+  const xPct = lanes[Math.floor(Math.random() * 4)];
+  spState.orbs.push({ id: spState.nextId++, base, xPct, yPx: -18 });
+}
+
+function pressSprintBase(choice) {
+  if (!spState.running || spState.paused || spState.orbs.length === 0) return;
+  // Target the lowest (closest to danger line) orb
+  let lowestIdx = 0;
+  for (let i = 1; i < spState.orbs.length; i++) {
+    if (spState.orbs[i].yPx > spState.orbs[lowestIdx].yPx) lowestIdx = i;
+  }
+  const target = spState.orbs[lowestIdx];
+  const expected = getSprintExpected(target.base);
+  const fb = document.getElementById("spFeedback");
+
+  if (choice === expected) {
+    spState.combo++;
+    const mult = Math.min(5, 1 + Math.floor(spState.combo / 5));
+    spState.score += 10 * mult;
+    spState.speed = Math.min(3.5, 1.45 + spState.score / 280);
+    if (spState.score > spState.best) {
+      spState.best = spState.score;
+      try { localStorage.setItem("biocalc_sprint_best", String(spState.best)); } catch(e) {}
+    }
+    const bond = (target.base === "A" || target.base === "T") ? "══" : "≡≡";
+    if (fb) {
+      fb.style.color = "#059669";
+      fb.textContent = `✓ ${target.base} ${bond} ${choice}  (+${10 * mult})`;
+    }
+    spState.orbs.splice(lowestIdx, 1);
+    if (spState.orbs.length === 0) spawnSprintOrb();
+  } else {
+    spState.combo = 0;
+    spState.lives--;
+    const arena = document.getElementById("spArena");
+    if (arena) { arena.classList.remove("shake"); void arena.offsetWidth; arena.classList.add("shake"); }
+    if (fb) {
+      fb.style.color = "#dc2626";
+      const errMsg = currentLang === "ru" ? `✗ Ошибка! Для ${target.base} нужна пара ${expected}`
+        : (currentLang === "en" ? `✗ Miss! ${target.base} pairs with ${expected}` : `✗ Xato! ${target.base} jufti — ${expected}`);
+      fb.textContent = errMsg;
+    }
+    if (spState.lives <= 0) {
+      spState.running = false;
+    }
+  }
+  renderSprintUI();
+}
+
+function renderSprintUI() {
+  const L = currentLang;
+  try { spState.best = Math.max(spState.best, parseInt(localStorage.getItem("biocalc_sprint_best") || "0")); } catch(e) {}
+  const bestLbl = L === "ru" ? "Рекорд: " : (L === "en" ? "Best: " : "Rekord: ");
+  const bestEl = document.getElementById("spBestBadge");
+  if (bestEl) bestEl.textContent = bestLbl + spState.best;
+  const scEl = document.getElementById("spScoreVal");
+  if (scEl) scEl.textContent = spState.score;
+  const cbEl = document.getElementById("spComboVal");
+  if (cbEl) cbEl.textContent = "×" + Math.min(5, 1 + Math.floor(spState.combo / 5));
+  const lvEl = document.getElementById("spLivesVal");
+  if (lvEl) lvEl.textContent = spState.lives > 0 ? "❤️".repeat(spState.lives) : "💔";
+
+  const btnsRow = document.getElementById("spBtnsRow");
+  if (btnsRow) {
+    const keys = spState.mode === "rep" ? ["T", "A", "C", "G"] : ["U", "A", "C", "G"];
+    btnsRow.innerHTML = keys.map(k => {
+      const st = SP_BASES_STYLE[k];
+      return `<button class="sprint-key" style="background:${st.bg};" onclick="pressSprintBase('${k}')">${k}<small>${st[L] || st.uz}</small></button>`;
+    }).join("");
+  }
+
+  const layer = document.getElementById("spOrbsLayer");
+  if (layer) {
+    let lowestId = null, maxY = -999;
+    spState.orbs.forEach(o => { if (o.yPx > maxY) { maxY = o.yPx; lowestId = o.id; } });
+    layer.innerHTML = spState.orbs.map(o => {
+      const st = SP_BASES_STYLE[o.base];
+      const cls = o.id === lowestId ? "active-target" : "";
+      return `<div class="sprint-orb ${cls}" style="left:${o.xPct}%;top:${o.yPx}px;background:${st.bg};">
+        <span style="font-size:20px;line-height:1;">${o.base}</span>
+        <span style="font-size:8px;opacity:0.9;">DNK</span>
+      </div>`;
+    }).join("");
+  }
+
+  const ov = document.getElementById("spOverlay");
+  if (ov) {
+    if (!spState.running) {
+      const isOver = spState.lives <= 0;
+      const title = isOver
+        ? (L === "ru" ? "🧬 Игра окончена!" : (L === "en" ? "🧬 Game Over!" : "🧬 O‘yin tugadi!"))
+        : (L === "ru" ? "⚡ Готовы к ДНК-Спринту?" : (L === "en" ? "⚡ Ready for DNA Sprint?" : "⚡ DNK Sprintga tayyormisiz?"));
+      const sub = spState.mode === "rep"
+        ? (L === "ru" ? "Подбирайте пару ДНК: A↔T, G↔C" : (L === "en" ? "Match DNA pairs: A↔T, G↔C" : "DNK juftini toping: A↔T, G↔C"))
+        : (L === "ru" ? "Синтез и-РНК: A→U, T→A, G↔C" : (L === "en" ? "Synthesize mRNA: A→U, T→A, G↔C" : "i-RNK sintezi: A→U, T→A, G↔C"));
+      const btnT = isOver ? t("g2048_new") : t("sp_start");
+      ov.innerHTML = `
+        <div style="font-size:18px;font-weight:900;color:#0f766e;margin-bottom:4px;">${title}</div>
+        <div style="font-size:12.5px;color:#334155;margin-bottom:10px;">${sub}${isOver ? `<br><strong>${t("m3_score")}: ${spState.score}</strong>` : ""}</div>
+        <button class="btn btn-primary" onclick="startSprintGame()">${btnT}</button>`;
+      ov.classList.remove("hidden");
+    } else if (spState.paused) {
+      const pTitle = L === "ru" ? "⏸ Пауза" : (L === "en" ? "⏸ Paused" : "⏸ Pauza");
+      const rBtn = L === "ru" ? "▶ Продолжить" : (L === "en" ? "▶ Resume" : "▶ Davom ettirish");
+      ov.innerHTML = `<div style="font-size:18px;font-weight:900;margin-bottom:10px;">${pTitle}</div><button class="btn btn-primary" onclick="toggleSprintPause()">${rBtn}</button>`;
+      ov.classList.remove("hidden");
+    } else {
+      ov.classList.add("hidden");
+    }
+  }
+}
+
+setInterval(() => {
+  const visible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameMain === "games" && activeGameSub === "sprint";
+  if (!visible || !spState.running || spState.paused) return;
+  spState.spawnTick++;
+  const spawnRate = Math.max(26, 62 - Math.floor(spState.score / 20));
+  if (spState.spawnTick >= spawnRate && spState.orbs.length < 4) {
+    spawnSprintOrb();
+    spState.spawnTick = 0;
+  }
+  for (let i = spState.orbs.length - 1; i >= 0; i--) {
+    spState.orbs[i].yPx += spState.speed;
+    if (spState.orbs[i].yPx > 170) {
+      spState.orbs.splice(i, 1);
+      spState.lives--;
+      spState.combo = 0;
+      const arena = document.getElementById("spArena");
+      if (arena) { arena.classList.remove("shake"); void arena.offsetWidth; arena.classList.add("shake"); }
+      if (spState.lives <= 0) spState.running = false;
+    }
+  }
+  renderSprintUI();
+}, 45);
+
+/* ==================== GAME 5: BIO-DETEKTIV (QON VA IRSIYAT) ==================== */
+const DET_CASES = [
+  {
+    id: 1,
+    visual: "blood_baby",
+    correct: 1,
+    uz: {
+      tag: "🔎 Ish #1 — Tug‘ruqxonada adashgan chaqaloq",
+      story: "Tug‘ruqxonada bir chaqaloqning qon guruhi <strong>I (0) Rh⁻</strong> (<em>i⁰i⁰ dd</em>) ekanligi aniqlandi. Quyidagi 3 oiladan qaysi biri ushbu chaqaloqning <strong>haqiqiy biologik ota-onasi</strong> bo‘la oladi?",
+      hint: "I (0) Rh⁻ bola tug‘ilishi uchun ota-onaning HAR IKKISIDA ham <strong>i⁰</strong> hamda <strong>d</strong> alleli bo‘lishi shart! IV (IᴬIᴮ) yoki DD gomozigotadan bu bola tug‘ilmaydi.",
+      explain: "To‘g‘ri! II (Iᴬi⁰) Dd × III (Iᴮi⁰) dd juftligida ikkala ota-onada ham i⁰ va d allellari mavjud (ehtimol: 1/4 × 1/2 = 12.5%).",
+      opts: [
+        "A oilasi: ♀ IV (IᴬIᴮ) Rh⁺ (Dd) × ♂ II (Iᴬi⁰) Rh⁻ (dd)",
+        "B oilasi: ♀ II (Iᴬi⁰) Rh⁺ (Dd) × ♂ III (Iᴮi⁰) Rh⁻ (dd)",
+        "C oilasi: ♀ I (i⁰i⁰) Rh⁺ (DD) × ♂ II (Iᴬi⁰) Rh⁻ (dd)"
+      ]
+    },
+    ru: {
+      tag: "🔎 Дело #1 — Перепутанные младенцы",
+      story: "У новорождённого определена группа крови <strong>I (0) Rh⁻</strong> (<em>i⁰i⁰ dd</em>). Какая из 3 семейных пар может быть его <strong>биологическими родителями</strong>?",
+      hint: "Для ребёнка I (0) Rh⁻ у ОБОИХ родителей должны быть аллели <strong>i⁰</strong> и <strong>d</strong>. У родителя с IV (IᴬIᴮ) или DD такой ребёнок невозможен.",
+      explain: "Верно! В паре II (Iᴬi⁰) Dd × III (Iᴮi⁰) dd оба родителя несут i⁰ и d (вероятность 12.5%).",
+      opts: [
+        "Семья A: ♀ IV (IᴬIᴮ) Rh⁺ (Dd) × ♂ II (Iᴬi⁰) Rh⁻ (dd)",
+        "Семья B: ♀ II (Iᴬi⁰) Rh⁺ (Dd) × ♂ III (Iᴮi⁰) Rh⁻ (dd)",
+        "Семья C: ♀ I (i⁰i⁰) Rh⁺ (DD) × ♂ II (Iᴬi⁰) Rh⁻ (dd)"
+      ]
+    },
+    en: {
+      tag: "🔎 Case #1 — Maternity Ward Mix-Up",
+      story: "A newborn has blood type <strong>I (0) Rh⁻</strong> (<em>i⁰i⁰ dd</em>). Which of the 3 couples below can be the <strong>biological parents</strong>?",
+      hint: "For an I (0) Rh⁻ child, BOTH parents must carry <strong>i⁰</strong> and <strong>d</strong> alleles. Type IV (IᴬIᴮ) or DD cannot produce this child.",
+      explain: "Correct! In Couple B (Iᴬi⁰ Dd × Iᴮi⁰ dd), both parents can pass i⁰ and d (12.5% chance).",
+      opts: [
+        "Couple A: ♀ IV (IᴬIᴮ) Rh⁺ (Dd) × ♂ II (Iᴬi⁰) Rh⁻ (dd)",
+        "Couple B: ♀ II (Iᴬi⁰) Rh⁺ (Dd) × ♂ III (Iᴮi⁰) Rh⁻ (dd)",
+        "Couple C: ♀ I (i⁰i⁰) Rh⁺ (DD) × ♂ II (Iᴬi⁰) Rh⁻ (dd)"
+      ]
+    }
+  },
+  {
+    id: 2,
+    visual: "agglutination_ab_pos",
+    correct: 2,
+    uz: {
+      tag: "🔎 Ish #2 — Qon tomchisi tahlili (Agglyutinatsiya)",
+      story: "Laboratoriya oynachasida qon namunasiga zardob tomizilganda <strong>Anti-A</strong>, <strong>Anti-B</strong> va <strong>Anti-D</strong> cho‘kma (agglyutinatsiya) berdi. Namuna qaysi gumondorga tegishli?",
+      hint: "Anti-A + Anti-B da cho‘kma berishi — bu <strong>IV (AB)</strong> guruh, Anti-D da cho‘kma berishi esa <strong>Rh⁺</strong> ekanini bildiradi!",
+      explain: "Ajoyib! Barcha uchala zardobda agglyutinatsiya yuz berishi namuna egasi IV (AB) Rh⁺ ekanini isbotlaydi.",
+      opts: [
+        "1-gumondor: I (0) Rh⁻",
+        "2-gumondor: II (A) Rh⁺",
+        "3-gumondor: IV (AB) Rh⁺"
+      ]
+    },
+    ru: {
+      tag: "🔎 Дело #2 — Анализ капли крови (Агглютинация)",
+      story: "На предметном стекле образец крови дал склеивание (агглютинацию) со всеми тремя сыворотками: <strong>Анти-A</strong>, <strong>Анти-B</strong> и <strong>Анти-D</strong>. Кому принадлежит образец?",
+      hint: "Агглютинация в Анти-A и Анти-B означает группу <strong>IV (AB)</strong>, а в Анти-D — положительный резус <strong>Rh⁺</strong>.",
+      explain: "Точно! Реакция со всеми тремя сыворотками однозначно указывает на IV (AB) Rh⁺.",
+      opts: [
+        "Подозреваемый 1: I (0) Rh⁻",
+        "Подозреваемый 2: II (A) Rh⁺",
+        "Подозреваемый 3: IV (AB) Rh⁺"
+      ]
+    },
+    en: {
+      tag: "🔎 Case #2 — Blood Agglutination Test",
+      story: "On the forensic slide, clumping (agglutination) appeared in <strong>Anti-A</strong>, <strong>Anti-B</strong>, AND <strong>Anti-D</strong> wells. Which suspect matches?",
+      hint: "Clumping in both Anti-A & Anti-B means <strong>IV (AB)</strong>, and clumping in Anti-D means <strong>Rh⁺</strong>.",
+      explain: "Spot on! Clumping across all three antisera proves the donor is IV (AB) Rh⁺.",
+      opts: [
+        "Suspect 1: I (0) Rh⁻",
+        "Suspect 2: II (A) Rh⁺",
+        "Suspect 3: IV (AB) Rh⁺"
+      ]
+    }
+  },
+  {
+    id: 3,
+    visual: "xlinked_dalton",
+    correct: 0,
+    uz: {
+      tag: "🔎 Ish #3 — Daltonizm izi (X-xromosoma)",
+      story: "O‘g‘il bola daltonik (<strong>XᵈY</strong>), uning otasi esa ranglarni normal ajratadi (<strong>XᴰY</strong>). Bolaning onasi qaysi genotipga ega bo‘lishi MUMKIN EMAS?",
+      hint: "O‘g‘il bola Y xromosomani otasidan, <strong>Xᵈ</strong> xromosomani esa faqat ONASIDAN oladi!",
+      explain: "To‘g‘ri! XᴰXᴰ gomozigota sog‘lom ona faqat Xᴰ gameta beradi, shuning uchun undan XᵈY daltonik o‘g‘il tug‘ilmaydi.",
+      opts: [
+        "A variant: Sog‘lom gomozigota (XᴰXᴰ)",
+        "B variant: Tashuvchi ayol (XᴰXᵈ)",
+        "C variant: Daltonik ayol (XᵈXᵈ)"
+      ]
+    },
+    ru: {
+      tag: "🔎 Дело #3 — След дальтонизма (X-хромосома)",
+      story: "Мальчик страдает дальтонизмом (<strong>XᵈY</strong>), а его отец видит цвета нормально (<strong>XᴰY</strong>). Какой генотип матери НЕВОЗМОЖЕН?",
+      hint: "Сын получает Y-хромосому от отца, а рецессивный аллель <strong>Xᵈ</strong> — строго от МАТЕРИ!",
+      explain: "Верно! Гомозиготная здоровая мать (XᴰXᴰ) передаёт только Xᴰ и не может родить сына XᵈY.",
+      opts: [
+        "Вариант A: Здоровая гомозигота (XᴰXᴰ)",
+        "Вариант B: Носительница (XᴰXᵈ)",
+        "Вариант C: Больная дальтонизмом (XᵈXᵈ)"
+      ]
+    },
+    en: {
+      tag: "🔎 Case #3 — Color Blindness Clue (X-Linked)",
+      story: "A boy is color-blind (<strong>XᵈY</strong>), while his father has normal color vision (<strong>XᴰY</strong>). Which maternal genotype is IMPOSSIBLE?",
+      hint: "A son inherits his Y chromosome from his father and his <strong>Xᵈ</strong> allele exclusively from his MOTHER!",
+      explain: "Correct! A homozygous normal mother (XᴰXᴰ) can only pass Xᴰ, so she cannot have an XᵈY son.",
+      opts: [
+        "Option A: Homozygous normal (XᴰXᴰ)",
+        "Option B: Carrier mother (XᴰXᵈ)",
+        "Option C: Color-blind mother (XᵈXᵈ)"
+      ]
+    }
+  },
+  {
+    id: 4,
+    visual: "eye_albino",
+    correct: 1,
+    uz: {
+      tag: "🔎 Ish #4 — Ko‘k ko‘zli merosxo‘r",
+      story: "Qora ko‘zli (A) erkak va qora ko‘zli ayolning oilasida <strong>ko‘k ko‘zli (aa)</strong> farzand tug‘ildi. Ota-onaning genotiplari qanday?",
+      hint: "Retsessiv <strong>aa</strong> farzand tug‘ilishi uchun ikkala dominant belgili ota-ona ham yashirin retsessiv <strong>a</strong> allelini tashishi kerak.",
+      explain: "To‘g‘ri! Aa × Aa chatishtirishda 25% (1/4) ehtimol bilan ko‘k ko‘zli (aa) bola tug‘iladi.",
+      opts: [
+        "A variant: AA × Aa",
+        "B variant: Aa × Aa",
+        "C variant: AA × AA"
+      ]
+    },
+    ru: {
+      tag: "🔎 Дело #4 — Голубоглазый наследник",
+      story: "У кареглазого (A) отца и кареглазой матери родился <strong>голубоглазый (aa)</strong> ребёнок. Каковы генотипы родителей?",
+      hint: "Чтобы родился рецессивный ребёнок <strong>aa</strong>, оба кареглазых родителя должны быть носителями аллеля <strong>a</strong>.",
+      explain: "Верно! При скрещивании Aa × Aa вероятность рождения голубоглазого (aa) ребёнка равна 25%.",
+      opts: [
+        "Вариант A: AA × Aa",
+        "Вариант B: Aa × Aa",
+        "Вариант C: AA × AA"
+      ]
+    },
+    en: {
+      tag: "🔎 Case #4 — The Blue-Eyed Heir",
+      story: "Two brown-eyed (A) parents have a <strong>blue-eyed (aa)</strong> child. What must the parents' genotypes be?",
+      hint: "To produce a recessive <strong>aa</strong> child, both brown-eyed parents must carry a hidden <strong>a</strong> allele.",
+      explain: "Correct! Crossing Aa × Aa gives a 25% (1/4) probability of a blue-eyed (aa) child.",
+      opts: [
+        "Option A: AA × Aa",
+        "Option B: Aa × Aa",
+        "Option C: AA × AA"
+      ]
+    }
+  },
+  {
+    id: 5,
+    visual: "hemo_girl",
+    correct: 2,
+    uz: {
+      tag: "🔎 Ish #5 — Gemofiliya (Qiz bolada)",
+      story: "Qiz bolada gemofiliya (<strong>XʰXʰ</strong>) aniqlangan. Qaysi ota-ona juftligidan gemofiliya bilan kasallangan QIZ tug‘ilishi mumkin?",
+      hint: "Qiz bolada ikkita <strong>Xʰ</strong> bo‘lishi uchun bittasi onadan (tashuvchi/kasal), ikkinchisi esa albatta <strong>gemofilik otadan (XʰY)</strong> kelishi shart!",
+      explain: "Barakalla! Faqat XᴴXʰ × XʰY nikohidan XʰXʰ qiz tug‘ilishi mumkin (25% ehtimol).",
+      opts: [
+        "A oila: ♀ XᴴXʰ × ♂ XᴴY",
+        "B oila: ♀ XᴴXᴴ × ♂ XʰY",
+        "C oila: ♀ XᴴXʰ × ♂ XʰY"
+      ]
+    },
+    ru: {
+      tag: "🔎 Дело #5 — Гемофилия у девочки",
+      story: "У девочки выявлена гемофилия (<strong>XʰXʰ</strong>). В какой из пар может родиться БОЛЬНАЯ девочка?",
+      hint: "Для <strong>XʰXʰ</strong> одна хромосома Xʰ должна прийти от матери, а вторая — обязательно от <strong>больного отца (XʰY)</strong>!",
+      explain: "Отлично! Только в браке XᴴXʰ × XʰY может родиться дочь XʰXʰ (вероятность 25%).",
+      opts: [
+        "Семья A: ♀ XᴴXʰ × ♂ XᴴY",
+        "Семья B: ♀ XᴴXᴴ × ♂ XʰY",
+        "Семья C: ♀ XᴴXʰ × ♂ XʰY"
+      ]
+    },
+    en: {
+      tag: "🔎 Case #5 — Hemophilia in a Daughter",
+      story: "A girl is diagnosed with hemophilia (<strong>XʰXʰ</strong>). Which parental couple can possibly have an affected daughter?",
+      hint: "For <strong>XʰXʰ</strong>, one Xʰ must come from the mother AND the other MUST come from an <strong>affected father (XʰY)</strong>!",
+      explain: "Well done! Only XᴴXʰ × XʰY can produce an XʰXʰ daughter (25% probability).",
+      opts: [
+        "Couple A: ♀ XᴴXʰ × ♂ XᴴY",
+        "Couple B: ♀ XᴴXᴴ × ♂ XʰY",
+        "Couple C: ♀ XᴴXʰ × ♂ XʰY"
+      ]
+    }
+  },
+  {
+    id: 6,
+    visual: "dihybrid_heir",
+    correct: 0,
+    uz: {
+      tag: "🔎 Ish #6 — Yakuniy tergov (AB0 + Ko‘z rangi)",
+      story: "Ona — <strong>II (Iᴬi⁰), qora ko‘z (Aa)</strong>. Farzand — <strong>III (B) qon guruhi, ko‘k ko‘z (aa)</strong>. Quyidagi 3 nomzoddan qaysi biri haqiqiy ota?",
+      hint: "Bolada <strong>Iᴮ</strong> alleli onada yo‘q — demak ota III yoki IV guruh bo‘lishi kerak! Shuningdek bolada <strong>aa</strong> bor — otada kamida bitta <strong>a</strong> bo‘lishi shart!",
+      explain: "🏆 Tergov muvaffaqiyatli yakunlandi! Faqat 1-nomzodda ham Iᴮ alleli, ham retsessiv a alleli bor.",
+      opts: [
+        "1-nomzod: ♂ III (Iᴮi⁰), qora ko‘z (Aa)",
+        "2-nomzod: ♂ IV (IᴬIᴮ), gomozigota qora ko‘z (AA)",
+        "3-nomzod: ♂ I (i⁰i⁰), ko‘k ko‘z (aa)"
+      ]
+    },
+    ru: {
+      tag: "🔎 Дело #6 — Финальное расследование (AB0 + Глаза)",
+      story: "Мать — <strong>II (Iᴬi⁰), кареглазая (Aa)</strong>. Ребёнок — <strong>III (B) группа, голубоглазый (aa)</strong>. Кто из 3 кандидатов является отцом?",
+      hint: "У матери нет аллеля <strong>Iᴮ</strong>, значит отец должен иметь III или IV группу, а также нести рецессивный аллель <strong>a</strong>!",
+      explain: "🏆 Расследование завершено! Только у кандидата №1 есть и Iᴮ, и рецессивный аллель a.",
+      opts: [
+        "Кандидат 1: ♂ III (Iᴮi⁰), кареглазый (Aa)",
+        "Кандидат 2: ♂ IV (IᴬIᴮ), гомозигота кареглазый (AA)",
+        "Кандидат 3: ♂ I (i⁰i⁰), голубоглазый (aa)"
+      ]
+    },
+    en: {
+      tag: "🔎 Case #6 — Final Forensic Investigation (ABO + Eyes)",
+      story: "Mother is <strong>II (Iᴬi⁰), brown-eyed (Aa)</strong>. Child has <strong>III (B) blood, blue eyes (aa)</strong>. Which candidate is the biological father?",
+      hint: "Mother lacks <strong>Iᴮ</strong>, so the father must carry Iᴮ (type III or IV) AND carry at least one recessive <strong>a</strong> allele!",
+      explain: "🏆 Case closed! Only Candidate 1 carries both Iᴮ and the recessive eye-color allele a.",
+      opts: [
+        "Candidate 1: ♂ III (Iᴮi⁰), brown-eyed (Aa)",
+        "Candidate 2: ♂ IV (IᴬIᴮ), homozygous brown (AA)",
+        "Candidate 3: ♂ I (i⁰i⁰), blue-eyed (aa)"
+      ]
+    }
+  }
+];
+
+let detState = { idx: 0, score: 0, answered: false, picked: -1 };
+
+function buildDetVisual(type) {
+  if (type === "agglutination_ab_pos") {
+    return `<svg viewBox="0 0 300 72" style="width:100%;height:72px;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;">
+      <text x="50" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#be123c">Anti-A (+)</text>
+      <circle cx="50" cy="44" r="20" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+      <circle cx="44" cy="40" r="3.5" fill="#be123c"/><circle cx="55" cy="48" r="4" fill="#be123c"/><circle cx="54" cy="38" r="3" fill="#be123c"/><circle cx="45" cy="50" r="3" fill="#be123c"/>
+      <text x="150" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0369a1">Anti-B (+)</text>
+      <circle cx="150" cy="44" r="20" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2"/>
+      <circle cx="144" cy="41" r="3.5" fill="#0369a1"/><circle cx="156" cy="47" r="4" fill="#0369a1"/><circle cx="153" cy="37" r="3" fill="#0369a1"/><circle cx="146" cy="51" r="3" fill="#0369a1"/>
+      <text x="250" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#b45309">Anti-D (+)</text>
+      <circle cx="250" cy="44" r="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="244" cy="40" r="3.5" fill="#b45309"/><circle cx="256" cy="46" r="4" fill="#b45309"/><circle cx="252" cy="37" r="3" fill="#b45309"/><circle cx="246" cy="51" r="3" fill="#b45309"/>
+    </svg>`;
+  }
+  if (type === "blood_baby") {
+    return `<svg viewBox="0 0 300 66" style="width:100%;height:66px;background:#fff1f2;border-radius:12px;border:1px solid #fecdd3;">
+      <path d="M56 14 C66 28 70 36 70 43 A14 14 0 1 1 42 43 C42 36 46 28 56 14Z" fill="#e11d48"/>
+      <text x="56" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">I(0)</text>
+      <rect x="92" y="14" width="190" height="38" rx="10" fill="#fff" stroke="#fda4af" stroke-width="1.5"/>
+      <text x="187" y="31" text-anchor="middle" font-size="12" font-weight="900" fill="#9f1239">Baby: I (0) Rh⁻</text>
+      <text x="187" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">Genotip: i⁰i⁰ dd</text>
+    </svg>`;
+  }
+  if (type === "xlinked_dalton" || type === "hemo_girl") {
+    const lbl = type === "xlinked_dalton" ? "♂ XᵈY  |  Father: XᴰY" : "♀ XʰXʰ  (X-linked)";
+    return `<svg viewBox="0 0 300 64" style="width:100%;height:64px;background:#f5f3ff;border-radius:12px;border:1px solid #ddd6fe;">
+      <rect x="24" y="14" width="26" height="36" rx="10" fill="#7c3aed"/><text x="37" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">X</text>
+      <rect x="58" y="20" width="22" height="26" rx="8" fill="#0ea5e9"/><text x="69" y="37" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${type === "xlinked_dalton" ? "Y" : "X"}</text>
+      <text x="190" y="36" text-anchor="middle" font-size="12.5" font-weight="900" fill="#4c1d95">${lbl}</text>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 300 64" style="width:100%;height:64px;background:#ecfdf5;border-radius:12px;border:1px solid #a7f3d0;">
+    <circle cx="48" cy="32" r="18" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+    <circle cx="48" cy="32" r="9" fill="#0284c7"/><circle cx="48" cy="32" r="4" fill="#1e293b"/>
+    <text x="185" y="29" text-anchor="middle" font-size="12" font-weight="900" fill="#065f46">${type === "eye_albino" ? "Aa × Aa → aa (25%)" : "♀ Iᴬi⁰ Aa × ♂ ? → III (B) aa"}</text>
+    <text x="185" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Mendel / Punnett Deduction</text>
+  </svg>`;
+}
+
+function resetDetective() {
+  detState = { idx: 0, score: 0, answered: false, picked: -1 };
+  renderDetectiveCase();
+}
+
+function renderDetectiveCase() {
+  const L = currentLang;
+  const cObj = DET_CASES[detState.idx];
+  const c = cObj[L] || cObj.uz;
+
+  const scLbl = L === "ru" ? "Счёт: " : (L === "en" ? "Score: " : "Ball: ");
+  document.getElementById("detProgBadge").textContent = `${detState.idx + 1} / ${DET_CASES.length}`;
+  document.getElementById("detCaseTag").textContent = c.tag;
+  document.getElementById("detScoreBadge").textContent = scLbl + detState.score;
+  document.getElementById("detVisualSvg").innerHTML = buildDetVisual(cObj.visual);
+  document.getElementById("detStoryText").innerHTML = c.story;
+
+  document.getElementById("detOptionsBox").innerHTML = c.opts.map((opt, i) => {
+    let cls = "";
+    let mark = "○";
+    if (detState.answered) {
+      if (i === cObj.correct) { cls = "correct"; mark = "✅"; }
+      else if (i === detState.picked) { cls = "wrong"; mark = "❌"; }
+    }
+    return `<div class="det-opt-card ${cls}" onclick="pickDetOption(${i})">
+      <span style="font-size:12.5px;font-weight:800;color:#0f172a;">${opt}</span>
+      <span style="font-size:15px;">${mark}</span>
+    </div>`;
+  }).join("");
+
+  const fb = document.getElementById("detFeedbackBox");
+  const nxtBtn = document.getElementById("detNextBtn");
+  if (detState.answered) {
+    const ok = detState.picked === cObj.correct;
+    fb.className = ok ? "step-box" : "alert-err";
+    fb.innerHTML = c.explain;
+    nxtBtn.classList.toggle("hidden", detState.idx >= DET_CASES.length - 1);
+  } else {
+    fb.className = "hidden";
+    nxtBtn.classList.add("hidden");
+  }
+}
+
+function pickDetOption(i) {
+  if (detState.answered) return;
+  detState.answered = true;
+  detState.picked = i;
+  if (i === DET_CASES[detState.idx].correct) detState.score += 20;
+  renderDetectiveCase();
+}
+
+function showDetHint() {
+  const c = DET_CASES[detState.idx][currentLang] || DET_CASES[detState.idx].uz;
+  const fb = document.getElementById("detFeedbackBox");
+  fb.className = "box-panel";
+  fb.style.background = "#fefce8";
+  fb.style.borderColor = "#f59e0b";
+  fb.innerHTML = `<strong>💡</strong> ${c.hint}`;
+}
+
+function nextDetCase() {
+  if (detState.idx < DET_CASES.length - 1) {
+    detState.idx++;
+    detState.answered = false;
+    detState.picked = -1;
+    renderDetectiveCase();
+  }
+}
+
+/* ==================== GAME 6: IMMUNITET MUDOFAASI (TOWER DEFENSE) ==================== */
+const IMM_TOWERS = {
+  macro: { cost: 40, strong: "bact", color: "#059669", soft: "#d1fae5",
+    uz: ["Fagotsit", "Bakteriyaga 2.5×"], ru: ["Фагоцит", "Против бактерий 2.5×"], en: ["Phagocyte", "2.5× vs Bacteria"] },
+  bcell: { cost: 50, strong: "virus", color: "#0284c7", soft: "#e0f2fe",
+    uz: ["Antitana (B)", "Virusga 2.5×"], ru: ["Антитела (B)", "Против вирусов 2.5×"], en: ["Antibody (B)", "2.5× vs Virus"] },
+  tcell: { cost: 60, strong: "inf", color: "#7c3aed", soft: "#ede9fe",
+    uz: ["T-killer", "Zararlanganga 2.5×"], ru: ["T-киллер", "Против зараж. 2.5×"], en: ["T-Killer", "2.5× vs Infected"] }
+};
+
+const IMM_SLOTS = [
+  { x: 64,  y: 44 },
+  { x: 128, y: 152 },
+  { x: 192, y: 44 },
+  { x: 256, y: 152 },
+  { x: 300, y: 44 }
+];
+
+let immState = {
+  hp: 10, atp: 130, wave: 1, maxWaves: 5, kills: 0,
+  selectedTool: "macro",
+  towers: [null, null, null, null, null], // { type, cd }
+  enemies: [], // { id, kind, x, y, hp, maxHp, speed }
+  shots: [],   // { x1, y1, x2, y2, col, ttl }
+  waveActive: false,
+  spawnQueue: [],
+  tick: 0,
+  nextEid: 1
+};
+
+function resetImmuneGame() {
+  immState = {
+    hp: 10, atp: 130, wave: 1, maxWaves: 5, kills: 0,
+    selectedTool: "macro",
+    towers: [null, null, null, null, null],
+    enemies: [], shots: [], waveActive: false, spawnQueue: [], tick: 0, nextEid: 1
+  };
+  document.getElementById("immOverlay").classList.add("hidden");
+  renderImmuneUI();
+}
+
+function selectImmTool(tKey) {
+  immState.selectedTool = tKey;
+  renderImmuneUI();
+}
+
+function clickImmSlot(idx) {
+  if (immState.hp <= 0) return;
+  const existing = immState.towers[idx];
+  const tool = IMM_TOWERS[immState.selectedTool];
+  if (existing) {
+    // Refund 50% ATP and clear slot
+    immState.atp += Math.round(IMM_TOWERS[existing.type].cost * 0.5);
+    immState.towers[idx] = null;
+  } else if (immState.atp >= tool.cost) {
+    immState.atp -= tool.cost;
+    immState.towers[idx] = { type: immState.selectedTool, cd: 0 };
+  }
+  renderImmuneUI();
+}
+
+function startImmuneWave() {
+  if (immState.waveActive || immState.hp <= 0) return;
+  const w = immState.wave;
+  const q = [];
+  const total = 5 + w * 2;
+  for (let i = 0; i < total; i++) {
+    let kind = "bact";
+    if (w === 1) kind = i % 3 === 2 ? "virus" : "bact";
+    else if (w === 2) kind = i % 2 === 0 ? "virus" : "bact";
+    else kind = ["bact", "virus", "inf"][i % 3];
+    q.push(kind);
+  }
+  immState.spawnQueue = q;
+  immState.waveActive = true;
+  immState.tick = 0;
+  renderImmuneUI();
+}
+
+function renderImmuneUI() {
+  const L = currentLang;
+  const wLbl = L === "ru" ? "Волна " : (L === "en" ? "Wave " : "To‘lqin ");
+  const wb = document.getElementById("immWaveBadge");
+  if (wb) wb.textContent = `${wLbl}${immState.wave}/${immState.maxWaves}`;
+  const hpEl = document.getElementById("immHpVal"); if (hpEl) hpEl.textContent = "❤️ " + immState.hp;
+  const atpEl = document.getElementById("immAtpVal"); if (atpEl) atpEl.textContent = "⚡ " + immState.atp;
+  const kEl = document.getElementById("immKillVal"); if (kEl) kEl.textContent = immState.kills;
+  const wnEl = document.getElementById("immWaveNum"); if (wnEl) wnEl.textContent = `${immState.wave}/${immState.maxWaves}`;
+
+  const bar = document.getElementById("immTowerBar");
+  if (bar) {
+    bar.innerHTML = Object.entries(IMM_TOWERS).map(([k, tw]) => {
+      const sel = immState.selectedTool === k ? "selected" : "";
+      const txt = tw[L] || tw.uz;
+      return `<button class="imm-tbtn ${sel}" onclick="selectImmTool('${k}')">
+        <span style="color:${tw.color};font-size:12px;">● ${txt[0]} (${tw.cost}⚡)</span>
+        <span style="font-size:9px;color:#64748b;">${txt[1]}</span>
+      </button>`;
+    }).join("");
+  }
+
+  const tip = document.getElementById("immTipBar");
+  if (tip) {
+    tip.innerHTML = L === "ru"
+      ? "🟢 Бактерия → Фагоцит | 🟣 Вирус → Антитела (B) | 🟠 Зараж. клетка → T-киллер. Нажмите на кружок `+` в сосуде!"
+      : (L === "en"
+        ? "🟢 Bacteria → Phagocyte | 🟣 Virus → Antibody (B) | 🟠 Infected cell → T-Killer. Tap any `+` pad to deploy!"
+        : "🟢 Bakteriya → Fagotsit | 🟣 Virus → Antitana (B) | 🟠 Zararlangan → T-killer. Joylash uchun `+` nuqtani bosing!");
+  }
+
+  const svg = document.getElementById("immSvg");
+  if (svg) {
+    let slotsSvg = IMM_SLOTS.map((s, idx) => {
+      const tw = immState.towers[idx];
+      if (!tw) {
+        return `<g style="cursor:pointer;" onclick="clickImmSlot(${idx})">
+          <circle cx="${s.x}" cy="${s.y}" r="16" fill="#ffffff" stroke="#fb7185" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="${s.x}" y="${s.y + 5}" text-anchor="middle" font-size="16" font-weight="900" fill="#e11d48">+</text>
+        </g>`;
+      }
+      const meta = IMM_TOWERS[tw.type];
+      const icon = tw.type === "macro" ? "M" : (tw.type === "bcell" ? "Y" : "T");
+      return `<g style="cursor:pointer;" onclick="clickImmSlot(${idx})">
+        <circle cx="${s.x}" cy="${s.y}" r="17" fill="${meta.soft}" stroke="${meta.color}" stroke-width="2.6"/>
+        <circle cx="${s.x}" cy="${s.y}" r="8" fill="${meta.color}"/>
+        <text x="${s.x}" y="${s.y + 3.5}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${icon}</text>
+      </g>`;
+    }).join("");
+
+    let shotsSvg = immState.shots.map(sh =>
+      `<line x1="${sh.x1}" y1="${sh.y1}" x2="${sh.x2}" y2="${sh.y2}" stroke="${sh.col}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>`
+    ).join("");
+
+    let enemiesSvg = immState.enemies.map(e => {
+      const pct = Math.max(0, e.hp / e.maxHp);
+      let body = "";
+      if (e.kind === "bact") {
+        body = `<rect x="${e.x-11}" y="${e.y-7}" width="22" height="14" rx="7" fill="#16a34a" stroke="#fff" stroke-width="1.8"/>`;
+      } else if (e.kind === "virus") {
+        body = `<circle cx="${e.x}" cy="${e.y}" r="9" fill="#9333ea" stroke="#fff" stroke-width="1.8"/><circle cx="${e.x-10}" cy="${e.y}" r="2.2" fill="#9333ea"/><circle cx="${e.x+10}" cy="${e.y}" r="2.2" fill="#9333ea"/><circle cx="${e.x}" cy="${e.y-10}" r="2.2" fill="#9333ea"/><circle cx="${e.x}" cy="${e.y+10}" r="2.2" fill="#9333ea"/>`;
+      } else {
+        body = `<polygon points="${e.x},${e.y-11} ${e.x+11},${e.y} ${e.x},${e.y+11} ${e.x-11},${e.y}" fill="#ea580c" stroke="#fff" stroke-width="1.8"/>`;
+      }
+      return `${body}
+        <rect x="${e.x-11}" y="${e.y-16}" width="22" height="3.5" rx="1.5" fill="#e2e8f0"/>
+        <rect x="${e.x-11}" y="${e.y-16}" width="${22*pct}" height="3.5" rx="1.5" fill="#10b981"/>`;
+    }).join("");
+
+    svg.innerHTML = `
+      <!-- Bright pastel vessel plasma background -->
+      <rect x="0" y="0" width="360" height="195" fill="#fff5f5"/>
+      <!-- Blood vessel lumen channel -->
+      <rect x="0" y="68" width="360" height="58" fill="#ffe4e6" stroke="#fda4af" stroke-width="2.5"/>
+      <line x1="15" y1="97" x2="310" y2="97" stroke="#fecdd3" stroke-width="2" stroke-dasharray="10,8"/>
+      <!-- Right Healthy Tissue / Heart Shield -->
+      <rect x="322" y="64" width="34" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+      <text x="339" y="102" text-anchor="middle" font-size="16">❤️</text>
+      ${slotsSvg}
+      ${shotsSvg}
+      ${enemiesSvg}
+    `;
+  }
+
+  const ov = document.getElementById("immOverlay");
+  if (ov) {
+    if (immState.hp <= 0) {
+      const title = L === "ru" ? "🦠 Инфекция прорвалась!" : (L === "en" ? "🦠 Infection Breached!" : "🦠 Infeksiya o‘tib ketdi!");
+      ov.innerHTML = `<div style="font-size:18px;font-weight:900;color:#be123c;margin-bottom:8px;">${title}</div><button class="btn btn-primary" onclick="resetImmuneGame()">${t("cs_restart")}</button>`;
+      ov.classList.remove("hidden");
+    } else if (immState.wave > immState.maxWaves) {
+      const title = L === "ru" ? "🛡️ Иммунитет победил!" : (L === "en" ? "🛡️ Immunity Triumphed!" : "🛡️ Immunitet g‘alaba qozondi!");
+      ov.innerHTML = `<div style="font-size:18px;font-weight:900;color:#047857;margin-bottom:8px;">${title}</div><button class="btn btn-primary" onclick="resetImmuneGame()">${t("g2048_new")}</button>`;
+      ov.classList.remove("hidden");
+    } else {
+      ov.classList.add("hidden");
+    }
+  }
+}
+
+setInterval(() => {
+  const visible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameMain === "games" && activeGameSub === "immune";
+  if (!visible || !immState.waveActive || immState.hp <= 0) return;
+
+  immState.tick++;
+  if (immState.spawnQueue.length > 0 && immState.tick % 22 === 1) {
+    const kind = immState.spawnQueue.shift();
+    const baseHp = 45 + immState.wave * 18;
+    const spd = kind === "virus" ? 1.85 : (kind === "inf" ? 1.35 : 1.5);
+    immState.enemies.push({ id: immState.nextEid++, kind, x: 10, y: 84 + Math.random() * 26, hp: baseHp, maxHp: baseHp, speed: spd });
+  }
+
+  // Move enemies
+  for (let i = immState.enemies.length - 1; i >= 0; i--) {
+    const e = immState.enemies[i];
+    e.x += e.speed;
+    if (e.x >= 324) {
+      immState.enemies.splice(i, 1);
+      immState.hp = Math.max(0, immState.hp - 1);
+    }
+  }
+
+  // Age shots
+  immState.shots = immState.shots.filter(sh => { sh.ttl--; return sh.ttl > 0; });
+
+  // Towers shoot nearest enemy in range
+  immState.towers.forEach((tw, idx) => {
+    if (!tw) return;
+    if (tw.cd > 0) { tw.cd--; return; }
+    const pos = IMM_SLOTS[idx];
+    let target = null, bestDist = 115;
+    immState.enemies.forEach(e => {
+      const d = Math.hypot(e.x - pos.x, e.y - pos.y);
+      if (d < bestDist) { bestDist = d; target = e; }
+    });
+    if (target) {
+      const meta = IMM_TOWERS[tw.type];
+      const dmg = target.kind === meta.strong ? 26 : 10;
+      target.hp -= dmg;
+      tw.cd = 10;
+      immState.shots.push({ x1: pos.x, y1: pos.y, x2: target.x, y2: target.y, col: meta.color, ttl: 3 });
+      if (target.hp <= 0) {
+        immState.enemies = immState.enemies.filter(e => e.id !== target.id);
+        immState.kills++;
+        immState.atp += 15;
+      }
+    }
+  });
+
+  if (immState.spawnQueue.length === 0 && immState.enemies.length === 0 && immState.hp > 0) {
+    immState.waveActive = false;
+    immState.wave++;
+    immState.atp += 35;
+  }
+  renderImmuneUI();
+}, 75);
+
+/* ==================== GAME 7: EKOTIZIM BALANSI (OZIQ ZANJIRI SIMULYATORI) ==================== */
+let esState = {
+  biome: "forest", // "forest" or "lake"
+  year: 0,
+  P: 80, H: 36, C: 12,
+  history: [{ y: 0, P: 80, H: 36, C: 12 }],
+  status: "ready", // ready | running | won | collapsed
+  collapseReason: "",
+  autoTimer: null
+};
+
+function setEcoBiome(b) {
+  esState.biome = b;
+  document.getElementById("esBiomeForest").classList.toggle("active", b === "forest");
+  document.getElementById("esBiomeLake").classList.toggle("active", b === "lake");
+  resetEcoSim();
+}
+
+function resetEcoSim() {
+  if (esState.autoTimer) { clearInterval(esState.autoTimer); esState.autoTimer = null; }
+  esState.year = 0;
+  esState.P = 80; esState.H = 36; esState.C = 12;
+  esState.history = [{ y: 0, P: 80, H: 36, C: 12 }];
+  esState.status = "ready";
+  esState.collapseReason = "";
+  document.getElementById("esSlideP").value = 80;
+  document.getElementById("esSlideH").value = 36;
+  document.getElementById("esSlideC").value = 12;
+  renderEcoSim();
+}
+
+function onEcoSliderChange() {
+  esState.P = parseInt(document.getElementById("esSlideP").value);
+  esState.H = parseInt(document.getElementById("esSlideH").value);
+  esState.C = parseInt(document.getElementById("esSlideC").value);
+  if (esState.year === 0) {
+    esState.history = [{ y: 0, P: esState.P, H: esState.H, C: esState.C }];
+  } else {
+    esState.history[esState.history.length - 1] = { y: esState.year, P: esState.P, H: esState.H, C: esState.C };
+  }
+  renderEcoSim();
+}
+
+function stepEcoSimYear() {
+  if (esState.status === "won" || esState.status === "collapsed") return;
+  esState.status = "running";
+  let P = esState.P, H = esState.H, C = esState.C;
+
+  // Ecologically realistic discrete predator-prey-producer balance
+  const nextP = Math.round(Math.max(0, Math.min(140, P + 0.38 * P * (1 - P / 135) - 0.52 * H)));
+  const nextH = Math.round(Math.max(0, Math.min(100, H + 0.0068 * P * H - 0.024 * H * C - 0.12 * H)));
+  const nextC = Math.round(Math.max(0, Math.min(50,  C + 0.0095 * H * C - 0.28 * C)));
+
+  esState.year++;
+  esState.P = nextP; esState.H = nextH; esState.C = nextC;
+  esState.history.push({ y: esState.year, P: nextP, H: nextH, C: nextC });
+
+  document.getElementById("esSlideP").value = nextP;
+  document.getElementById("esSlideH").value = nextH;
+  document.getElementById("esSlideC").value = nextC;
+
+  if (nextP <= 1) { esState.status = "collapsed"; esState.collapseReason = "P"; }
+  else if (nextH <= 1) { esState.status = "collapsed"; esState.collapseReason = "H"; }
+  else if (nextC <= 0) { esState.status = "collapsed"; esState.collapseReason = "C"; }
+  else if (esState.year >= 10) { esState.status = "won"; }
+
+  if ((esState.status === "won" || esState.status === "collapsed") && esState.autoTimer) {
+    clearInterval(esState.autoTimer);
+    esState.autoTimer = null;
+  }
+  renderEcoSim();
+}
+
+function toggleEcoAuto() {
+  if (esState.autoTimer) {
+    clearInterval(esState.autoTimer);
+    esState.autoTimer = null;
+    renderEcoSim();
+    return;
+  }
+  if (esState.status === "won" || esState.status === "collapsed") resetEcoSim();
+  esState.autoTimer = setInterval(() => stepEcoSimYear(), 650);
+  renderEcoSim();
+}
+
+function renderEcoSim() {
+  const L = currentLang;
+  const isF = esState.biome === "forest";
+  const names = isF
+    ? (L === "ru" ? ["🌿 Трава", "🐇 Зайцы", "🐺 Волки"] : (L === "en" ? ["🌿 Grass", "🐇 Rabbits", "🐺 Wolves"] : ["🌿 O‘tlar", "🐇 Quyonlar", "🐺 Bo‘rilar"]))
+    : (L === "ru" ? ["🌱 Водоросли", "🐟 Рыбки", "🦈 Щуки"] : (L === "en" ? ["🌱 Algae", "🐟 Minnows", "🦈 Pike"] : ["🌱 Suv o‘tlari", "🐟 Baliqchalar", "🦈 Cho‘rtanlar"]));
+
+  document.getElementById("esLblP").textContent = names[0];
+  document.getElementById("esLblH").textContent = names[1];
+  document.getElementById("esLblC").textContent = names[2];
+  document.getElementById("esValP").textContent = esState.P;
+  document.getElementById("esValH").textContent = esState.H;
+  document.getElementById("esValC").textContent = esState.C;
+
+  const yWord = L === "ru" ? "Год: " : (L === "en" ? "Year: " : "Yil: ");
+  document.getElementById("esYearBadge").textContent = `${yWord}${esState.year} / 10`;
+
+  // Render bright daylight nature SVG scene
+  const nP = Math.min(12, Math.ceil(esState.P / 12));
+  const nH = Math.min(8, Math.ceil(esState.H / 12));
+  const nC = Math.min(5, Math.ceil(esState.C / 8));
+  let iconsSvg = "";
+  for (let i = 0; i < nP; i++) iconsSvg += `<text x="${22 + i * 28}" y="${isF ? 96 : 124}" font-size="16">${isF ? "🌿" : "🌱"}</text>`;
+  for (let i = 0; i < nH; i++) iconsSvg += `<text x="${36 + i * 38}" y="${isF ? 116 : 94}" font-size="16">${isF ? "🐇" : "🐟"}</text>`;
+  for (let i = 0; i < nC; i++) iconsSvg += `<text x="${62 + i * 58}" y="${isF ? 132 : 70}" font-size="17">${isF ? "🐺" : "🦈"}</text>`;
+
+  document.getElementById("esSceneSvg").innerHTML = isF
+    ? `<rect x="0" y="0" width="360" height="72" fill="#e0f2fe"/>
+       <circle cx="316" cy="26" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+       <path d="M0,76 Q90,48 185,72 T360,68 L360,140 L0,140 Z" fill="#bbf7d0"/>
+       <path d="M0,96 Q120,82 240,98 T360,92 L360,140 L0,140 Z" fill="#86efac"/>
+       ${iconsSvg}`
+    : `<rect x="0" y="0" width="360" height="44" fill="#e0f2fe"/>
+       <circle cx="318" cy="22" r="12" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+       <rect x="0" y="44" width="360" height="96" fill="#bae6fd"/>
+       <path d="M0,118 Q90,108 180,118 T360,114 L360,140 L0,140 Z" fill="#fef3c7"/>
+       ${iconsSvg}`;
+
+  // Render crisp SVG population wave chart
+  const pts = (key, maxV) => esState.history.map(h => `${24 + h.y * 30},${92 - (Math.min(maxV, h[key]) / maxV) * 78}`).join(" ");
+  document.getElementById("esChartSvg").innerHTML = `
+    <rect x="24" y="10" width="300" height="82" fill="#f8fafc" stroke="#e2e8f0"/>
+    <line x1="24" y1="51" x2="324" y2="51" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+    <polyline points="${pts('P', 140)}" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
+    <polyline points="${pts('H', 100)}" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>
+    <polyline points="${pts('C', 50)}"  fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="24" y="103" font-size="9" font-weight="800" fill="#64748b">0</text>
+    <text x="170" y="103" font-size="9" font-weight="800" fill="#64748b">5</text>
+    <text x="316" y="103" font-size="9" font-weight="800" fill="#64748b">10</text>
+  `;
+
+  const stBox = document.getElementById("esStatusBox");
+  if (esState.status === "won") {
+    stBox.className = "step-box";
+    stBox.innerHTML = L === "ru"
+      ? "🏆 <strong>Победа!</strong> Экосистема успешно сохранила биологическое равновесие все 10 лет!"
+      : (L === "en" ? "🏆 <strong>Victory!</strong> Your ecosystem stayed in natural ecological balance for all 10 years!"
+      : "🏆 <strong>G‘alaba!</strong> Ekotizim 10 yil davomida biologik muvozanatni muvaffaqiyatli saqlab qoldi!");
+  } else if (esState.status === "collapsed") {
+    stBox.className = "alert-err";
+    const rMap = {
+      P: L === "ru" ? "Растения были полностью съедены — травоядным стало нечем питаться!" : (L === "en" ? "Producers were completely overgrazed — food chain collapsed!" : "O‘simliklar butunlay yeb bitirildi — oziq zanjiri uzildi!"),
+      H: L === "ru" ? "Травоядные вымерли (слишком много хищников или мало пищи)!" : (L === "en" ? "Herbivores went extinct (too many predators or scarce food)!" : "O‘txo‘rlar qirilib ketdi (yirtqichlar haddan ortiq ko‘paygan)!"),
+      C: L === "ru" ? "Хищники вымерли от голода — численность добычи была слишком мала!" : (L === "en" ? "Predators starved to extinction due to low prey population!" : "Yirtqichlar ozuqa yetishmasligidan qirilib ketdi!")
+    };
+    stBox.innerHTML = `⚠️ <strong>${L === "ru" ? "Экологическая катастрофа:" : (L === "en" ? "Ecosystem Collapse:" : "Ekologik halokat:")}</strong> ${rMap[esState.collapseReason]}`;
+  } else {
+    stBox.className = "step-box";
+    stBox.innerHTML = L === "ru"
+      ? "🌱 Изменяйте ползунки и нажимайте <strong>+1 Год</strong> или <strong>10 Лет Авто</strong>, чтобы наблюдать популяционные волны."
+      : (L === "en" ? "🌱 Adjust sliders and tap <strong>+1 Year</strong> or <strong>10-Yr Auto</strong> to watch predator-prey waves."
+      : "🌱 Slayderlar bilan sonlarni sozlang va <strong>+1 Yil</strong> yoki <strong>10 Yil Avto</strong> tugmasini bosib populyatsiya to‘lqinlarini kuzating.");
+  }
+}
 
 /* ==================== VIRTUAL LAB 1: AGROBACTERIUM TI-PLASMID (IMAGE 1) ==================== */
 let lab1Step = 1;
@@ -5403,6 +6831,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initGame();
   initM3Level(1);
   resetBioQuest(1);
+  renderSprintUI();
+  resetDetective();
+  resetImmuneGame();
+  resetEcoSim();
   calcPunnett();
   calcCrossUnified();
   renderLab1();
