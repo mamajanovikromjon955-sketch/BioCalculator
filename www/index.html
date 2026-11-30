@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BioCalculator v4.3</title>
+  <title>BioCalculator v4.4</title>
   <style>
     :root {
       --emerald: #0d9488;
@@ -169,7 +169,7 @@
     }
     .seg-btn {
       flex: 1; border: none; background: transparent; padding: 8px 6px;
-      border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+      border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
     .seg-btn.active { background: #fff; color: var(--emerald); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
 
@@ -297,7 +297,7 @@
     }
     .dpad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8d8ce; }
 
-    /* ==================== GAME 2: CELL MATCH-3 PUZZLE (INSPIRED BY OCEAN MATCH) ==================== */
+    /* ==================== GAME 2: CELL MATCH-3 PUZZLE ==================== */
     @keyframes gemPopIn {
       0% { transform: scale(0.3) translateY(-18px); opacity: 0; }
       75% { transform: scale(1.08) translateY(0); opacity: 1; }
@@ -444,11 +444,133 @@
       padding: 16px; text-align: center; z-index: 20; border-radius: 16px;
     }
 
-    /* ==================== VIRTUAL LABORATORIES ==================== */
-    @keyframes plasmidSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* ==================== GAME 3: BIO-KVEST ESCAPE ROOM ==================== */
+    @keyframes hotspotRing {
+      0%, 100% { r: 11; opacity: 0.95; stroke-width: 2.5; }
+      50% { r: 15; opacity: 0.45; stroke-width: 1.5; }
     }
+    .quest-shell {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 22px;
+      padding: 10px;
+      border: 2.5px solid #334155;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.32);
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+    .quest-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid #475569;
+      border-radius: 14px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+    }
+    .quest-room-title { font-size: 12.5px; font-weight: 900; color: #38bdf8; }
+    .quest-timer {
+      background: #0f172a; border: 1px solid #fbbf24; color: #fde047;
+      font-family: "Courier New", monospace; font-size: 13px; font-weight: 900;
+      padding: 2px 8px; border-radius: 8px;
+    }
+    .quest-hint-btn {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      border: 1.5px solid #fef08a;
+      color: #fff; font-size: 11px; font-weight: 900;
+      padding: 4px 9px; border-radius: 10px; cursor: pointer;
+    }
+    .quest-main-area {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .quest-inv-bar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid #475569;
+      border-radius: 14px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .quest-inv-lbl {
+      font-size: 8.5px; font-weight: 900; text-align: center; color: #94a3b8; text-transform: uppercase;
+    }
+    .quest-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1.5px solid #334155;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; padding: 2px;
+      transition: all 0.15s ease;
+    }
+    .quest-slot.filled {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      border-color: #38bdf8;
+    }
+    .quest-slot.selected {
+      border-color: #fde047;
+      box-shadow: 0 0 0 2.5px #facc15;
+      transform: scale(1.05);
+    }
+    .quest-slot span {
+      font-size: 7.5px; font-weight: 800; color: #e2e8f0; line-height: 1; margin-top: 1px;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .quest-room-view {
+      background: #1e293b;
+      border: 2px solid #475569;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .quest-hotspot { cursor: pointer; }
+    .quest-hs-ring {
+      fill: rgba(250, 204, 21, 0.18);
+      stroke: #fde047;
+      animation: hotspotRing 1.5s infinite;
+    }
+    .quest-msg-bar {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #e2e8f0;
+      min-height: 36px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .quest-zoom-overlay {
+      position: absolute; inset: 0;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(4px);
+      z-index: 25;
+      padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: 18px;
+    }
+    .quest-keypad {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px;
+    }
+    .quest-key {
+      background: #334155; border: 1.5px solid #64748b; color: #fff;
+      border-radius: 10px; padding: 8px 4px; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .quest-key:active { background: #0d9488; }
+    .quest-disp {
+      background: #020617; border: 2px solid #10b981; color: #34d399;
+      font-family: "Courier New", monospace; font-size: 20px; font-weight: 900;
+      text-align: center; padding: 6px; border-radius: 10px; letter-spacing: 4px;
+      margin-top: 6px;
+    }
+
+    /* ==================== VIRTUAL LABORATORIES ==================== */
     @keyframes pulseGlow {
       0%, 100% { filter: drop-shadow(0 0 2px rgba(249, 115, 22, 0.3)); }
       50% { filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.85)); }
@@ -509,7 +631,7 @@
       </div>
       <div>
         <div class="brand-title">BioCalculator</div>
-        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.3</div>
+        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.4</div>
       </div>
     </div>
     <div class="header-actions">
@@ -874,7 +996,7 @@
       <div id="punStats" style="margin-top:10px;"></div>
     </div>
 
-    <!-- 2.2 KROSSINGOVER (SIMPLIFIED LIKE UNIVERSAL PUNNETT + UP TO 3 GENES + 6 EXTRA PARAMETERS) -->
+    <!-- 2.2 KROSSINGOVER -->
     <div id="gen-cross" class="card hidden">
       <div class="card-head">
         <div>
@@ -1153,14 +1275,15 @@
       <button class="seg-btn" id="mainGameModeLabs" onclick="switchGameMain('labs')">🔬 <span data-i18n="gm_labs">Laboratoriya</span></button>
     </div>
 
-    <!-- SUB-SECTION A: O'YINLAR (1. EVOLYUTSIYA 2048, 2. HUJAYRA MATCH-3) -->
+    <!-- SUB-SECTION A: O'YINLAR (1. EVOLYUTSIYA 2048, 2. HUJAYRA MATCH-3, 3. BIO-KVEST) -->
     <div id="pane-games">
       <div class="seg-bar" style="background:#e6f4f1;">
         <button class="seg-btn active" id="subGame2048" onclick="switchGameSub('2048')">🧬 <span data-i18n="g_tab_2048">Evolyutsiya 2048</span></button>
-        <button class="seg-btn" id="subGameMatch3" onclick="switchGameSub('match3')">🧫 <span data-i18n="g_tab_m3">Hujayralar Match-3</span></button>
+        <button class="seg-btn" id="subGameMatch3" onclick="switchGameSub('match3')">🧫 <span data-i18n="g_tab_m3">Match-3</span></button>
+        <button class="seg-btn" id="subGameQuest" onclick="switchGameSub('quest')">🔐 <span data-i18n="g_tab_quest">Bio-Kvest</span></button>
       </div>
 
-      <!-- GAME 1: EVOLYUTSIYA 2048 (FIRST) -->
+      <!-- GAME 1: EVOLYUTSIYA 2048 -->
       <div id="game-2048-card" class="card">
         <div class="card-head">
           <div>
@@ -1192,7 +1315,7 @@
         <div class="box-panel" style="font-size:11.5px; color:var(--muted);" id="evoLegendBox"></div>
       </div>
 
-      <!-- GAME 2: HUJAYRALAR MATCH-3 PUZZLE (LIKE OCEAN MATCH) -->
+      <!-- GAME 2: HUJAYRALAR MATCH-3 PUZZLE -->
       <div id="game-match3-card" class="card hidden">
         <div class="card-head">
           <div>
@@ -1235,16 +1358,61 @@
           <button class="btn btn-soft" onclick="initM3Level(1)" data-i18n="m3_lvl1">1-bosqichdan</button>
         </div>
       </div>
+
+      <!-- GAME 3: BIO-KVEST ESCAPE ROOM (MICROSCOPE MITOSIS, CHARGAFF SAFE, TRANSLATION DOOR) -->
+      <div id="game-quest-card" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="bq_title">Bio-Kvest: Laboratoriyadan Chiqish</h2>
+            <p class="card-desc" data-i18n="bq_desc">Jihozlarni bosing, buyumlarni yig‘ing va 3 ta biologik jumboq kodini topib eshikni oching!</p>
+          </div>
+          <span class="badge-pill" id="bqStepBadge">0 / 3</span>
+        </div>
+
+        <div class="quest-shell">
+          <div class="quest-hud">
+            <span class="quest-room-title" id="bqRoomTitle">Bio-Kvest: 1-xona</span>
+            <span class="quest-timer" id="bqTimerVal">00:00</span>
+            <button class="quest-hint-btn" onclick="showBioQuestHint()">💡 <span data-i18n="bq_hint">Yordam</span></button>
+          </div>
+
+          <div class="quest-main-area">
+            <!-- LEFT INVENTORY SLOTS -->
+            <div class="quest-inv-bar">
+              <div class="quest-inv-lbl" data-i18n="bq_inv">Inventar</div>
+              <div id="bqInvSlots" style="display:flex;flex-direction:column;gap:5px;"></div>
+            </div>
+
+            <!-- INTERACTIVE LABORATORY ROOM SVG -->
+            <div class="quest-room-view">
+              <svg id="bqRoomSvg" viewBox="0 0 300 330" style="width:100%; height:335px; display:block;"></svg>
+            </div>
+          </div>
+
+          <!-- STATUS / DIALOGUE BAR -->
+          <div class="quest-msg-bar">
+            <span id="bqMsgText">🔍 Laboratoriyani ko‘zdan kechiring va miltillayotgan nuqtalarni bosing!</span>
+          </div>
+
+          <!-- ZOOM-IN PUZZLE / CLUE MODAL INSIDE QUEST SHELL -->
+          <div id="bqZoomModal" class="quest-zoom-overlay hidden"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="resetBioQuest()" data-i18n="g2048_new">Yangi o‘yin</button>
+          <button class="btn btn-soft" onclick="showBioQuestHint()">💡 <span data-i18n="bq_hint">Yordam</span></button>
+        </div>
+      </div>
     </div>
 
-    <!-- SUB-SECTION B: VIRTUAL LABORATORIYA (IMAGE 1 & IMAGE 2 PROCESSES) -->
+    <!-- SUB-SECTION B: VIRTUAL LABORATORIYA -->
     <div id="pane-labs" class="hidden">
       <div class="seg-bar" style="background:#e6f4f1;">
         <button class="seg-btn active" id="subLab1" onclick="switchLabSub(1)">🌱 <span data-i18n="lab_t1">Ti-Plazmid (Vektor)</span></button>
         <button class="seg-btn" id="subLab2" onclick="switchLabSub(2)">🧬 <span data-i18n="lab_t2">Oqsil Biosintezi</span></button>
       </div>
 
-      <!-- VIRTUAL LAB 1: AGROBACTERIUM TUMEFACIENS TI-PLASMID & T-DNA TRANSFORMATION (IMAGE 1) -->
+      <!-- VIRTUAL LAB 1 -->
       <div id="lab-1-card" class="card">
         <div class="card-head">
           <div>
@@ -1253,22 +1421,18 @@
           </div>
           <span class="badge-pill">5.6-rasm Lab</span>
         </div>
-
         <div class="lab-step-pills" id="l1Pills"></div>
-
         <div class="lab-stage-box">
           <svg id="l1Svg" viewBox="0 0 360 220" style="width:100%; height:225px; display:block;"></svg>
         </div>
-
         <div class="step-box" id="l1DescBox" style="margin-top:8px;"></div>
-
         <div class="btn-row">
           <button class="btn btn-primary" id="l1ActionBtn" onclick="advanceLab1Step()"></button>
           <button class="btn btn-sec" onclick="resetLab1()" data-i18n="cs_restart">↺ Qayta</button>
         </div>
       </div>
 
-      <!-- VIRTUAL LAB 2: PROTEIN BIOSYNTHESIS — TRANSCRIPTION & TRANSLATION (IMAGE 2) -->
+      <!-- VIRTUAL LAB 2 -->
       <div id="lab-2-card" class="card hidden">
         <div class="card-head">
           <div>
@@ -1277,16 +1441,13 @@
           </div>
           <span class="badge-pill">2.29-rasm Lab</span>
         </div>
-
         <div class="seg-bar">
           <button class="seg-btn active" id="l2Phase1Btn" onclick="setLab2Phase(1)" data-i18n="l2_p1">1. Transkripsiya (Yadro)</button>
           <button class="seg-btn" id="l2Phase2Btn" onclick="setLab2Phase(2)" data-i18n="l2_p2">2. Translyatsiya (Ribosoma)</button>
         </div>
-
         <div class="lab-stage-box" style="background:linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%); border-color:#7dd3fc;">
           <svg id="l2Svg" viewBox="0 0 360 230" style="width:100%; height:235px; display:block;"></svg>
         </div>
-
         <div class="step-box" id="l2ControlBox" style="margin-top:8px;"></div>
       </div>
     </div>
@@ -1350,7 +1511,7 @@ function toggleHelp(show) {
 
 const I18N = {
   uz: {
-    subtitle: "BIOLOGIYA YORDAMCHISI V4.3",
+    subtitle: "BIOLOGIYA YORDAMCHISI V4.4",
     nav_calc: "Kalkulyator", nav_pennet: "Pennet", nav_eng: "Gen injeneriya", nav_game: "O‘yin",
     tab_dna: "DNK / RNK", tab_eco: "Oziq zanjiri", tab_mit: "Mitoz / Meyoz", tab_eng: "Energiya", tab_pho: "Fotosintez",
     btn_calc: "Hisoblash", btn_clear: "Tozalash", btn_sample: "Namuna", btn_reset: "Tiklash",
@@ -1466,7 +1627,7 @@ const I18N = {
     atl_badge: "10 ta atama",
 
     gm_games: "O‘yinlar", gm_labs: "Laboratoriya",
-    g_tab_2048: "Evolyutsiya 2048", g_tab_m3: "Hujayralar Match-3",
+    g_tab_2048: "Evolyutsiya 2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Kvest",
     g2048_title: "Evolyutsiya 2048",
     g2048_desc: "Bir xil darajalarni birlashtirib Atomdan Biosferagacha yetib boring!",
     g2048_new: "Yangi o‘yin",
@@ -1477,6 +1638,10 @@ const I18N = {
     m3_moves: "Yurish", m3_goal: "Maqsad", m3_score: "Ball",
     m3_b1: "Qator", m3_b2: "3×3 Zarba", m3_b3: "Aralashtir", m3_lvl1: "1-bosqichdan",
 
+    bq_title: "Bio-Kvest: Laboratoriyadan Chiqish",
+    bq_desc: "Jihozlarni bosing, buyumlarni yig‘ing va 3 ta biologik jumboq kodini topib eshikni oching!",
+    bq_hint: "Yordam", bq_inv: "Inventar",
+
     lab_t1: "Ti-Plazmid (Vektor)", lab_t2: "Oqsil Biosintezi",
     l1_title: "Ti-Plazmid Vektor Konstruksiyasi va Transformatsiya",
     l1_desc: "Agrobacterium tumefaciens orqali antibiotikka chidamlilik genini o‘simlik genomiga kiritish",
@@ -1485,7 +1650,7 @@ const I18N = {
     l2_p1: "1. Transkripsiya (Yadro)", l2_p2: "2. Translyatsiya (Ribosoma)"
   },
   ru: {
-    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.3",
+    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.4",
     nav_calc: "Калькулятор", nav_pennet: "Пеннет", nav_eng: "Ген. инженерия", nav_game: "Игра",
     tab_dna: "ДНК / РНК", tab_eco: "Цепь питания", tab_mit: "Митоз / Мейоз", tab_eng: "Энергия", tab_pho: "Фотосинтез",
     btn_calc: "Рассчитать", btn_clear: "Очистить", btn_sample: "Пример", btn_reset: "Сброс",
@@ -1601,7 +1766,7 @@ const I18N = {
     atl_badge: "10 терминов",
 
     gm_games: "Игры", gm_labs: "Лаборатория",
-    g_tab_2048: "Эволюция 2048", g_tab_m3: "Клетки Match-3",
+    g_tab_2048: "Эволюция 2048", g_tab_m3: "Match-3", g_tab_quest: "Био-Квест",
     g2048_title: "Эволюция 2048",
     g2048_desc: "Объединяйте одинаковые уровни от Атома до Биосферы!",
     g2048_new: "Новая игра",
@@ -1612,6 +1777,10 @@ const I18N = {
     m3_moves: "Ходы", m3_goal: "Цель", m3_score: "Счёт",
     m3_b1: "Ряд", m3_b2: "Удар 3×3", m3_b3: "Перемешать", m3_lvl1: "С 1-го уровня",
 
+    bq_title: "Био-Квест: Побег из Лаборатории",
+    bq_desc: "Исследуйте приборы, собирайте предметы и разгадайте 3 биологических кода!",
+    bq_hint: "Подсказка", bq_inv: "Инвентарь",
+
     lab_t1: "Ti-Плазмида (Вектор)", lab_t2: "Биосинтез Белка",
     l1_title: "Векторная конструкция Ti-плазмиды и трансформация",
     l1_desc: "Внедрение гена устойчивости к антибиотику в геном растения через Agrobacterium tumefaciens",
@@ -1620,7 +1789,7 @@ const I18N = {
     l2_p1: "1. Транскрипция (Ядро)", l2_p2: "2. Трансляция (Рибосома)"
   },
   en: {
-    subtitle: "BIOLOGY ASSISTANT V4.3",
+    subtitle: "BIOLOGY ASSISTANT V4.4",
     nav_calc: "Calculator", nav_pennet: "Punnett", nav_eng: "Gen. Engineering", nav_game: "Game",
     tab_dna: "DNA / RNA", tab_eco: "Food Chain", tab_mit: "Mitosis / Meiosis", tab_eng: "Energy", tab_pho: "Photosynthesis",
     btn_calc: "Calculate", btn_clear: "Clear", btn_sample: "Sample", btn_reset: "Reset",
@@ -1736,7 +1905,7 @@ const I18N = {
     atl_badge: "10 Terms",
 
     gm_games: "Games", gm_labs: "Virtual Lab",
-    g_tab_2048: "Evolution 2048", g_tab_m3: "Cells Match-3",
+    g_tab_2048: "Evolution 2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Quest",
     g2048_title: "Evolution 2048",
     g2048_desc: "Merge matching biological levels from Atom all the way to Biosphere!",
     g2048_new: "New Game",
@@ -1746,6 +1915,10 @@ const I18N = {
     m3_desc: "Match 3 or more identical cells in a row or column to complete stage goals!",
     m3_moves: "Moves", m3_goal: "Goal", m3_score: "Score",
     m3_b1: "Row", m3_b2: "3×3 Blast", m3_b3: "Shuffle", m3_lvl1: "Stage 1",
+
+    bq_title: "Bio-Quest: Lab Escape",
+    bq_desc: "Inspect lab equipment, collect tools, and solve 3 biology puzzles to unlock the door!",
+    bq_hint: "Hint", bq_inv: "Inventory",
 
     lab_t1: "Ti-Plasmid (Vector)", lab_t2: "Protein Biosynthesis",
     l1_title: "Ti-Plasmid Vector Construction & Plant Transformation",
@@ -1774,7 +1947,6 @@ function setLang(lang, btn) {
     if (dict[k]) el.setAttribute("placeholder", dict[k]);
   });
 
-  // Re-render all dynamic sections in active language
   if (document.getElementById("dnaOut").innerHTML.trim() !== "") calcDNA();
   calcEco();
   calcMit();
@@ -1796,11 +1968,11 @@ function setLang(lang, btn) {
   initAtlas();
   renderGame();
   renderM3HUD();
+  renderBioQuest();
   renderLab1();
   renderLab2();
   if (!document.getElementById("helpModal").classList.contains("hidden")) renderHelpModal();
 }
-
 function renderHelpModal() {
   const titleMap = {
     uz: "📘 Biologiya Doimiylari va Formulalar",
@@ -1891,6 +2063,7 @@ function switchMain(sec, btn) {
   if (sec === "game") {
     renderGame();
     renderM3HUD();
+    renderBioQuest();
     renderLab1();
     renderLab2();
   }
@@ -2581,7 +2754,7 @@ function calcPunnett() {
   `;
 }
 
-/* ==================== 2.2 UNIFIED CROSSING-OVER (PUNNETT STYLE, UP TO 3 GENES, 6 PARAMETERS) ==================== */
+/* ==================== 2.2 UNIFIED CROSSING-OVER ==================== */
 function parseLinkedGenotype(raw) {
   const s = (raw || "").replace(/\s+/g, "");
   const parts = s.split("/");
@@ -2598,7 +2771,6 @@ function parseLinkedGenotype(raw) {
 function getLinkedGametes2(parsed, pct) {
   const { top, bot } = parsed;
   if (top === bot) return [{ g: top, p: 100, type: "non" }];
-  // Check if heterozygous at 1 locus only
   const diff0 = top[0] !== bot[0];
   const diff1 = top[1] !== bot[1];
   if (!diff0 && !diff1) return [{ g: top, p: 100, type: "non" }];
@@ -2695,14 +2867,12 @@ function calcCrossUnified() {
   let nonN = numVal("cr_non_n");
   let recN = numVal("cr_rec_n");
 
-  // Deduce N if missing
   if (tot === null && crossN !== null && nonN !== null) tot = crossN + nonN;
   if (tot === null) tot = 1000;
 
   const isCis = momP.top === momP.top.toUpperCase();
   const isDadRec = dadP.top === dadP.top.toLowerCase() && dadP.bot === dadP.bot.toLowerCase();
 
-  // Deduce abPct from counts if abPct is empty
   if (abPct === null) {
     if (crossN !== null && tot > 0) {
       abPct = +((crossN / tot) * 100).toFixed(2);
@@ -2721,7 +2891,6 @@ function calcCrossUnified() {
   if (abPct === null || abPct < 0 || abPct > 50) abPct = 20;
   if (momP.genes === 3 && (bcPct === null || bcPct < 0 || bcPct > 50)) bcPct = 10;
 
-  // Fill solved helper fields
   const setSolvedIfEmpty = (id, val) => {
     const el = document.getElementById(id);
     if (el.value === "") {
@@ -3403,6 +3572,7 @@ function switchGameMain(mode) {
   if (mode === "games") {
     renderGame();
     renderM3HUD();
+    renderBioQuest();
   } else {
     renderLab1();
     renderLab2();
@@ -3413,10 +3583,13 @@ function switchGameSub(sub) {
   activeGameSub = sub;
   document.getElementById("subGame2048").classList.toggle("active", sub === "2048");
   document.getElementById("subGameMatch3").classList.toggle("active", sub === "match3");
+  document.getElementById("subGameQuest").classList.toggle("active", sub === "quest");
   document.getElementById("game-2048-card").classList.toggle("hidden", sub !== "2048");
   document.getElementById("game-match3-card").classList.toggle("hidden", sub !== "match3");
+  document.getElementById("game-quest-card").classList.toggle("hidden", sub !== "quest");
   if (sub === "2048") renderGame();
-  else renderM3HUD();
+  else if (sub === "match3") renderM3HUD();
+  else renderBioQuest();
 }
 
 function switchLabSub(num) {
@@ -3540,29 +3713,23 @@ function moveGame(dir) {
   }
 }
 
-/* ==================== GAME 2: HUJAYRALAR MATCH-3 (OCEAN MATCH STYLE) ==================== */
+/* ==================== GAME 2: HUJAYRALAR MATCH-3 ==================== */
 const CELL_GEMS = [
-  // 0: Erythrocyte (Red biconcave disc)
   { id: 0, uz: "Eritrotsit", ru: "Эритроцит", en: "Erythrocyte",
     bg: "linear-gradient(135deg, #f43f5e, #be123c)",
     svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#fda4af" stroke="#fff" stroke-width="2"/><ellipse cx="16" cy="16" rx="6.5" ry="4.5" fill="#be123c"/></svg>` },
-  // 1: Neuron (Purple/indigo star cell)
   { id: 1, uz: "Neyron", ru: "Нейрон", en: "Neuron",
     bg: "linear-gradient(135deg, #8b5cf6, #5b21b6)",
     svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="16" r="5.5" fill="#ddd6fe"/><path d="M16 4v6M16 22v6M4 16h6M22 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/></svg>` },
-  // 2: Plant Cell (Emerald hexagon with chloroplast)
   { id: 2, uz: "O‘simlik", ru: "Растит.", en: "Plant Cell",
     bg: "linear-gradient(135deg, #10b981, #047857)",
     svg: `<svg viewBox="0 0 32 32"><polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="#6ee7b7" stroke="#fff" stroke-width="2"/><rect x="11" y="11" width="10" height="10" rx="4" fill="#059669"/></svg>` },
-  // 3: Mitochondria (Amber/Orange energy bean)
   { id: 3, uz: "Mitoxondriya", ru: "Митохондрия", en: "Mitochondria",
     bg: "linear-gradient(135deg, #f59e0b, #b45309)",
     svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="9" width="24" height="14" rx="7" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M8 16l3-4 3 8 3-8 3 8 3-4" stroke="#b45309" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
-  // 4: Leukocyte (Cyan/Sky immune cell)
   { id: 4, uz: "Leykotsit", ru: "Лейкоцит", en: "Leukocyte",
     bg: "linear-gradient(135deg, #06b6d4, #0369a1)",
     svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5" fill="#bae6fd" stroke="#fff" stroke-width="2"/><circle cx="13" cy="14" r="3.2" fill="#0369a1"/><circle cx="19" cy="15" r="3" fill="#0369a1"/><circle cx="16" cy="20" r="2.8" fill="#0369a1"/></svg>` },
-  // 5: Bacterium / Plasmid (Pink/Magenta capsule)
   { id: 5, uz: "Bakteriya", ru: "Бактерия", en: "Bacterium",
     bg: "linear-gradient(135deg, #ec4899, #9d174d)",
     svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="6" y="10" width="20" height="12" rx="6" fill="#fbcfe8" stroke="#fff" stroke-width="2"/><circle cx="12" cy="16" r="2.5" stroke="#9d174d" stroke-width="1.8"/><path d="M18 14c2 0 2 4 4 4" stroke="#9d174d" stroke-width="1.8" stroke-linecap="round"/></svg>` }
@@ -3577,16 +3744,8 @@ const M3_LEVELS = [
 ];
 
 let m3State = {
-  level: 1,
-  grid: [],
-  moves: 20,
-  score: 0,
-  goals: [],
-  selected: null,
-  busy: false,
-  armedBooster: null,
-  boostRowLeft: 2,
-  boostBombLeft: 2
+  level: 1, grid: [], moves: 20, score: 0, goals: [],
+  selected: null, busy: false, armedBooster: null, boostRowLeft: 2, boostBombLeft: 2
 };
 
 function initM3Level(lvl) {
@@ -3602,7 +3761,6 @@ function initM3Level(lvl) {
   m3State.boostBombLeft = 2;
   m3State.goals = cfg.goals.map(g => ({ type: g.type, rem: g.target + scale }));
 
-  // Build initial 7x7 board with zero pre-existing 3-matches
   const g = Array(49).fill(0);
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 7; c++) {
@@ -3697,8 +3855,6 @@ function shuffleM3Board() {
 
 function onM3CellClick(idx) {
   if (m3State.busy || m3State.moves <= 0) return;
-
-  // Handle armed booster tap
   if (m3State.armedBooster) {
     const r = Math.floor(idx / 7), c = idx % 7;
     const targets = new Set();
@@ -3725,55 +3881,42 @@ function onM3CellClick(idx) {
     renderM3Grid(new Set(), new Set());
     return;
   }
-
   if (m3State.selected === idx) {
     m3State.selected = null;
     renderM3Grid(new Set(), new Set());
     return;
   }
-
   const r1 = Math.floor(m3State.selected / 7), c1 = m3State.selected % 7;
   const r2 = Math.floor(idx / 7), c2 = idx % 7;
   const isAdj = Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
-
   if (!isAdj) {
     m3State.selected = idx;
     renderM3Grid(new Set(), new Set());
     return;
   }
-
-  const a = m3State.selected;
-  const b = idx;
+  const a = m3State.selected, b = idx;
   m3State.selected = null;
   trySwapM3(a, b);
 }
 
 function findM3Matches() {
   const matched = new Set();
-  // Horizontal
   for (let r = 0; r < 7; r++) {
     let run = 1;
     for (let c = 1; c <= 7; c++) {
-      if (c < 7 && m3State.grid[r * 7 + c] !== null && m3State.grid[r * 7 + c] === m3State.grid[r * 7 + c - 1]) {
-        run++;
-      } else {
-        if (run >= 3) {
-          for (let k = c - run; k < c; k++) matched.add(r * 7 + k);
-        }
+      if (c < 7 && m3State.grid[r * 7 + c] !== null && m3State.grid[r * 7 + c] === m3State.grid[r * 7 + c - 1]) run++;
+      else {
+        if (run >= 3) for (let k = c - run; k < c; k++) matched.add(r * 7 + k);
         run = 1;
       }
     }
   }
-  // Vertical
   for (let c = 0; c < 7; c++) {
     let run = 1;
     for (let r = 1; r <= 7; r++) {
-      if (r < 7 && m3State.grid[r * 7 + c] !== null && m3State.grid[r * 7 + c] === m3State.grid[(r - 1) * 7 + c]) {
-        run++;
-      } else {
-        if (run >= 3) {
-          for (let k = r - run; k < r; k++) matched.add(k * 7 + c);
-        }
+      if (r < 7 && m3State.grid[r * 7 + c] !== null && m3State.grid[r * 7 + c] === m3State.grid[(r - 1) * 7 + c]) run++;
+      else {
+        if (run >= 3) for (let k = r - run; k < r; k++) matched.add(k * 7 + c);
         run = 1;
       }
     }
@@ -3795,7 +3938,6 @@ function trySwapM3(a, b) {
     }, 200);
     return;
   }
-
   m3State.moves--;
   renderM3HUD();
   clearAndDropM3(matches, 1);
@@ -3807,31 +3949,21 @@ function clearAndDropM3(matchedSet, combo) {
     showM3Combo(cTxt);
   }
   renderM3Grid(matchedSet, new Set());
-
   setTimeout(() => {
     matchedSet.forEach(idx => {
       const cellType = m3State.grid[idx];
       if (cellType !== null) {
         m3State.score += 15 * combo;
-        m3State.goals.forEach(gl => {
-          if (gl.type === cellType && gl.rem > 0) gl.rem--;
-        });
+        m3State.goals.forEach(gl => { if (gl.type === cellType && gl.rem > 0) gl.rem--; });
         m3State.grid[idx] = null;
       }
     });
-
-    // Gravity fall down column by column
     const spawned = new Set();
     for (let c = 0; c < 7; c++) {
       const colVals = [];
-      for (let r = 6; r >= 0; r--) {
-        if (m3State.grid[r * 7 + c] !== null) colVals.push(m3State.grid[r * 7 + c]);
-      }
+      for (let r = 6; r >= 0; r--) if (m3State.grid[r * 7 + c] !== null) colVals.push(m3State.grid[r * 7 + c]);
       let writeR = 6;
-      colVals.forEach(v => {
-        m3State.grid[writeR * 7 + c] = v;
-        writeR--;
-      });
+      colVals.forEach(v => { m3State.grid[writeR * 7 + c] = v; writeR--; });
       while (writeR >= 0) {
         const idx = writeR * 7 + c;
         m3State.grid[idx] = Math.floor(Math.random() * CELL_GEMS.length);
@@ -3839,7 +3971,6 @@ function clearAndDropM3(matchedSet, combo) {
         writeR--;
       }
     }
-
     renderM3HUD();
     renderM3Grid(new Set(), spawned);
     setTimeout(() => resolveM3Matches(combo + 1), 230);
@@ -3848,10 +3979,7 @@ function clearAndDropM3(matchedSet, combo) {
 
 function resolveM3Matches(nextCombo) {
   const more = findM3Matches();
-  if (more.size > 0) {
-    clearAndDropM3(more, nextCombo);
-    return;
-  }
+  if (more.size > 0) { clearAndDropM3(more, nextCombo); return; }
   m3State.busy = false;
   checkM3EndState();
 }
@@ -3862,22 +3990,730 @@ function checkM3EndState() {
   if (won) {
     const title = currentLang === "ru" ? "🎉 Уровень пройден!" : (currentLang === "en" ? "🎉 Stage Cleared!" : "🎉 Bosqich bajarildi!");
     const btnTxt = currentLang === "ru" ? "Следующий уровень ▶" : (currentLang === "en" ? "Next Stage ▶" : "Keyingi bosqich ▶");
-    ov.innerHTML = `
-      <div style="font-size:20px;font-weight:900;margin-bottom:6px;">${title}</div>
-      <div style="font-size:14px;margin-bottom:12px;">${t("m3_score")}: <strong>${m3State.score + m3State.moves * 25}</strong></div>
-      <button class="btn btn-orange" onclick="initM3Level(${m3State.level + 1})">${btnTxt}</button>
-    `;
+    ov.innerHTML = `<div style="font-size:20px;font-weight:900;margin-bottom:6px;">${title}</div><div style="font-size:14px;margin-bottom:12px;">${t("m3_score")}: <strong>${m3State.score + m3State.moves * 25}</strong></div><button class="btn btn-orange" onclick="initM3Level(${m3State.level + 1})">${btnTxt}</button>`;
     ov.classList.remove("hidden");
   } else if (m3State.moves <= 0) {
     const title = currentLang === "ru" ? "⏳ Ходы закончились!" : (currentLang === "en" ? "⏳ Out of Moves!" : "⏳ Yurishlar tugadi!");
     const btnTxt = currentLang === "ru" ? "Попробовать снова ↺" : (currentLang === "en" ? "Try Again ↺" : "Qayta urinish ↺");
-    ov.innerHTML = `
-      <div style="font-size:20px;font-weight:900;margin-bottom:8px;">${title}</div>
-      <button class="btn btn-primary" onclick="initM3Level(${m3State.level})">${btnTxt}</button>
-    `;
+    ov.innerHTML = `<div style="font-size:20px;font-weight:900;margin-bottom:8px;">${title}</div><button class="btn btn-primary" onclick="initM3Level(${m3State.level})">${btnTxt}</button>`;
     ov.classList.remove("hidden");
   }
 }
+
+/* ==================== GAME 3: BIO-KVEST ESCAPE ROOM (3-LANGUAGE INTERACTIVE LAB) ==================== */
+let bqState = {
+  room: 1,
+  seconds: 0,
+  inventory: [], // { id, icon, uz, ru, en }
+  selectedItem: null,
+  slidePlaced: false,
+  noteRead: false,
+  codeTableRead: false,
+  puzzle1Solved: false, // Microscope Mitosis -> "88" -> gives Safe Key
+  puzzle2Solved: false, // Chargaff Safe -> "160" -> gives Access Card
+  puzzle3Solved: false, // Translation Terminal -> "MFA" -> unlocks Room 1 Exit Door
+  // Room 2 flags
+  r2SampleTaken: false,
+  r2BloodSolved: false, // Blood group cross IAi x IBi (4 ABO) & Dd x dd (2 Rh) -> "42" -> gives Map Lens
+  r2CrossSolved: false, // Crossingover 180 / 1000 = "18" cM -> gives Pyramid Key
+  r2EcoSolved: false,   // Tertiary consumer 5 kg -> Producer "5000" kg -> Final Escape!
+  inputBuf: "",
+  lastMsgKey: "start"
+};
+
+const BQ_ITEMS_META = {
+  slide:   { id: "slide",   icon: "🔬", uz: "Slayd",    ru: "Слайд",   en: "Slide" },
+  safekey: { id: "safekey", icon: "🔑", uz: "Seyf kalit", ru: "Ключ",    en: "Safe Key" },
+  card:    { id: "card",    icon: "💳", uz: "ID-karta", ru: "Карта",   en: "ID Card" },
+  pipette: { id: "pipette", icon: "🧪", uz: "Pipetka",  ru: "Пипетка", en: "Pipette" },
+  lens:    { id: "lens",    icon: "🔎", uz: "Lupa",     ru: "Лупа",    en: "Lens" },
+  doorkey: { id: "doorkey", icon: "🗝️", uz: "Kalit",    ru: "Ключ",    en: "Door Key" }
+};
+
+function addBqItem(key) {
+  if (!bqState.inventory.some(x => x.id === key)) {
+    bqState.inventory.push(BQ_ITEMS_META[key]);
+    bqState.selectedItem = key;
+  }
+}
+function removeBqItem(key) {
+  bqState.inventory = bqState.inventory.filter(x => x.id !== key);
+  if (bqState.selectedItem === key) bqState.selectedItem = null;
+}
+
+function resetBioQuest(roomNum) {
+  const r = roomNum || 1;
+  bqState = {
+    room: r,
+    seconds: 0,
+    inventory: [],
+    selectedItem: null,
+    slidePlaced: false,
+    noteRead: false,
+    codeTableRead: false,
+    puzzle1Solved: false,
+    puzzle2Solved: false,
+    puzzle3Solved: false,
+    r2SampleTaken: false,
+    r2BloodSolved: false,
+    r2CrossSolved: false,
+    r2EcoSolved: false,
+    inputBuf: "",
+    lastMsgKey: "start"
+  };
+  closeBqZoom();
+  setBqMessage(
+    currentLang === "ru" ? "🔍 Осмотрите лабораторию и нажимайте на мигающие жёлтые точки!"
+    : (currentLang === "en" ? "🔍 Inspect the laboratory and tap the glowing yellow hotspots!"
+    : "🔍 Laboratoriyani ko‘zdan kechiring va miltillayotgan sariq nuqtalarni bosing!")
+  );
+  renderBioQuest();
+}
+
+function setBqMessage(txt) {
+  const el = document.getElementById("bqMsgText");
+  if (el) el.innerHTML = txt;
+}
+
+function selectBqInv(id) {
+  bqState.selectedItem = (bqState.selectedItem === id) ? null : id;
+  renderBioQuest();
+}
+
+function showBioQuestHint() {
+  const L = currentLang;
+  let hint = "";
+  if (bqState.room === 1) {
+    if (!bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced) {
+      hint = L === "ru" ? "💡 Откройте стеклянный шкаф слева и возьмите предметное стекло (слайд)."
+        : (L === "en" ? "💡 Tap the glass cabinet on the left to pick up the microscope glass slide."
+        : "💡 Chap tomondagi shisha javonni bosib, ichidan mikroskop slaydni oling.");
+    } else if (!bqState.puzzle1Solved) {
+      hint = L === "ru" ? "💡 Положите слайд на микроскоп. В анафазе (2n=4) хромосомы и ДНК удваиваются: A=8, B=8 → код 88."
+        : (L === "en" ? "💡 Place the slide on the microscope. In Anaphase (2n=4), chromosomes & DNA double: A=8, B=8 → code 88."
+        : "💡 Slaydni mikroskopga qo‘ying. Anafazada (2n=4) xromosoma va DNK ikki hissa ortadi: A=8, B=8 → kod 88.");
+    } else if (!bqState.puzzle2Solved) {
+      hint = L === "ru" ? "💡 Прочитайте тетрадь на столе: N=800, A=240 ⇒ T=240, G+C=320 ⇒ G=160. Откройте сейф кодом 160!"
+        : (L === "en" ? "💡 Read the desk notebook: N=800, A=240 ⇒ T=240, G+C=320 ⇒ G=160. Unlock the safe with 160!"
+        : "💡 Stoldagi daftarni o‘qing: N=800, A=240 ⇒ T=240, G+S=320 ⇒ G=160. Seyfni 160 kodi bilan oching!");
+    } else if (!bqState.puzzle3Solved) {
+      hint = L === "ru" ? "💡 Вставьте ID-карту в компьютер: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → введите код MFA у двери!"
+        : (L === "en" ? "💡 Use the ID Card on the computer: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → enter MFA on the door!"
+        : "💡 ID-kartani kompyuterga qo‘ying: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → eshik terminaliga MFA kiriting!");
+    } else {
+      hint = L === "ru" ? "💡 Дверь открыта! Нажмите на дверь, чтобы перейти во 2-ю комнату."
+        : (L === "en" ? "💡 The door is unlocked! Tap the exit door to proceed to Room 2."
+        : "💡 Eshik ochildi! 2-xonaga o‘tish uchun eshikni bosing.");
+    }
+  } else {
+    if (!bqState.r2SampleTaken && !bqState.r2BloodSolved) {
+      hint = L === "ru" ? "💡 Возьмите пипетку со штатива слева."
+        : (L === "en" ? "💡 Pick up the pipette from the rack on the left."
+        : "💡 Chapdagi shtativdan pipetkani oling.");
+    } else if (!bqState.r2BloodSolved) {
+      hint = L === "ru" ? "💡 Нажмите на стол анализа крови: Iᴬi⁰ × Iᴮi⁰ даёт 4 группы AB0, а Dd × dd даёт 2 фенотипа Rh → код 42."
+        : (L === "en" ? "💡 Tap the blood test bench: Iᴬi⁰ × Iᴮi⁰ gives 4 ABO groups and Dd × dd gives 2 Rh types → code 42."
+        : "💡 Qon tahlili stolini bosing: Iᴬi⁰ × Iᴮi⁰ dan 4 xil AB0, Dd × dd dan 2 xil Rh chiqadi → kod 42.");
+    } else if (!bqState.r2CrossSolved) {
+      hint = L === "ru" ? "💡 Изучите карту хромосом: 180 кроссоверных из 1000 потомков = 18% (18 cM). Введите 18 в био-бокс."
+        : (L === "en" ? "💡 Inspect the chromosome map: 180 crossovers out of 1000 offspring = 18% (18 cM). Enter 18 in the bio-box."
+        : "💡 Xromosoma xaritasini ko‘ring: 1000 ta avloddan 180 tasi krossover = 18% (18 cM). Bio-boksga 18 kiriting.");
+    } else if (!bqState.r2EcoSolved) {
+      hint = L === "ru" ? "💡 Пирамида 10%: III консумент = 5 кг ⇒ II = 50 ⇒ I = 500 ⇒ Продуцент = 5000 кг. Введите 5000 у двери!"
+        : (L === "en" ? "💡 10% Pyramid: Tertiary consumer = 5 kg ⇒ Secondary = 50 ⇒ Primary = 500 ⇒ Producer = 5000 kg. Enter 5000!"
+        : "💡 10% piramida: III konsument = 5 kg ⇒ II = 50 ⇒ I = 500 ⇒ Produsent = 5000 kg. Eshikka 5000 kiriting!");
+    } else {
+      hint = L === "ru" ? "💡 Главный выход открыт! Нажмите на дверь."
+        : (L === "en" ? "💡 Main exit is open! Tap the door."
+        : "💡 Asosiy chiqish eshigi ochildi! Eshikni bosing.");
+    }
+  }
+  setBqMessage(hint);
+}
+
+function closeBqZoom() {
+  const m = document.getElementById("bqZoomModal");
+  if (m) m.classList.add("hidden");
+  bqState.inputBuf = "";
+}
+
+function bqPressKey(ch) {
+  if (ch === "C") {
+    bqState.inputBuf = "";
+  } else if (ch === "⌫") {
+    bqState.inputBuf = bqState.inputBuf.slice(0, -1);
+  } else if (bqState.inputBuf.length < 5) {
+    bqState.inputBuf += ch;
+  }
+  const disp = document.getElementById("bqKeypadDisp");
+  if (disp) disp.textContent = bqState.inputBuf || "—";
+}
+
+function bqCheckCode(puzzleId) {
+  const val = bqState.inputBuf.toUpperCase();
+  const L = currentLang;
+  if (puzzleId === "r1_p1") {
+    if (val === "88") {
+      bqState.puzzle1Solved = true;
+      addBqItem("safekey");
+      closeBqZoom();
+      setBqMessage(L === "ru" ? "✅ Верно! В анафазе 4n=8, 4c=8 (код 88). Вы получили Ключ от сейфа!"
+        : (L === "en" ? "✅ Correct! In Anaphase 4n=8, 4c=8 (code 88). You found the Safe Key!"
+        : "✅ To‘g‘ri! Anafazada 4n=8, 4c=8 (kod 88). Mikroskop ostidan Seyf kaliti topildi!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверный код. Вспомните: в анафазе число хромосом и ДНК удваивается (2n=4 → 4n=?, 4c=?)."
+        : (L === "en" ? "❌ Wrong code. Hint: in Anaphase both chromosomes and DNA double (2n=4 → 4n=?, 4c=?)."
+        : "❌ Noto‘g‘ri kod. Eslang: anafazada xromosoma va DNK 2 barobar ortadi (2n=4 → 4n=?, 4c=?)."));
+    }
+  } else if (puzzleId === "r1_p2") {
+    if (val === "160") {
+      bqState.puzzle2Solved = true;
+      removeBqItem("safekey");
+      addBqItem("card");
+      closeBqZoom();
+      setBqMessage(L === "ru" ? "✅ Сейф открыт! G = (800 - 480)/2 = 160. Внутри лежала ID-карта от компьютера!"
+        : (L === "en" ? "✅ Safe unlocked! G = (800 - 480)/2 = 160. You obtained the Computer ID Card!"
+        : "✅ Seyf ochildi! G = (800 - 480)/2 = 160. Ichidan kompyuter ID-kartasi chiqdi!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверный код сейфа. Посчитайте по правилу Чаргаффа: A=T=240, G=(800-480)/2."
+        : (L === "en" ? "❌ Wrong safe code. Apply Chargaff's rule: A=T=240, G=(800-480)/2."
+        : "❌ Seyf kodi xato. Chargaff qoidasi bilan hisoblang: A=T=240, G=(800-480)/2."));
+    }
+  } else if (puzzleId === "r1_p3") {
+    if (val === "MFA") {
+      bqState.puzzle3Solved = true;
+      removeBqItem("card");
+      closeBqZoom();
+      setBqMessage(L === "ru" ? "🎉 Код MFA принят! Дверь 1-й комнаты открыта — нажмите на дверь!"
+        : (L === "en" ? "🎉 Code MFA accepted! Room 1 door is unlocked — tap the door to advance!"
+        : "🎉 MFA kodi tasdiqlandi! 1-xona eshigi ochildi — keyingi xonaga o‘tish uchun eshikni bosing!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверный белковый код. Переведите AUG - UUU - GCA по таблице."
+        : (L === "en" ? "❌ Wrong amino acid code. Translate AUG - UUU - GCA using the codon chart."
+        : "❌ Oqsil kodi xato. Jadval bo‘yicha AUG - UUU - GCA kodonlarini harflarga o‘giring."));
+    }
+  } else if (puzzleId === "r2_p1") {
+    if (val === "42") {
+      bqState.r2BloodSolved = true;
+      removeBqItem("pipette");
+      addBqItem("lens");
+      closeBqZoom();
+      setBqMessage(L === "ru" ? "✅ Анализ верный (4 группы AB0 и 2 Rh → 42)! Вы получили Лупу для карты хромосом."
+        : (L === "en" ? "✅ Blood analysis solved (4 ABO × 2 Rh → 42)! You got the Magnifying Lens."
+        : "✅ Qon tahlili to‘g‘ri (4 xil AB0 va 2 xil Rh → 42)! Xromosoma xaritasini o‘qish uchun Lupa topildi."));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Ошибка. Iᴬi⁰ × Iᴮi⁰ даёт 4 фенотипа AB0, а Dd × dd даёт 2 фенотипа Rh."
+        : (L === "en" ? "❌ Incorrect. Iᴬi⁰ × Iᴮi⁰ yields 4 ABO phenotypes and Dd × dd yields 2 Rh phenotypes."
+        : "❌ Xato. Iᴬi⁰ × Iᴮi⁰ dan 4 xil AB0 guruhi, Dd × dd dan esa 2 xil Rezus chiqadi."));
+    }
+  } else if (puzzleId === "r2_p2") {
+    if (val === "18") {
+      bqState.r2CrossSolved = true;
+      removeBqItem("lens");
+      addBqItem("doorkey");
+      closeBqZoom();
+      setBqMessage(L === "ru" ? "✅ Верно! 180 / 1000 = 18 cM. В био-боксе лежал Ключ от главного терминала!"
+        : (L === "en" ? "✅ Correct! 180 / 1000 = 18 cM. You found the Main Terminal Key!"
+        : "✅ To‘g‘ri! 180 / 1000 = 18 cM. Bio-boks ichidan asosiy terminal kaliti chiqdi!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверно. Доля кроссоверных потомков = 180 / 1000 × 100%."
+        : (L === "en" ? "❌ Incorrect. Crossover percentage = (180 / 1000) × 100%."
+        : "❌ Noto‘g‘ri. Krossover avlodlar ulushi = (180 / 1000) × 100%."));
+    }
+  } else if (puzzleId === "r2_p3") {
+    if (val === "5000") {
+      bqState.r2EcoSolved = true;
+      removeBqItem("doorkey");
+      closeBqZoom();
+      setBqMessage(L === "ru" ? "🏆 ПОБЕДА! Все биологические головоломки решены, лаборатория открыта!"
+        : (L === "en" ? "🏆 VICTORY! All biology puzzles solved — you escaped the laboratory!"
+        : "🏆 G‘ALABA! Barcha biologik jumboqlar yechildi va laboratoriyadan muvaffaqiyatli chiqdingiz!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверная биомасса. Каждый уровень ниже больше в 10 раз: 5 → 50 → 500 → ?"
+        : (L === "en" ? "❌ Wrong biomass. Each lower trophic level is ×10 larger: 5 → 50 → 500 → ?"
+        : "❌ Noto‘g‘ri biomassa. Har bir quyi bo‘g‘in 10 barobar katta: 5 → 50 → 500 → ?"));
+    }
+  }
+}
+
+function openBqHotspot(spot) {
+  const L = currentLang;
+  const zm = document.getElementById("bqZoomModal");
+  bqState.inputBuf = "";
+
+  if (bqState.room === 1) {
+    if (spot === "cabinet") {
+      if (!bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced) {
+        addBqItem("slide");
+        setBqMessage(L === "ru" ? "🔬 Вы взяли из шкафа предметное стекло (слайд) с препаратом делящейся клетки!"
+          : (L === "en" ? "🔬 You picked up a prepared glass slide of a dividing cell from the cabinet!"
+          : "🔬 Shisha javondan bo‘linayotgan hujayra preparati tushirilgan slayd oldingiz!"));
+        renderBioQuest();
+      } else {
+        setBqMessage(L === "ru" ? "🧪 В шкафу больше ничего нет. Используйте слайд на микроскопе."
+          : (L === "en" ? "🧪 Nothing else in the cabinet. Place the slide onto the microscope."
+          : "🧪 Javonda boshqa kerakli buyum yo‘q. Slaydni mikroskopga qo‘ying."));
+      }
+    } else if (spot === "microscope") {
+      if (bqState.puzzle1Solved) {
+        setBqMessage(L === "ru" ? "✅ Микроскоп уже изучен (Анафаза: 4n=8, 4c=8 → код 88)."
+          : (L === "en" ? "✅ Microscope puzzle already solved (Anaphase: 4n=8, 4c=8 → code 88)."
+          : "✅ Mikroskop jumbog‘i yechilgan (Anafaza: 4n=8, 4c=8 → kod 88)."));
+        return;
+      }
+      if (!bqState.slidePlaced) {
+        if (bqState.selectedItem === "slide" || bqState.inventory.some(i => i.id === "slide")) {
+          bqState.slidePlaced = true;
+          removeBqItem("slide");
+          renderBioQuest();
+        } else {
+          setBqMessage(L === "ru" ? "⚠️ Предметный столик микроскопа пуст! Сначала возьмите слайд из шкафа слева."
+            : (L === "en" ? "⚠️ The microscope stage is empty! First pick up the glass slide from the left cabinet."
+            : "⚠️ Mikroskop buyum stolchasi bo‘sh! Avval chapdagi javondan shisha slaydni oling."));
+          return;
+        }
+      }
+      // Show Microscope Mitosis Anaphase Zoom-in Puzzle
+      const title = L === "ru" ? "1. Микроскоп: Митоз (2n = 4)" : (L === "en" ? "1. Microscope: Mitosis (2n = 4)" : "1. Mikroskop: Mitoz (2n = 4)");
+      const qTxt = L === "ru" ? "В <strong>Анафазе</strong> хроматиды расходятся к полюсам. Сколько хромосом (<strong>A</strong>) и молекул ДНК (<strong>B</strong>) в клетке? Введите код <strong>[AB]</strong>:"
+        : (L === "en" ? "In <strong>Anaphase</strong>, chromatids separate to opposite poles. How many chromosomes (<strong>A</strong>) and DNA molecules (<strong>B</strong>) are present? Enter code <strong>[AB]</strong>:"
+        : "<strong>Anafazada</strong> xromatidalar qutblarga tortiladi. Hujayradagi xromosomalar (<strong>A</strong>) va DNK (<strong>B</strong>) sonini topib <strong>[AB]</strong> kodini kiriting:");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#38bdf8;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <svg viewBox="0 0 260 105" style="width:100%;height:105px;background:#020617;border-radius:12px;margin-top:6px;border:1.5px solid #0d9488;">
+            <ellipse cx="130" cy="52" rx="95" ry="42" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+            <circle cx="48" cy="52" r="5" fill="#fbbf24"/><circle cx="212" cy="52" r="5" fill="#fbbf24"/>
+            <path d="M48 52 L98 28 M48 52 L98 44 M48 52 L98 60 M48 52 L98 76" stroke="#6ee7b7" stroke-dasharray="3,2"/>
+            <path d="M212 52 L162 28 M212 52 L162 44 M212 52 L162 60 M212 52 L162 76" stroke="#6ee7b7" stroke-dasharray="3,2"/>
+            <path d="M104 24 L94 28 L104 32 M104 40 L94 44 L104 48 M104 56 L94 60 L104 64 M104 72 L94 76 L104 80" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M156 24 L166 28 L156 32 M156 40 L166 44 L156 48 M156 56 L166 60 L156 64 M156 72 L166 76 L156 80" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <text x="130" y="16" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">2n = 4 (Anafaza)</text>
+          </svg>
+          <div style="font-size:12px;margin-top:6px;color:#e2e8f0;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r1_p1')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "notebook") {
+      bqState.noteRead = true;
+      const title = L === "ru" ? "📓 Лабораторный журнал (ДНК)" : (L === "en" ? "📓 Lab Notebook (DNA)" : "📓 Laboratoriya Daftari (DNK)");
+      const body = L === "ru"
+        ? `В фрагменте двуцепочечной ДНК всего <strong>800</strong> нуклеотидов.<br>Из них <strong>240</strong> — Аденин (<strong>A</strong>).<br><br>По правилу Чаргаффа (<strong>A = T, G = C</strong>) вычислите количество <strong>Гуанина (G)</strong> — это код от сейфа!`
+        : (L === "en"
+        ? `A double-stranded DNA fragment has <strong>800</strong> nucleotides in total.<br>Of these, <strong>240</strong> are Adenine (<strong>A</strong>).<br><br>Using Chargaff's rule (<strong>A = T, G = C</strong>), calculate the number of <strong>Guanine (G)</strong> — that is the safe code!`
+        : `Ikki zanjirli DNK fragmentida jami <strong>800 ta</strong> nukleotid bor.<br>Ulardan <strong>240 tasi</strong> Adenin (<strong>A</strong>).<br><br>Chargaff qoidasiga (<strong>A = T, G = S</strong>) ko‘ra <strong>Guanin (G)</strong> nukleotidlari sonini toping — bu seyf kodi!`);
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#fbbf24;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div class="box-panel" style="background:#fefce8;color:#422006;border-color:#fde047;font-size:13px;margin-top:10px;">
+            ${body}
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="closeBqZoom()">OK</button>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "safe") {
+      if (bqState.puzzle2Solved) {
+        setBqMessage(L === "ru" ? "✅ Сейф уже открыт." : (L === "en" ? "✅ Safe is already open." : "✅ Seyf allaqachon ochilgan."));
+        return;
+      }
+      if (!bqState.puzzle1Solved) {
+        setBqMessage(L === "ru" ? "🔒 Замочная скважина сейфа закрыта! Сначала найдите ключ с помощью микроскопа."
+          : (L === "en" ? "🔒 The safe keyhole is locked! First solve the microscope puzzle to get the Safe Key."
+          : "🔒 Seyf qulfi yopiq! Avval mikroskop jumbog‘ini yechib Seyf kalitini toping."));
+        return;
+      }
+      const title = L === "ru" ? "2. Био-Сейф (Код Гуанина)" : (L === "en" ? "2. Bio-Safe (Guanine Code)" : "2. Bio-Seyf (Guanin kodi)");
+      const qTxt = L === "ru" ? "Введите количество нуклеотидов <strong>Гуанина (G)</strong> из тетради (N = 800, A = 240):"
+        : (L === "en" ? "Enter the <strong>Guanine (G)</strong> count from the notebook (N = 800, A = 240):"
+        : "Daftardagi masala bo‘yicha <strong>Guanin (G)</strong> nukleotidlari sonini kiriting (N = 800, A = 240):");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#38bdf8;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r1_p2')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "pc") {
+      if (!bqState.puzzle2Solved && !bqState.inventory.some(i => i.id === "card")) {
+        setBqMessage(L === "ru" ? "💻 Компьютер заблокирован! Нужна ID-карта из сейфа."
+          : (L === "en" ? "💻 Computer terminal locked! Insert the ID Card from the safe."
+          : "💻 Kompyuter bloklangan! Seyf ichidagi ID-karta kerak."));
+        return;
+      }
+      bqState.codeTableRead = true;
+      const title = L === "ru" ? "3. Трансляция и Генетический Код" : (L === "en" ? "3. Translation & Genetic Code" : "3. Translyatsiya va Genetik Kod");
+      const qTxt = L === "ru" ? "Цепь и-РНК: <strong style='color:#fde047;'>AUG - UUU - GCA</strong><br>По таблице ниже составьте 3-буквенный код белка и введите его:"
+        : (L === "en" ? "mRNA sequence: <strong style='color:#fde047;'>AUG - UUU - GCA</strong><br>Translate into the 3-letter amino acid code using the table below:"
+        : "i-RNK zanjiri: <strong style='color:#fde047;'>AUG - UUU - GCA</strong><br>Quyidagi jadvaldan foydalanib 3 harfli oqsil kodini tering:");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#34d399;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12px;margin-top:6px;color:#e2e8f0;">${qTxt}</div>
+          <div class="box-panel" style="background:#0f172a;border-color:#38bdf8;color:#f8fafc;font-size:12px;margin-top:6px;padding:7px;">
+            • <strong>AUG</strong> → Met (<strong>M</strong>) &nbsp;|&nbsp; • <strong>UUU</strong> → Fen (<strong>F</strong>)<br>
+            • <strong>GCA</strong> → Ala (<strong>A</strong>) &nbsp;|&nbsp; • <strong>UGG</strong> → Trp (<strong>W</strong>)
+          </div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["M","A","F","W","G","U","C","K","P","S"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r1_p3')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "door") {
+      if (bqState.puzzle3Solved) {
+        bqState.room = 2;
+        setBqMessage(L === "ru" ? "🚪 Добро пожаловать во 2-ю комнату: Генетика и Экология!"
+          : (L === "en" ? "🚪 Welcome to Room 2: Genetics & Ecology Lab!"
+          : "🚪 2-xonaga xush kelibsiz: Genetika va Ekologiya laboratoriyasi!"));
+        renderBioQuest();
+      } else {
+        setBqMessage(L === "ru" ? "🚪 Дверь закрыта электронным замком! Сначала разгадайте код белка на компьютере."
+          : (L === "en" ? "🚪 The exit door is electronically locked! Solve the protein code on the computer first."
+          : "🚪 Eshik elektron qulf bilan yopilgan! Avval kompyuterdagi oqsil kodini toping."));
+      }
+    }
+  } else {
+    // ROOM 2 HOTSPOTS
+    if (spot === "rack") {
+      if (!bqState.inventory.some(i => i.id === "pipette") && !bqState.r2BloodSolved) {
+        addBqItem("pipette");
+        setBqMessage(L === "ru" ? "🧪 Вы взяли лабораторную пипетку со штатива."
+          : (L === "en" ? "🧪 You picked up the laboratory pipette from the rack."
+          : "🧪 Shtativdan laboratoriya pipetkasini oldingiz."));
+        renderBioQuest();
+      } else {
+        setBqMessage(L === "ru" ? "🧪 Пипетка уже у вас." : (L === "en" ? "🧪 You already have the pipette." : "🧪 Pipetka allaqachon olingan."));
+      }
+    } else if (spot === "bloodbench") {
+      if (bqState.r2BloodSolved) {
+        setBqMessage(L === "ru" ? "✅ Анализ крови завершён (код 42)." : (L === "en" ? "✅ Blood test completed (code 42)." : "✅ Qon tahlili bajarilgan (kod 42)."));
+        return;
+      }
+      if (!bqState.inventory.some(i => i.id === "pipette")) {
+        setBqMessage(L === "ru" ? "⚠️ Возьмите пипетку со штатива слева для проведения анализа крови."
+          : (L === "en" ? "⚠️ Pick up the pipette from the left rack to run the blood group test."
+          : "⚠️ Qon tahlili o‘tkazish uchun avval chapdagi shtativdan pipetka oling."));
+        return;
+      }
+      const title = L === "ru" ? "1. Анализ групп крови (AB0 и Rh)" : (L === "en" ? "1. Blood Group Cross (ABO & Rh)" : "1. Qon guruhlari tahlili (AB0 va Rh)");
+      const qTxt = L === "ru" ? "Брак: ♀ <strong>Iᴬi⁰ Dd</strong> × ♂ <strong>Iᴮi⁰ dd</strong>.<br>Сколько фенотипов по AB0 (<strong>A</strong>) и сколько по Rh (<strong>B</strong>) возможно у детей? Введите <strong>[AB]</strong>:"
+        : (L === "en" ? "Cross: ♀ <strong>Iᴬi⁰ Dd</strong> × ♂ <strong>Iᴮi⁰ dd</strong>.<br>How many ABO phenotypes (<strong>A</strong>) and Rh phenotypes (<strong>B</strong>) can appear? Enter <strong>[AB]</strong>:"
+        : "Nikoh: ♀ <strong>Iᴬi⁰ Dd</strong> × ♂ <strong>Iᴮi⁰ dd</strong>.<br>Farzandlarda necha xil AB0 (<strong>A</strong>) va necha xil Rezus (<strong>B</strong>) fenotipi kuzatiladi? <strong>[AB]</strong> kodini kiriting:");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#f43f5e;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r2_p1')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "chromomap") {
+      if (bqState.r2CrossSolved) {
+        setBqMessage(L === "ru" ? "✅ Карта хромосом расшифрована (18 cM)." : (L === "en" ? "✅ Chromosome map solved (18 cM)." : "✅ Xromosoma xaritasi yechilgan (18 cM)."));
+        return;
+      }
+      if (!bqState.r2BloodSolved) {
+        setBqMessage(L === "ru" ? "🔎 Мелкий шрифт на стенде! Сначала решите задачу с группами крови, чтобы получить Лупу."
+          : (L === "en" ? "🔎 The map text is tiny! Solve the blood test first to get the Magnifying Lens."
+          : "🔎 Xaritadagi yozuv juda mayda! Lupa olish uchun avval qon tahlili jumbog‘ini yeching."));
+        return;
+      }
+      const title = L === "ru" ? "2. Кроссинговер и карта (cM)" : (L === "en" ? "2. Crossing-Over & Map (cM)" : "2. Krossingover va xarita (cM)");
+      const qTxt = L === "ru" ? "При анализирующем скрещивании <strong>AB/ab × ab/ab</strong> из <strong>1000</strong> потомков <strong>180</strong> оказались кроссоверными.<br>Чему равно расстояние между генами (<strong>cM</strong>)?"
+        : (L === "en" ? "In testcross <strong>AB/ab × ab/ab</strong>, <strong>180</strong> out of <strong>1000</strong> offspring are crossovers.<br>What is the distance between genes in <strong>cM</strong>?"
+        : "Analizlovchi chatishtirishda (<strong>AB/ab × ab/ab</strong>) <strong>1000 ta</strong> avloddan <strong>180 tasi</strong> krossover bo‘lib chiqdi.<br>Genlar orasidagi masofa (<strong>cM</strong>) necha?");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#a78bfa;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r2_p2')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "ecoterm") {
+      if (bqState.r2EcoSolved) {
+        setBqMessage(L === "ru" ? "🏆 Вы уже открыли главный выход!" : (L === "en" ? "🏆 Main exit is already unlocked!" : "🏆 Asosiy chiqish eshigi ochilgan!"));
+        return;
+      }
+      if (!bqState.r2CrossSolved) {
+        setBqMessage(L === "ru" ? "🔑 Терминал выхода заперт на ключ! Сначала найдите расстояние на карте хромосом."
+          : (L === "en" ? "🔑 Exit terminal requires a key! Solve the chromosome map first."
+          : "🔑 Chiqish terminali kalit bilan yopilgan! Avval xromosoma xaritasi jumbog‘ini yeching."));
+        return;
+      }
+      const title = L === "ru" ? "3. Пирамида Линдемана (Финал)" : (L === "en" ? "3. Lindeman 10% Pyramid (Final)" : "3. Lindeman 10% piramidasi (Final)");
+      const qTxt = L === "ru" ? "Цепь: <em>Продуцент → I конс. → II конс. → III конс.</em><br>Масса III консумента = <strong>5 кг</strong>. Сколько <strong>кг</strong> продуцентов нужно?"
+        : (L === "en" ? "Chain: <em>Producer → Primary → Secondary → Tertiary</em>.<br>Tertiary consumer = <strong>5 kg</strong>. How many <strong>kg</strong> of producers are needed?"
+        : "Zanjir: <em>Produsent → I kons. → II kons. → III kons.</em><br>III konsument = <strong>5 kg</strong> bo‘lsa, necha <strong>kg</strong> produsent kerak?");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#34d399;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#e2e8f0;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r2_p3')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "finaldoor") {
+      if (bqState.r2EcoSolved) {
+        const winTxt = L === "ru" ? "🎉 Поздравляем! Вы прошли все комнаты Био-Квеста! Нажмите «Новая игра», чтобы сыграть снова."
+          : (L === "en" ? "🎉 Congratulations! You completed all Bio-Quest rooms! Tap New Game to replay."
+          : "🎉 Tabriklaymiz! Bio-Kvestning barcha xonalaridan muvaffaqiyatli o‘tdingiz!");
+        setBqMessage(winTxt);
+      } else {
+        setBqMessage(L === "ru" ? "🚪 Главная дверь закрыта! Введите код пирамиды на терминале."
+          : (L === "en" ? "🚪 Main exit door is locked! Solve the ecological pyramid terminal first."
+          : "🚪 Asosiy eshik yopiq! Avval ekologik piramida terminalini yeching."));
+      }
+    }
+  }
+}
+
+function renderBioQuest() {
+  const L = currentLang;
+  const rTitle = L === "ru" ? `Био-Квест: Комната ${bqState.room}/2`
+    : (L === "en" ? `Bio-Quest: Room ${bqState.room}/2` : `Bio-Kvest: ${bqState.room}-xona / 2`);
+  document.getElementById("bqRoomTitle").textContent = rTitle;
+
+  const solvedCnt = bqState.room === 1
+    ? [bqState.puzzle1Solved, bqState.puzzle2Solved, bqState.puzzle3Solved].filter(Boolean).length
+    : [bqState.r2BloodSolved, bqState.r2CrossSolved, bqState.r2EcoSolved].filter(Boolean).length;
+  document.getElementById("bqStepBadge").textContent = `${solvedCnt} / 3`;
+
+  // Render 5 inventory slots
+  const invEl = document.getElementById("bqInvSlots");
+  let slotsHtml = "";
+  for (let i = 0; i < 5; i++) {
+    const it = bqState.inventory[i];
+    if (it) {
+      const sel = bqState.selectedItem === it.id ? "selected" : "";
+      slotsHtml += `<div class="quest-slot filled ${sel}" onclick="selectBqInv('${it.id}')"><div style="font-size:18px;">${it.icon}</div><span>${it[L] || it.uz}</span></div>`;
+    } else {
+      slotsHtml += `<div class="quest-slot"></div>`;
+    }
+  }
+  invEl.innerHTML = slotsHtml;
+
+  const svgEl = document.getElementById("bqRoomSvg");
+  if (bqState.room === 1) {
+    const dnaTitle = L === "ru" ? "Структура ДНК" : (L === "en" ? "DNA Structure" : "DNK Strukturasi");
+    const doorCol = bqState.puzzle3Solved ? "#10b981" : "#64748b";
+    svgEl.innerHTML = `
+      <!-- Room Walls & Floor -->
+      <rect x="0" y="0" width="300" height="240" fill="#1e293b"/>
+      <polygon points="0,240 300,240 300,330 0,330" fill="#0f172a"/>
+      <line x1="85" y1="0" x2="85" y2="240" stroke="#334155" stroke-width="2"/>
+
+      <!-- UV Ceiling Lamp -->
+      <rect x="18" y="34" width="60" height="14" rx="5" fill="#7e22ce" stroke="#c084fc" stroke-width="1.5"/>
+      <line x1="24" y1="41" x2="72" y2="41" stroke="#f3e8ff" stroke-width="3"/>
+
+      <!-- Glass Cabinet Left (Hotspot: cabinet) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('cabinet')">
+        <rect x="14" y="64" width="62" height="150" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
+        <line x1="14" y1="114" x2="76" y2="114" stroke="#64748b" stroke-width="2"/>
+        <line x1="14" y1="164" x2="76" y2="164" stroke="#64748b" stroke-width="2"/>
+        <!-- Flask & Slide inside -->
+        <polygon points="34,108 26,112 42,112" fill="#38bdf8"/>
+        <rect x="46" y="96" width="18" height="10" rx="2" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>
+        <circle cx="55" cy="101" r="2.5" fill="#f43f5e"/>
+        ${!bqState.inventory.some(i=>i.id==='slide') && !bqState.slidePlaced ? `<circle class="quest-hs-ring" cx="55" cy="101" r="11"/>` : ""}
+      </g>
+
+      <!-- Wall DNA Poster -->
+      <rect x="102" y="14" width="128" height="58" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="166" y="27" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">${dnaTitle}</text>
+      <path d="M116 44 Q132 30 148 44 T180 44 T212 44" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+      <path d="M116 44 Q132 58 148 44 T180 44 T212 44" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+
+      <!-- Chargaff Chart on Wall -->
+      <rect x="102" y="80" width="54" height="54" rx="5" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+      <text x="129" y="92" text-anchor="middle" font-size="8" font-weight="900" fill="#713f12">Chargaff</text>
+      <text x="129" y="106" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">A = T</text>
+      <text x="129" y="120" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">G = C</text>
+
+      <!-- Bio-Safe on Cabinet (Hotspot: safe) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('safe')">
+        <rect x="165" y="84" width="58" height="56" rx="7" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="184" cy="112" r="9" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="199" y="100" width="16" height="22" rx="3" fill="${bqState.puzzle2Solved ? '#10b981' : '#0f172a'}"/>
+        ${bqState.puzzle1Solved && !bqState.puzzle2Solved ? `<circle class="quest-hs-ring" cx="207" cy="111" r="11"/>` : ""}
+      </g>
+
+      <!-- Exit Door Right (Hotspot: door) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('door')">
+        <rect x="234" y="64" width="58" height="176" rx="5" fill="#334155" stroke="${doorCol}" stroke-width="3"/>
+        <rect x="242" y="76" width="42" height="58" rx="3" fill="#1e293b"/>
+        <rect x="274" y="138" width="12" height="18" rx="2" fill="${doorCol}"/>
+        ${bqState.puzzle3Solved ? `<circle class="quest-hs-ring" cx="263" cy="145" r="12"/>` : ""}
+      </g>
+
+      <!-- Lab Desk -->
+      <polygon points="36,204 228,204 246,246 18,246" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+      <rect x="24" y="246" width="216" height="14" fill="#94a3b8"/>
+      <rect x="34" y="260" width="14" height="62" fill="#475569"/>
+      <rect x="216" y="260" width="14" height="62" fill="#475569"/>
+
+      <!-- Microscope on Desk (Hotspot: microscope) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('microscope')">
+        <rect x="64" y="196" width="32" height="8" rx="3" fill="#0f766e"/>
+        <path d="M84 196 C96 186 96 164 82 156" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/>
+        <line x1="72" y1="150" x2="86" y2="168" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+        <rect x="66" y="180" width="22" height="4" fill="#334155"/>
+        ${!bqState.puzzle1Solved ? `<circle class="quest-hs-ring" cx="80" cy="176" r="12"/>` : ""}
+      </g>
+
+      <!-- Lab Notebook on Desk (Hotspot: notebook) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('notebook')">
+        <rect x="112" y="212" width="38" height="24" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+        <line x1="118" y1="219" x2="144" y2="219" stroke="#713f12" stroke-width="1.5"/>
+        <line x1="118" y1="225" x2="140" y2="225" stroke="#713f12" stroke-width="1.5"/>
+        ${bqState.puzzle1Solved && !bqState.puzzle2Solved ? `<circle class="quest-hs-ring" cx="131" cy="224" r="11"/>` : ""}
+      </g>
+
+      <!-- Computer Terminal on Desk (Hotspot: pc) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('pc')">
+        <rect x="164" y="162" width="52" height="36" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <text x="190" y="183" text-anchor="middle" font-size="8" font-weight="900" fill="#34d399">i-RNK</text>
+        <rect x="184" y="198" width="12" height="8" fill="#64748b"/>
+        ${bqState.puzzle2Solved && !bqState.puzzle3Solved ? `<circle class="quest-hs-ring" cx="190" cy="180" r="12"/>` : ""}
+      </g>
+    `;
+  } else {
+    // ROOM 2 SVG SCENE
+    const doorCol = bqState.r2EcoSolved ? "#10b981" : "#64748b";
+    svgEl.innerHTML = `
+      <rect x="0" y="0" width="300" height="240" fill="#1e293b"/>
+      <polygon points="0,240 300,240 300,330 0,330" fill="#0f172a"/>
+
+      <!-- Pipette Rack Left (Hotspot: rack) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('rack')">
+        <rect x="16" y="72" width="54" height="84" rx="8" fill="#334155" stroke="#64748b" stroke-width="2"/>
+        <line x1="30" y1="84" x2="30" y2="142" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="44" y1="84" x2="44" y2="142" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="58" y1="84" x2="58" y2="142" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+        ${!bqState.inventory.some(i=>i.id==='pipette') && !bqState.r2BloodSolved ? `<circle class="quest-hs-ring" cx="44" cy="114" r="12"/>` : ""}
+      </g>
+
+      <!-- Chromosome Map Wall Board (Hotspot: chromomap) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('chromomap')">
+        <rect x="86" y="24" width="134" height="66" rx="7" fill="#f8fafc" stroke="#8b5cf6" stroke-width="2.2"/>
+        <text x="153" y="40" text-anchor="middle" font-size="9" font-weight="900" fill="#4c1d95">AB / ab × ab / ab</text>
+        <line x1="104" y1="62" x2="202" y2="62" stroke="#7c3aed" stroke-width="4"/>
+        <circle cx="114" cy="62" r="5" fill="#f97316"/>
+        <circle cx="192" cy="62" r="5" fill="#f97316"/>
+        ${bqState.r2BloodSolved && !bqState.r2CrossSolved ? `<circle class="quest-hs-ring" cx="153" cy="57" r="12"/>` : ""}
+      </g>
+
+      <!-- Final Exit Door (Hotspot: finaldoor) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('finaldoor')">
+        <rect x="234" y="64" width="58" height="176" rx="5" fill="#334155" stroke="${doorCol}" stroke-width="3"/>
+        <text x="263" y="105" text-anchor="middle" font-size="9.5" font-weight="900" fill="${doorCol}">EXIT</text>
+        ${bqState.r2EcoSolved ? `<circle class="quest-hs-ring" cx="263" cy="145" r="12"/>` : ""}
+      </g>
+
+      <!-- Lab Desk -->
+      <polygon points="36,204 228,204 246,246 18,246" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+      <rect x="24" y="246" width="216" height="14" fill="#94a3b8"/>
+
+      <!-- Blood Test Rack on Desk (Hotspot: bloodbench) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('bloodbench')">
+        <rect x="56" y="176" width="66" height="28" rx="5" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+        <circle cx="72" cy="190" r="6" fill="#be123c"/>
+        <circle cx="89" cy="190" r="6" fill="#0284c7"/>
+        <circle cx="106" cy="190" r="6" fill="#f59e0b"/>
+        ${!bqState.r2BloodSolved ? `<circle class="quest-hs-ring" cx="89" cy="190" r="12"/>` : ""}
+      </g>
+
+      <!-- Ecological Pyramid Terminal (Hotspot: ecoterm) -->
+      <g class="quest-hotspot" onclick="openBqHotspot('ecoterm')">
+        <rect x="150" y="156" width="64" height="44" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+        <polygon points="182,164 202,192 162,192" fill="#10b981" opacity="0.7"/>
+        ${bqState.r2CrossSolved && !bqState.r2EcoSolved ? `<circle class="quest-hs-ring" cx="182" cy="178" r="12"/>` : ""}
+      </g>
+    `;
+  }
+}
+
+setInterval(() => {
+  const qVisible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameMain === "games" && activeGameSub === "quest";
+  if (!qVisible) return;
+  if (bqState.room === 2 && bqState.r2EcoSolved) return;
+  bqState.seconds++;
+  const m = String(Math.floor(bqState.seconds / 60)).padStart(2, "0");
+  const s = String(bqState.seconds % 60).padStart(2, "0");
+  const tEl = document.getElementById("bqTimerVal");
+  if (tEl) tEl.textContent = `${m}:${s}`;
+}, 1000);
 
 /* ==================== VIRTUAL LAB 1: AGROBACTERIUM TI-PLASMID (IMAGE 1) ==================== */
 let lab1Step = 1;
@@ -3909,16 +4745,8 @@ const LAB1_STEPS = [
   }
 ];
 
-function resetLab1() {
-  lab1Step = 1;
-  renderLab1();
-}
-
-function advanceLab1Step() {
-  if (lab1Step < 5) lab1Step++;
-  else lab1Step = 1;
-  renderLab1();
-}
+function resetLab1() { lab1Step = 1; renderLab1(); }
+function advanceLab1Step() { if (lab1Step < 5) lab1Step++; else lab1Step = 1; renderLab1(); }
 
 function renderLab1() {
   const pillsEl = document.getElementById("l1Pills");
@@ -3941,20 +4769,17 @@ function renderLab1() {
 
   let svg = "";
   if (lab1Step <= 2) {
-    // Detailed Agrobacterium & Ti-plasmid vector construction view
     svg = `
       <rect x="22" y="65" width="175" height="90" rx="45" fill="#84cc16" opacity="0.35" stroke="#4d7c0f" stroke-width="3"/>
       <text x="110" y="175" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#365314">Agrobacterium tumefaciens</text>
-      <!-- Ti-plasmid -->
       <circle cx="72" cy="110" r="26" fill="none" stroke="#0f766e" stroke-width="5"/>
       <path d="M72 84 A26 26 0 0 1 98 110" fill="none" stroke="${lab1Step === 1 ? '#dc2626' : '#f97316'}" stroke-width="6.5" style="animation:pulseGlow 1.3s infinite;"/>
       <text x="58" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">${lbls.ti}</text>
       <text x="108" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">${lbls.tdna}</text>
-      <!-- Bacterial genome tangled -->
       <path d="M132 95 Q148 82 162 98 Q174 114 154 126 Q134 134 136 112 Q144 96 164 112" fill="none" stroke="#1e3a8a" stroke-width="3.2"/>
       <text x="155" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">${lbls.bgen}</text>
       ${lab1Step === 2 ? `
-        <path d="M206 110h34" stroke="#059669" stroke-width="3" marker-end="url(#arr)"/>
+        <path d="M206 110h34" stroke="#059669" stroke-width="3"/>
         <rect x="246" y="75" width="96" height="70" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2.2"/>
         <circle cx="294" cy="110" r="22" fill="none" stroke="#0f766e" stroke-width="5"/>
         <path d="M294 88 A22 22 0 0 1 316 110" fill="none" stroke="#f97316" stroke-width="7"/>
@@ -3962,51 +4787,34 @@ function renderLab1() {
       ` : ""}
     `;
   } else {
-    // Steps 3, 4, 5: Plant -> Agrobacterium -> Plant Cell with integrated T-DNA -> Plant with Crown Gall
     const showGall = lab1Step >= 4;
     const showFlowers = lab1Step === 5;
     svg = `
-      <!-- Left healthy plant in soil -->
       <rect x="8" y="148" width="66" height="44" rx="6" fill="#a16207" opacity="0.65"/>
       <line x1="41" y1="148" x2="41" y2="62" stroke="#15803d" stroke-width="4"/>
       <ellipse cx="28" cy="115" rx="12" ry="5" transform="rotate(-25 28 115)" fill="#22c55e"/>
       <ellipse cx="54" cy="100" rx="12" ry="5" transform="rotate(25 54 100)" fill="#22c55e"/>
       <ellipse cx="29" cy="82" rx="11" ry="4.5" transform="rotate(-20 29 82)" fill="#22c55e"/>
       <path d="M41 148 L30 175 M41 148 L42 180 M41 148 L53 174" stroke="#fef3c7" stroke-width="1.6"/>
-
-      <!-- Arrow 1 -->
       <path d="M78 112h20" stroke="#0f766e" stroke-width="2.5"/>
       <polygon points="98,108 105,112 98,116" fill="#0f766e"/>
-
-      <!-- Middle Plant Cell with Nucleus & Integrated T-DNA -->
       <rect x="110" y="54" width="96" height="114" rx="14" fill="#86efac" stroke="#15803d" stroke-width="4"/>
       <circle cx="158" cy="111" r="28" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
       <path d="M144 104 Q158 92 170 106 Q176 120 156 124 Q142 120 144 104" fill="none" stroke="#854d0e" stroke-width="2.8"/>
-      <!-- Integrated glowing orange T-DNA segment -->
       <path d="M150 97 Q162 93 169 103" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round" style="animation:pulseGlow 1.2s infinite;"/>
       <text x="158" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#132a23">${lbls.pchr}</text>
       <text x="192" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ea580c">${lbls.tdna}</text>
       <text x="158" y="185" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">${lbls.pcell}</text>
-
-      <!-- Arrow 2 -->
       <path d="M212 112h22" stroke="#0f766e" stroke-width="2.5"/>
       <polygon points="234,108 241,112 234,116" fill="#0f766e"/>
-
-      <!-- Right Transformed Plant with Crown Gall -->
       <rect x="248" y="148" width="96" height="44" rx="6" fill="#a16207" opacity="0.65"/>
       <line x1="296" y1="148" x2="296" y2="48" stroke="#15803d" stroke-width="4.5"/>
       <ellipse cx="280" cy="112" rx="14" ry="5.5" transform="rotate(-25 280 112)" fill="#16a34a"/>
       <ellipse cx="312" cy="96" rx="14" ry="5.5" transform="rotate(25 312 96)" fill="#16a34a"/>
       <ellipse cx="281" cy="74" rx="13" ry="5" transform="rotate(-20 281 74)" fill="#16a34a"/>
       <path d="M296 148 L282 178 M296 148 L297 182 M296 148 L311 176" stroke="#fef3c7" stroke-width="1.6"/>
-      ${showGall ? `
-        <circle cx="296" cy="140" r="12" fill="#65a30d" stroke="#365314" stroke-width="2" style="animation:pulseGlow 1.4s infinite;"/>
-        <text x="296" y="207" text-anchor="middle" font-size="10" font-weight="900" fill="#365314">${lbls.gall}</text>
-      ` : ""}
-      ${showFlowers ? `
-        <circle cx="296" cy="42" r="7" fill="#f97316" stroke="#fff" stroke-width="1.5"/>
-        <circle cx="314" cy="64" r="5.5" fill="#f97316" stroke="#fff" stroke-width="1.5"/>
-      ` : ""}
+      ${showGall ? `<circle cx="296" cy="140" r="12" fill="#65a30d" stroke="#365314" stroke-width="2" style="animation:pulseGlow 1.4s infinite;"/><text x="296" y="207" text-anchor="middle" font-size="10" font-weight="900" fill="#365314">${lbls.gall}</text>` : ""}
+      ${showFlowers ? `<circle cx="296" cy="42" r="7" fill="#f97316" stroke="#fff" stroke-width="1.5"/><circle cx="314" cy="64" r="5.5" fill="#f97316" stroke="#fff" stroke-width="1.5"/>` : ""}
     `;
   }
   document.getElementById("l1Svg").innerHTML = svg;
@@ -4014,7 +4822,7 @@ function renderLab1() {
 
 /* ==================== VIRTUAL LAB 2: PROTEIN BIOSYNTHESIS (IMAGE 2) ==================== */
 let lab2Phase = 1;
-const DNA_TEMPLATE = ["T", "A", "C", "G", "T", "T", "C", "G", "C", "A", "T", "T"]; // -> mRNA: A U G C A A G C G U A A
+const DNA_TEMPLATE = ["T", "A", "C", "G", "T", "T", "C", "G", "C", "A", "T", "T"];
 const MRNA_TARGET  = ["A", "U", "G", "C", "A", "A", "G", "C", "G", "U", "A", "A"];
 const CODON_LIST = [
   { codon: "AUG", anti: "UAC", aa_uz: "Met (Start)", aa_ru: "Мет (Старт)", aa_en: "Met (Start)" },
@@ -4037,9 +4845,7 @@ function addMrnaBase(base) {
   const expected = MRNA_TARGET[lab2MrnaBuilt.length];
   if (base === expected) {
     lab2MrnaBuilt.push(base);
-    if (lab2MrnaBuilt.length === MRNA_TARGET.length) {
-      setTimeout(() => setLab2Phase(2), 650);
-    }
+    if (lab2MrnaBuilt.length === MRNA_TARGET.length) setTimeout(() => setLab2Phase(2), 650);
   }
   renderLab2();
 }
@@ -4051,11 +4857,8 @@ function autoCompleteTranscription() {
 }
 
 function stepTranslation() {
-  if (lab2CodonIdx < CODON_LIST.length) {
-    lab2CodonIdx++;
-  } else {
-    lab2CodonIdx = 0;
-  }
+  if (lab2CodonIdx < CODON_LIST.length) lab2CodonIdx++;
+  else lab2CodonIdx = 0;
   renderLab2();
 }
 
@@ -4065,10 +4868,8 @@ function renderLab2() {
   if (!svgEl || !ctrlEl) return;
 
   if (lab2Phase === 1) {
-    // PHASE 1: TRANSCRIPTION IN NUCLEUS (DNA -> mRNA)
     const nextIdx = lab2MrnaBuilt.length;
     const curDnaBase = nextIdx < DNA_TEMPLATE.length ? DNA_TEMPLATE[nextIdx] : "✓";
-
     let basesSvg = "";
     DNA_TEMPLATE.forEach((b, i) => {
       const x = 26 + i * 26;
@@ -4117,7 +4918,6 @@ function renderLab2() {
       </div>
     `;
   } else {
-    // PHASE 2: TRANSLATION ON RIBOSOME (mRNA + Cloverleaf tRNA -> Polypeptide Chain)
     const riboX = 48 + Math.min(lab2CodonIdx, 3) * 76;
     let codonsSvg = "";
     CODON_LIST.forEach((c, idx) => {
@@ -4130,7 +4930,6 @@ function renderLab2() {
       `;
     });
 
-    // Cloverleaf tRNA & growing amino acid chain
     const chainAAs = CODON_LIST.slice(0, Math.min(lab2CodonIdx, 3)).map(c => (c["aa_" + currentLang] || c.aa_uz).split(" ")[0]);
     let chainSvg = "";
     chainAAs.forEach((aa, i) => {
@@ -4144,7 +4943,6 @@ function renderLab2() {
 
     const curCodon = CODON_LIST[Math.min(lab2CodonIdx, 3)];
     const trnaSvg = lab2CodonIdx < 3 ? `
-      <!-- Cloverleaf tRNA entering ribosome -->
       <g transform="translate(${riboX + 32}, 106)">
         <circle cx="0" cy="-14" r="8" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
         <circle cx="-12" cy="-2" r="7" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
@@ -4159,7 +4957,6 @@ function renderLab2() {
 
     svgEl.innerHTML = `
       <text x="180" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">${trTitle}</text>
-      <!-- Ribosome large & small subunits -->
       <ellipse cx="${riboX + 32}" cy="112" rx="46" ry="34" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="2.5"/>
       <ellipse cx="${riboX + 32}" cy="184" rx="42" ry="16" fill="rgba(16,185,129,0.28)" stroke="#059669" stroke-width="2"/>
       ${chainSvg}
@@ -4201,6 +4998,7 @@ document.addEventListener("DOMContentLoaded", () => {
   generateProblem();
   initGame();
   initM3Level(1);
+  resetBioQuest(1);
   calcPunnett();
   calcCrossUnified();
   renderLab1();
