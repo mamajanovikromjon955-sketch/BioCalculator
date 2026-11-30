@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BioCalculator v4.4</title>
+  <title>BioCalculator v4.5</title>
   <style>
     :root {
       --emerald: #0d9488;
@@ -631,7 +631,7 @@
       </div>
       <div>
         <div class="brand-title">BioCalculator</div>
-        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.4</div>
+        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.5</div>
       </div>
     </div>
     <div class="header-actions">
@@ -671,10 +671,16 @@
 
     <!-- 1.1 DNK / RNK -->
     <div id="calc-dna" class="card">
+      <div class="seg-bar">
+        <button class="seg-btn active" id="dnaSubNumBtn" onclick="setDnaSubMode('num')">🔢 <span data-i18n="dna_m_num">Sonli hisob (20 ko‘rsatkich)</span></button>
+        <button class="seg-btn" id="dnaSubSeqBtn" onclick="setDnaSubMode('seq')">🧬 <span data-i18n="dna_m_seq">Harfli zanjir & Mutatsiya</span></button>
+      </div>
+
+      <div id="dnaNumPane">
       <div class="card-head">
         <div>
           <h2 class="card-title" data-i18n="dna_title">DNK / i-RNK Mantiqiy Kalkulyatori</h2>
-          <p class="card-desc" data-i18n="dna_desc">Istalgan 1 yoki 2 ta qiymatni kiriting — qolgan 19 ko‘rsatkich avtomatik yechiladi</p>
+          <p class="card-desc" data-i18n="dna_desc">Istalgan 1 yoki 2 ta qiymatni kiriting — hisoblab topish mumkin bo‘lgan barcha ko‘rsatkichlar chiqadi</p>
         </div>
         <span class="badge-pill">0.34 nm | 345 Da</span>
       </div>
@@ -727,6 +733,59 @@
         <button class="btn btn-soft" onclick="sampleDNA()" data-i18n="btn_sample">Namuna</button>
       </div>
       <div id="dnaOut"></div>
+      </div>
+
+      <!-- SEQUENCE ANALYZER & MUTATION SIMULATOR PANE -->
+      <div id="dnaSeqPane" class="hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="seq_title">DNK / RNK Ketma-ketlik Tahlilchisi</h2>
+            <p class="card-desc" data-i18n="seq_desc">Zanjir harflarini kiriting — komplementar DNK, i-RNK, t-RNK, oqsil va mutatsiya jonli tahlil qilinadi</p>
+          </div>
+          <span class="badge-pill">5' ↔ 3'</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label data-i18n="seq_type_lbl">Kiritilayotgan zanjir turi</label>
+            <select id="seqInputType" onchange="analyzeSequence()">
+              <option value="template" selected data-i18n="seq_opt_tpl">3'→5' Matritsa DNK (transkripsiya)</option>
+              <option value="coding" data-i18n="seq_opt_cod">5'→3' Kodlovchi (mazmunli) DNK</option>
+              <option value="mrna" data-i18n="seq_opt_mrna">5'→3' i-RNK (mRNA)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="seq_preset_lbl">Tayyor namuna</label>
+            <select id="seqPresetSel" onchange="applySeqPreset()">
+              <option value="TACGGACTTATT" data-i18n="seq_pr1">Standart: TAC-GGA-CTT-ATT</option>
+              <option value="TACCACGTGGACTGAGGACTCCTC" data-i18n="seq_pr2">Gemoglobin (HbA): TAC-CAC-GTG-GAC...</option>
+              <option value="TACAAGCGTAACATT" data-i18n="seq_pr3">Insulin fragmenti: TAC-AAG-CGT...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:8px;">
+          <label data-i18n="seq_in_lbl">Nukleotidlar ketma-ketligi (A, T, G, C / U)</label>
+          <input type="text" id="seqRawInput" value="TAC-GGA-CTT-ATT" oninput="analyzeSequence()" style="font-family:'Courier New',monospace; letter-spacing:1px; text-transform:uppercase;" />
+        </div>
+
+        <div class="nuc-btn-row" style="grid-template-columns: repeat(6, 1fr); margin-top:6px;">
+          <button class="nuc-btn" onclick="appendSeqBase('A')">A</button>
+          <button class="nuc-btn" onclick="appendSeqBase('T')">T</button>
+          <button class="nuc-btn" onclick="appendSeqBase('G')">G</button>
+          <button class="nuc-btn" onclick="appendSeqBase('C')">C</button>
+          <button class="nuc-btn" onclick="appendSeqBase('U')">U</button>
+          <button class="nuc-btn" style="border-color:#dc2626;color:#dc2626;" onclick="backspaceSeqBase()">⌫</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="analyzeSequence()" data-i18n="btn_calc">Hisoblash</button>
+          <button class="btn btn-sec" onclick="clearSeqInput()" data-i18n="btn_clear">Tozalash</button>
+          <button class="btn btn-soft" onclick="setCurrentSeqAsBaseline()" data-i18n="seq_set_base">📌 Asl zanjir qilib olish</button>
+        </div>
+
+        <div id="seqOut"></div>
+      </div>
     </div>
 
     <!-- 1.2 OZIQ ZANJIRI -->
@@ -1511,13 +1570,26 @@ function toggleHelp(show) {
 
 const I18N = {
   uz: {
-    subtitle: "BIOLOGIYA YORDAMCHISI V4.4",
+    subtitle: "BIOLOGIYA YORDAMCHISI V4.5",
     nav_calc: "Kalkulyator", nav_pennet: "Pennet", nav_eng: "Gen injeneriya", nav_game: "O‘yin",
     tab_dna: "DNK / RNK", tab_eco: "Oziq zanjiri", tab_mit: "Mitoz / Meyoz", tab_eng: "Energiya", tab_pho: "Fotosintez",
     btn_calc: "Hisoblash", btn_clear: "Tozalash", btn_sample: "Namuna", btn_reset: "Tiklash",
     ph_ex15: "Masalan: 1.5", ph_ex70: "Masalan: 70", ph_ex160: "Masalan: 160", ph_ex16: "Masalan: 16",
     ph_smom: "Bo‘sh yoki XX, XᴴXʰ", ph_sdad: "Bo‘sh yoki XY, XʰY",
 
+    dna_m_num: "Sonli hisob (20 ko‘rsatkich)", dna_m_seq: "Harfli zanjir & Mutatsiya",
+    seq_title: "DNK / RNK Ketma-ketlik Tahlilchisi",
+    seq_desc: "Zanjir harflarini kiriting — komplementar DNK, i-RNK, t-RNK, oqsil va mutatsiya jonli tahlil qilinadi",
+    seq_type_lbl: "Kiritilayotgan zanjir turi",
+    seq_opt_tpl: "3'→5' Matritsa DNK (transkripsiya)",
+    seq_opt_cod: "5'→3' Kodlovchi (mazmunli) DNK",
+    seq_opt_mrna: "5'→3' i-RNK (mRNA)",
+    seq_preset_lbl: "Tayyor namuna",
+    seq_pr1: "Standart: TAC-GGA-CTT-ATT",
+    seq_pr2: "Gemoglobin (HbA): TAC-CAC-GTG-GAC...",
+    seq_pr3: "Insulin fragmenti: TAC-AAG-CGT...",
+    seq_in_lbl: "Nukleotidlar ketma-ketligi (A, T, G, C / U)",
+    seq_set_base: "📌 Asl zanjir qilib olish",
     dna_title: "DNK / i-RNK Mantiqiy Kalkulyatori",
     dna_desc: "Istalgan 1 yoki 2 ta qiymatni kiriting — qolgan 19 ko‘rsatkich avtomatik yechiladi",
     dna_sec1: "1. Nukleotidlar soni (2 zanjirli DNK)",
@@ -1650,13 +1722,26 @@ const I18N = {
     l2_p1: "1. Transkripsiya (Yadro)", l2_p2: "2. Translyatsiya (Ribosoma)"
   },
   ru: {
-    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.4",
+    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.5",
     nav_calc: "Калькулятор", nav_pennet: "Пеннет", nav_eng: "Ген. инженерия", nav_game: "Игра",
     tab_dna: "ДНК / РНК", tab_eco: "Цепь питания", tab_mit: "Митоз / Мейоз", tab_eng: "Энергия", tab_pho: "Фотосинтез",
     btn_calc: "Рассчитать", btn_clear: "Очистить", btn_sample: "Пример", btn_reset: "Сброс",
     ph_ex15: "Например: 1.5", ph_ex70: "Например: 70", ph_ex160: "Например: 160", ph_ex16: "Например: 16",
     ph_smom: "Пусто или XX, XᴴXʰ", ph_sdad: "Пусто или XY, XʰY",
 
+    dna_m_num: "Числовой расчёт (20 показ.)", dna_m_seq: "Буквенная цепь и Мутации",
+    seq_title: "Анализатор последовательностей ДНК / РНК",
+    seq_desc: "Введите буквы цепи — комплементарная ДНК, и-РНК, т-РНК, белок и мутации определятся автоматически",
+    seq_type_lbl: "Тип вводимой цепи",
+    seq_opt_tpl: "3'→5' Матричная ДНК (транскрипция)",
+    seq_opt_cod: "5'→3' Кодирующая (смысловая) ДНК",
+    seq_opt_mrna: "5'→3' и-РНК (mRNA)",
+    seq_preset_lbl: "Готовый образец",
+    seq_pr1: "Стандарт: TAC-GGA-CTT-ATT",
+    seq_pr2: "Гемоглобин (HbA): TAC-CAC-GTG-GAC...",
+    seq_pr3: "Фрагмент инсулина: TAC-AAG-CGT...",
+    seq_in_lbl: "Последовательность нуклеотидов (A, T, G, C / U)",
+    seq_set_base: "📌 Задать как исходную",
     dna_title: "Логический калькулятор ДНК / и-РНК",
     dna_desc: "Введите любые 1 или 2 значения — остальные 19 показателей решатся автоматически",
     dna_sec1: "1. Количество нуклеотидов (2-цепочечная ДНК)",
@@ -1789,13 +1874,26 @@ const I18N = {
     l2_p1: "1. Транскрипция (Ядро)", l2_p2: "2. Трансляция (Рибосома)"
   },
   en: {
-    subtitle: "BIOLOGY ASSISTANT V4.4",
+    subtitle: "BIOLOGY ASSISTANT V4.5",
     nav_calc: "Calculator", nav_pennet: "Punnett", nav_eng: "Gen. Engineering", nav_game: "Game",
     tab_dna: "DNA / RNA", tab_eco: "Food Chain", tab_mit: "Mitosis / Meiosis", tab_eng: "Energy", tab_pho: "Photosynthesis",
     btn_calc: "Calculate", btn_clear: "Clear", btn_sample: "Sample", btn_reset: "Reset",
     ph_ex15: "Example: 1.5", ph_ex70: "Example: 70", ph_ex160: "Example: 160", ph_ex16: "Example: 16",
     ph_smom: "Empty or XX, XᴴXʰ", ph_sdad: "Empty or XY, XʰY",
 
+    dna_m_num: "Numeric Solver (20 params)", dna_m_seq: "Sequence & Mutation Lab",
+    seq_title: "DNA / RNA Sequence & Mutation Analyzer",
+    seq_desc: "Enter nucleotide letters — complementary DNA, mRNA, tRNA, polypeptide & live mutations solve automatically",
+    seq_type_lbl: "Input strand orientation",
+    seq_opt_tpl: "3'→5' Template DNA (transcribed)",
+    seq_opt_cod: "5'→3' Coding (sense) DNA",
+    seq_opt_mrna: "5'→3' mRNA strand",
+    seq_preset_lbl: "Sample sequence",
+    seq_pr1: "Standard: TAC-GGA-CTT-ATT",
+    seq_pr2: "Hemoglobin (HbA): TAC-CAC-GTG-GAC...",
+    seq_pr3: "Insulin fragment: TAC-AAG-CGT...",
+    seq_in_lbl: "Nucleotide sequence (A, T, G, C / U)",
+    seq_set_base: "📌 Set as Wild-Type",
     dna_title: "DNA / mRNA Logic Calculator",
     dna_desc: "Enter any 1 or 2 known values — all remaining 19 parameters solve automatically",
     dna_sec1: "1. Nucleotide counts (double-stranded DNA)",
@@ -1948,6 +2046,7 @@ function setLang(lang, btn) {
   });
 
   if (document.getElementById("dnaOut").innerHTML.trim() !== "") calcDNA();
+  analyzeSequence();
   calcEco();
   calcMit();
   if (document.getElementById("engOut").innerHTML.trim() !== "") {
@@ -1955,6 +2054,7 @@ function setLang(lang, btn) {
     else calcEngSimple();
   }
   calcPho();
+  analyzeSequence();
   calcPunnett();
   calcCrossUnified();
   calcBlood1();
@@ -2113,6 +2213,14 @@ function sampleDNA() {
   calcDNA();
 }
 
+function setDnaSubMode(mode) {
+  document.getElementById("dnaSubNumBtn").classList.toggle("active", mode === "num");
+  document.getElementById("dnaSubSeqBtn").classList.toggle("active", mode === "seq");
+  document.getElementById("dnaNumPane").classList.toggle("hidden", mode !== "num");
+  document.getElementById("dnaSeqPane").classList.toggle("hidden", mode !== "seq");
+  if (mode === "seq") analyzeSequence();
+}
+
 function calcDNA() {
   let A = numVal("dnaA"), T = numVal("dnaT"), G = numVal("dnaG"), S = numVal("dnaS");
   let Ap = numVal("dnaAp"), Tp = numVal("dnaTp"), Gp = numVal("dnaGp"), Sp = numVal("dnaSp");
@@ -2122,19 +2230,28 @@ function calcDNA() {
   const ratio = numVal("dnaRatio");
   const akMass = numVal("dnaAkMass") || 110;
 
+  // Step 1: Chargaff nucleotide pairs (A <-> T, G <-> S)
   if (A === null && T !== null) A = T;
   if (T === null && A !== null) T = A;
   if (G === null && S !== null) G = S;
   if (S === null && G !== null) S = G;
 
+  // Step 2: Chargaff percentage pairs (A% <-> T%, G% <-> S%, A% + G% = 50%)
   if (Ap === null && Tp !== null) Ap = Tp;
   if (Tp === null && Ap !== null) Tp = Ap;
   if (Gp === null && Sp !== null) Gp = Sp;
   if (Sp === null && Gp !== null) Sp = Gp;
 
-  if (Ap !== null && Gp === null) Gp = 50 - Ap;
-  if (Gp !== null && Ap === null) Ap = 50 - Gp;
+  if (Ap !== null && Gp === null) Gp = +(50 - Ap).toFixed(4);
+  if (Gp !== null && Ap === null) Ap = +(50 - Gp).toFixed(4);
+  if (Ap === null && Gp === null && ratio !== null && ratio > 0) {
+    Gp = +(50 / (ratio + 1)).toFixed(4);
+    Ap = +(50 - Gp).toFixed(4);
+  }
+  if (Ap !== null) Tp = Ap;
+  if (Gp !== null) Sp = Gp;
 
+  // Step 3: Deduce Total Nucleotides (N) from any structural / protein parameter
   if (N === null) {
     if (A !== null && G !== null) N = 2 * (A + G);
     else if (N2 !== null) N = N2 * 2;
@@ -2142,7 +2259,7 @@ function calcDNA() {
     else if (M !== null) N = Math.round(M / 345);
     else if (F !== null) N = F + 2;
     else if (rna !== null) N = rna * 2;
-    else if (cod !== null) N = cod * 6;
+    else if (cod !== null) N = Math.round(cod * 6);
     else if (ak !== null) N = ak * 6;
     else if (pep !== null) N = (pep + 1) * 6;
     else if (h2o !== null) N = (h2o + 1) * 6;
@@ -2155,77 +2272,364 @@ function calcDNA() {
     else if (V !== null && Gp !== null) N = Math.round(V / (1 + Gp / 100));
   }
 
-  if (N !== null) {
+  // Step 4: If N is known, compute ALL structural & protein synthesis metrics immediately!
+  let structSolved = false;
+  if (N !== null && N > 0) {
+    structSolved = true;
+    N2 = N / 2;
+    L = +((N2 * 0.34)).toFixed(2);
+    M = N * 345;
+    F = N - 2;
+    rna = N2;
+    cod = +(rna / 3).toFixed(2);
+    ak = Math.floor(rna / 3);
+    pep = Math.max(0, ak - 1);
+    pm = ak * akMass;
+    h2o = pep;
+
+    // Try to deduce individual A, T, G, S and V if enough info exists
     if (A !== null && G === null) G = (N / 2) - A;
     if (G !== null && A === null) A = (N / 2) - G;
     if (A === null && G === null) {
       if (V !== null) { G = V - N; A = (N / 2) - G; }
       else if (Ap !== null) { A = Math.round((N * Ap) / 100); G = (N / 2) - A; }
       else if (Gp !== null) { G = Math.round((N * Gp) / 100); A = (N / 2) - G; }
-      else if (ratio !== null && ratio > 0) {
-        G = Math.round((N / 2) / (ratio + 1));
-        A = (N / 2) - G;
-      }
     }
   }
 
-  if (A === null || G === null || N === null || N <= 0) {
+  // Step 5: If A and G are both known, compute V and percentages
+  let baseCountsSolved = false;
+  if (A !== null && G !== null && N !== null && N > 0) {
+    baseCountsSolved = true;
+    T = A;
+    S = G;
+    Ap = +((A / N) * 100).toFixed(2);
+    Tp = Ap;
+    Gp = +((G / N) * 100).toFixed(2);
+    Sp = Gp;
+    V = 2 * A + 3 * G;
+  } else if (A !== null && G !== null && (N === null || N <= 0)) {
+    N = 2 * (A + G);
+    structSolved = true;
+    baseCountsSolved = true;
+    T = A; S = G; N2 = N / 2;
+    Ap = +((A / N) * 100).toFixed(2); Tp = Ap;
+    Gp = +((G / N) * 100).toFixed(2); Sp = Gp;
+    L = +((N2 * 0.34)).toFixed(2);
+    M = N * 345;
+    V = 2 * A + 3 * G;
+    F = N - 2;
+    rna = N2;
+    cod = +(rna / 3).toFixed(2);
+    ak = Math.floor(rna / 3);
+    pep = Math.max(0, ak - 1);
+    pm = ak * akMass;
+    h2o = pep;
+  }
+
+  // Fill ONLY those fields that could be mathematically determined; leave undetermined fields blank!
+  const candidateVals = {
+    dnaA: A, dnaT: T, dnaG: G, dnaS: S,
+    dnaAp: Ap, dnaTp: Tp, dnaGp: Gp, dnaSp: Sp,
+    dnaN: N, dnaN2: N2, dnaL: L, dnaM: M, dnaV: V, dnaF: F,
+    dnaRna: rna, dnaCod: cod, dnaAk: ak, dnaPep: pep, dnaPm: pm, dnaH2o: h2o
+  };
+
+  let anySolved = false;
+  Object.entries(candidateVals).forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (v !== null && v !== undefined && !isNaN(v)) {
+      if (el.value === "") el.classList.add("solved");
+      el.value = v;
+      anySolved = true;
+    }
+  });
+
+  if (!anySolved) {
     const errTxt = currentLang === "ru"
-      ? `⚠️ Недостаточно данных. Введите, например, <strong>A</strong> и <strong>G</strong>, или <strong>Всего нуклеотидов (N)</strong> и <strong>долю A%</strong>.`
+      ? `⚠️ Введите хотя бы один известный показатель (например, <strong>N = 3000</strong>, <strong>A% = 20</strong> или <strong>A и G</strong>).`
       : (currentLang === "en"
-        ? `⚠️ Insufficient data. Enter, for example, <strong>A</strong> and <strong>G</strong>, or <strong>Total nucleotides (N)</strong> and <strong>A%</strong>.`
-        : `⚠️ Yetarli ma’lumot kiritilmadi. Masalan: <strong>A</strong> va <strong>G</strong> ni, yoki <strong>Jami nukleotid (N)</strong> va <strong>A%</strong> ni kiriting.`);
+        ? `⚠️ Enter at least one known value (for example, <strong>N = 3000</strong>, <strong>A% = 20</strong>, or <strong>A and G</strong>).`
+        : `⚠️ Kamida bitta ma’lum ko‘rsatkichni kiriting (masalan: <strong>N = 3000</strong>, <strong>A% = 20</strong> yoki <strong>A va G</strong>).`);
     document.getElementById("dnaOut").innerHTML = `<div class="alert-err">${errTxt}</div>`;
     return;
   }
 
-  T = A; S = G; N = 2 * (A + G); N2 = N / 2;
-  Ap = +((A / N) * 100).toFixed(2); Tp = Ap;
-  Gp = +((G / N) * 100).toFixed(2); Sp = Gp;
-  L = +((N2 * 0.34)).toFixed(2);
-  M = N * 345;
-  V = 2 * A + 3 * G;
-  F = N - 2;
-  rna = N2;
-  cod = +(rna / 3).toFixed(2);
-  ak = Math.floor(rna / 3);
-  pep = Math.max(0, ak - 1);
-  pm = ak * akMass;
-  h2o = pep;
+  let lines = [];
+  if (baseCountsSolved) {
+    lines.push(currentLang === "ru"
+      ? `• Чаргафф: A = T = <strong>${A}</strong> (${Ap}%), G = C = <strong>${G}</strong> (${Gp}%) | Водородные связи: V = <strong>${V}</strong>`
+      : (currentLang === "en"
+        ? `• Chargaff: A = T = <strong>${A}</strong> (${Ap}%), G = C = <strong>${G}</strong> (${Gp}%) | H-bonds: V = <strong>${V}</strong>`
+        : `• Chargaff: A = T = <strong>${A}</strong> (${Ap}%), G = S = <strong>${G}</strong> (${Gp}%) | Vodorod bog‘lari: V = <strong>${V}</strong>`));
+  } else if (Ap !== null && Gp !== null) {
+    lines.push(currentLang === "ru"
+      ? `• Процентные доли: A = T = <strong>${Ap}%</strong>, G = C = <strong>${Gp}%</strong>`
+      : (currentLang === "en"
+        ? `• Percentage shares: A = T = <strong>${Ap}%</strong>, G = C = <strong>${Gp}%</strong>`
+        : `• Foiz ulushlari: A = T = <strong>${Ap}%</strong>, G = S = <strong>${Gp}%</strong>`));
+  } else if (A !== null || G !== null) {
+    if (A !== null) lines.push(`• A = T = <strong>${A}</strong>`);
+    if (G !== null) lines.push(`• G = S = <strong>${G}</strong>`);
+  }
 
-  const vals = {
-    dnaA:A, dnaT:T, dnaG:G, dnaS:S, dnaAp:Ap, dnaTp:Tp, dnaGp:Gp, dnaSp:Sp,
-    dnaN:N, dnaN2:N2, dnaL:L, dnaM:M, dnaV:V, dnaF:F, dnaRna:rna, dnaCod:cod, dnaAk:ak, dnaPep:pep, dnaPm:pm, dnaH2o:h2o
-  };
-  Object.entries(vals).forEach(([id, v]) => {
-    const el = document.getElementById(id);
-    if (el.value === "") el.classList.add("solved");
-    el.value = v;
+  if (structSolved) {
+    lines.push(currentLang === "ru"
+      ? `• Структура: N = <strong>${N}</strong> (1 цепь = <strong>${N2}</strong>) | Длина: L = <strong>${L} нм</strong> | Масса: <strong>${M.toLocaleString()} Да</strong> | Фосфодиэфирные: F = <strong>${F}</strong>`
+      : (currentLang === "en"
+        ? `• Structure: N = <strong>${N}</strong> (1 strand = <strong>${N2}</strong>) | Length: L = <strong>${L} nm</strong> | Mass: <strong>${M.toLocaleString()} Da</strong> | Phosphodiester: F = <strong>${F}</strong>`
+        : `• Tuzilma: N = <strong>${N}</strong> (1 zanjir = <strong>${N2}</strong>) | Uzunlik: L = <strong>${L} nm</strong> | Massa: <strong>${M.toLocaleString()} Da</strong> | Fosfodiefir: F = <strong>${F}</strong>`));
+    lines.push(currentLang === "ru"
+      ? `• Биосинтез белка: и-РНК = <strong>${rna}</strong> нукл. | Кодонов = <strong>${cod}</strong> | АК = <strong>${ak}</strong> (${pm.toLocaleString()} Да) | Пептидных связей = <strong>${pep}</strong>`
+      : (currentLang === "en"
+        ? `• Protein synthesis: mRNA = <strong>${rna}</strong> nucl. | Codons = <strong>${cod}</strong> | AA = <strong>${ak}</strong> (${pm.toLocaleString()} Da) | Peptide bonds = <strong>${pep}</strong>`
+        : `• Oqsil biosintezi: i-RNK = <strong>${rna}</strong> nukl. | Kodonlar = <strong>${cod}</strong> | AK = <strong>${ak}</strong> (${pm.toLocaleString()} Da) | Peptid bog‘ = <strong>${pep}</strong>`));
+  }
+
+  if (!baseCountsSolved || !structSolved) {
+    const openNote = currentLang === "ru"
+      ? `ℹ️ <em>Примечание:</em> Показатели, для которых не хватает второго условия (например, точное число A, G и связей V при одном только N), оставлены пустыми.`
+      : (currentLang === "en"
+        ? `ℹ️ <em>Note:</em> Fields that require a second independent parameter (such as exact A, G, and V counts when only N is given) remain open.`
+        : `ℹ️ <em>Eslatma:</em> Ikkinchi mustaqil shart yetarli bo‘lmagan ko‘rsatkichlar (masalan, faqat N berilganda A, G va vodorod bog‘i V) ochiq qoldirildi.`);
+    lines.push(openNote);
+  }
+
+  const hdr = currentLang === "ru" ? "✅ Вычисленные показатели:" : (currentLang === "en" ? "✅ Solved parameters:" : "✅ Hisoblab topilgan ko‘rsatkichlar:");
+  document.getElementById("dnaOut").innerHTML = `<div class="step-box"><strong>${hdr}</strong><br>${lines.join("<br>")}</div>`;
+}
+
+/* ==================== 1.1B DNA / RNA SEQUENCE & MUTATION SIMULATOR ==================== */
+const GENETIC_CODE = {
+  UUU:"Phe", UUC:"Phe", UUA:"Leu", UUG:"Leu",
+  CUU:"Leu", CUC:"Leu", CUA:"Leu", CUG:"Leu",
+  AUU:"Ile", AUC:"Ile", AUA:"Ile", AUG:"Met",
+  GUU:"Val", GUC:"Val", GUA:"Val", GUG:"Val",
+  UCU:"Ser", UCC:"Ser", UCA:"Ser", UCG:"Ser",
+  CCU:"Pro", CCC:"Pro", CCA:"Pro", CCG:"Pro",
+  ACU:"Thr", ACC:"Thr", ACA:"Thr", ACG:"Thr",
+  GCU:"Ala", GCC:"Ala", GCA:"Ala", GCG:"Ala",
+  UAU:"Tyr", UAC:"Tyr", UAA:"Stop", UAG:"Stop",
+  CAU:"His", CAC:"His", CAA:"Gln", CAG:"Gln",
+  AAU:"Asn", AAC:"Asn", AAA:"Lys", AAG:"Lys",
+  GAU:"Asp", GAC:"Asp", GAA:"Glu", GAG:"Glu",
+  UGU:"Cys", UGC:"Cys", UGA:"Stop", UGG:"Trp",
+  CGU:"Arg", CGC:"Arg", CGA:"Arg", CGG:"Arg",
+  AGU:"Ser", AGC:"Ser", AGA:"Arg", AGG:"Arg",
+  GGU:"Gly", GGC:"Gly", GGA:"Gly", GGG:"Gly"
+};
+
+let seqBaselineClean = "TACGGACTTATT";
+let seqBaselineType = "template";
+
+function formatTriplets(str) {
+  return str.match(/.{1,3}/g)?.join("-") || "";
+}
+
+function appendSeqBase(b) {
+  const inp = document.getElementById("seqRawInput");
+  const clean = (inp.value || "").toUpperCase().replace(/[^ATGCU]/g, "") + b;
+  inp.value = formatTriplets(clean);
+  analyzeSequence();
+}
+
+function backspaceSeqBase() {
+  const inp = document.getElementById("seqRawInput");
+  const clean = (inp.value || "").toUpperCase().replace(/[^ATGCU]/g, "").slice(0, -1);
+  inp.value = formatTriplets(clean);
+  analyzeSequence();
+}
+
+function clearSeqInput() {
+  document.getElementById("seqRawInput").value = "";
+  document.getElementById("seqOut").innerHTML = "";
+}
+
+function applySeqPreset() {
+  const val = document.getElementById("seqPresetSel").value;
+  document.getElementById("seqInputType").value = "template";
+  document.getElementById("seqRawInput").value = formatTriplets(val);
+  seqBaselineClean = val;
+  seqBaselineType = "template";
+  analyzeSequence();
+}
+
+function setCurrentSeqAsBaseline() {
+  const clean = (document.getElementById("seqRawInput").value || "").toUpperCase().replace(/[^ATGCU]/g, "");
+  if (!clean) return;
+  seqBaselineClean = clean;
+  seqBaselineType = document.getElementById("seqInputType").value;
+  analyzeSequence();
+}
+
+function deriveStrands(cleanSeq, mode) {
+  let tplDna = "", codDna = "", mrna = "";
+  if (mode === "template") {
+    tplDna = cleanSeq.replace(/U/g, "T");
+    codDna = tplDna.split("").map(b => ({ A:"T", T:"A", G:"C", C:"G" }[b] || b)).join("");
+    mrna   = tplDna.split("").map(b => ({ A:"U", T:"A", G:"C", C:"G" }[b] || b)).join("");
+  } else if (mode === "coding") {
+    codDna = cleanSeq.replace(/U/g, "T");
+    tplDna = codDna.split("").map(b => ({ A:"T", T:"A", G:"C", C:"G" }[b] || b)).join("");
+    mrna   = codDna.replace(/T/g, "U");
+  } else {
+    mrna   = cleanSeq.replace(/T/g, "U");
+    codDna = mrna.replace(/U/g, "T");
+    tplDna = codDna.split("").map(b => ({ A:"T", T:"A", G:"C", C:"G" }[b] || b)).join("");
+  }
+  const codons = mrna.match(/.{1,3}/g) || [];
+  const trna = codons.map(c => c.length === 3 ? c.split("").map(b => ({ A:"U", U:"A", G:"C", C:"G" }[b] || b)).join("") : "—");
+  const aas = codons.map(c => c.length === 3 ? (GENETIC_CODE[c] || "?") : "…");
+  return { tplDna, codDna, mrna, codons, trna, aas };
+}
+
+function mutateBaseAt(idx, newBase) {
+  const inp = document.getElementById("seqRawInput");
+  const clean = (inp.value || "").toUpperCase().replace(/[^ATGCU]/g, "");
+  if (idx < 0 || idx >= clean.length) return;
+  let arr = clean.split("");
+  if (newBase === "DEL") arr.splice(idx, 1);
+  else if (newBase === "INS") arr.splice(idx + 1, 0, arr[idx]);
+  else arr[idx] = newBase;
+  inp.value = formatTriplets(arr.join(""));
+  analyzeSequence();
+}
+
+function analyzeSequence() {
+  const inp = document.getElementById("seqRawInput");
+  const outEl = document.getElementById("seqOut");
+  if (!inp || !outEl) return;
+
+  const mode = document.getElementById("seqInputType").value;
+  const clean = (inp.value || "").toUpperCase().replace(/[^ATGCU]/g, "");
+  if (!clean) {
+    outEl.innerHTML = "";
+    return;
+  }
+
+  const cur = deriveStrands(clean, mode);
+  const base = deriveStrands(seqBaselineClean, seqBaselineType);
+
+  const allDna = cur.tplDna + cur.codDna;
+  const cntA = (allDna.match(/A/g) || []).length;
+  const cntT = (allDna.match(/T/g) || []).length;
+  const cntG = (allDna.match(/G/g) || []).length;
+  const cntC = (allDna.match(/C/g) || []).length;
+  const hBonds = 2 * cntA + 3 * cntG;
+
+  const baseChoices = mode === "mrna" ? ["A", "U", "G", "C"] : ["A", "T", "G", "C"];
+  let chipsHtml = `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">`;
+  clean.split("").forEach((ch, idx) => {
+    const isDiff = seqBaselineClean[idx] !== ch;
+    const bg = isDiff ? "#fee2e2" : "#fff";
+    const bd = isDiff ? "#dc2626" : "#0d9488";
+    chipsHtml += `
+      <div style="border:1.5px solid ${bd};background:${bg};border-radius:8px;padding:3px 5px;text-align:center;min-width:34px;">
+        <div style="font-size:9px;color:#64748b;font-weight:700;">${idx + 1}</div>
+        <div style="font-family:'Courier New',monospace;font-size:14px;font-weight:900;color:#0f172a;">${ch}</div>
+        <div style="display:flex;gap:2px;justify-content:center;margin-top:2px;">
+          ${baseChoices.filter(x => x !== ch).map(alt => `<button onclick="mutateBaseAt(${idx},'${alt}')" style="border:none;background:#e2e8f0;font-size:9px;font-weight:800;padding:1px 3px;border-radius:4px;cursor:pointer;">${alt}</button>`).join("")}
+          <button onclick="mutateBaseAt(${idx},'DEL')" title="Delete" style="border:none;background:#fecaca;color:#991b1b;font-size:9px;font-weight:900;padding:1px 3px;border-radius:4px;cursor:pointer;">✕</button>
+        </div>
+      </div>`;
+  });
+  chipsHtml += `</div>`;
+
+  let mutBanner = "";
+  if (clean !== seqBaselineClean) {
+    const lenDiff = clean.length - seqBaselineClean.length;
+    let mutType = "", mutDesc = "", mutCol = "#fef3c7", mutBd = "#f59e0b";
+    if (lenDiff !== 0) {
+      mutType = currentLang === "ru" ? "🚨 Мутация сдвига рамки считывания (Frameshift)"
+        : (currentLang === "en" ? "🚨 Frameshift Mutation (Insertion / Deletion)"
+        : "🚨 O‘qish ramkasining siljishi (Freymshift mutatsiya)");
+      mutDesc = currentLang === "ru" ? `Число нуклеотидов изменилось (${seqBaselineClean.length} → ${clean.length}). Все триплеты после точки мутации сдвинулись!`
+        : (currentLang === "en" ? `Nucleotide count changed (${seqBaselineClean.length} → ${clean.length}). All downstream codons shifted!`
+        : `Nukleotidlar soni o‘zgardi (${seqBaselineClean.length} → ${clean.length}). Mutatsiyadan keyingi barcha tripletlar siljib ketdi!`);
+      mutCol = "#fee2e2"; mutBd = "#dc2626";
+    } else {
+      const oldAAs = base.aas.filter(x => x !== "…");
+      const newAAs = cur.aas.filter(x => x !== "…");
+      const hasNewStop = newAAs.some((a, i) => a === "Stop" && oldAAs[i] !== "Stop");
+      const aaChanged = newAAs.some((a, i) => a !== oldAAs[i]);
+      if (hasNewStop) {
+        mutType = currentLang === "ru" ? "🛑 Нонсенс-мутация (Nonsense — преждевременный Стоп-кодон)"
+          : (currentLang === "en" ? "🛑 Nonsense Mutation (Premature Stop Codon)"
+          : "🛑 Nonsens mutatsiya (Muddatidan oldingi Stop-kodon)");
+        mutDesc = currentLang === "ru" ? "Замена нуклеотида превратила смысловой кодон в стоп-кодон (UAA/UAG/UGA) — синтез белка оборвался!"
+          : (currentLang === "en" ? "Point substitution converted an amino acid codon into a stop codon — translation terminated early!"
+          : "Nukleotid almashinuvi aminokislota kodonini Stop-kodonga aylantirdi — oqsil sintezi uzilib qoldi!");
+        mutCol = "#fee2e2"; mutBd = "#dc2626";
+      } else if (aaChanged) {
+        mutType = currentLang === "ru" ? "⚠️ Миссенс-мутация (Missense — замена аминокислоты)"
+          : (currentLang === "en" ? "⚠️ Missense Mutation (Amino Acid Substitution)"
+          : "⚠️ Missens mutatsiya (Aminokislota almashinuvi)");
+        mutDesc = `${oldAAs.join("-")}  ⇒  <strong>${newAAs.join("-")}</strong>`;
+      } else {
+        mutType = currentLang === "ru" ? "✅ Синонимичная / Нейтральная мутация (Silent)"
+          : (currentLang === "en" ? "✅ Silent / Synonymous Mutation"
+          : "✅ Neytral (sinonim) mutatsiya");
+        mutDesc = currentLang === "ru" ? "Нуклеотид изменился, но из-за вырожденности генетического кода аминокислота осталась прежней!"
+          : (currentLang === "en" ? "Nucleotide changed, but genetic code redundancy preserved the exact same amino acid!"
+          : "Nukleotid o‘zgardi, lekin genetik kodning aynanligi tufayli aminokislota o‘zgarmay qoldi!");
+        mutCol = "#dcfce7"; mutBd = "#16a34a";
+      }
+    }
+    mutBanner = `<div class="box-panel" style="background:${mutCol};border-color:${mutBd};"><strong>${mutType}</strong><br><span style="font-size:12.5px;">${mutDesc}</span></div>`;
+  }
+
+  const ths = currentLang === "ru" ? ["3'→5' ДНК", "5'→3' ДНК", "5'→3' и-РНК", "т-РНК", "Аминокислота"]
+    : (currentLang === "en" ? ["3'→5' DNA", "5'→3' DNA", "5'→3' mRNA", "tRNA", "Amino Acid"]
+    : ["3'→5' DNK", "5'→3' DNK", "5'→3' i-RNK", "t-RNK", "Aminokislota"]);
+
+  const tplTri = cur.tplDna.match(/.{1,3}/g) || [];
+  const codTri = cur.codDna.match(/.{1,3}/g) || [];
+
+  let rowsHtml = "";
+  cur.codons.forEach((c, i) => {
+    const aa = cur.aas[i];
+    const baseAa = base.aas[i];
+    const changed = baseAa && aa !== baseAa;
+    const isStop = aa === "Stop";
+    const bg = isStop ? "#fee2e2" : (changed ? "#fef08a" : (aa === "Met" ? "#dcfce7" : "#fff"));
+    rowsHtml += `
+      <tr style="background:${bg}; font-family:'Courier New',monospace; font-weight:800;">
+        <td>${tplTri[i] || "—"}</td>
+        <td>${codTri[i] || "—"}</td>
+        <td style="color:#0f766e;">${c}</td>
+        <td style="color:#7c3aed;">${isStop ? "—" : cur.trna[i]}</td>
+        <td style="font-family:sans-serif; color:${isStop ? '#dc2626' : '#132a23'};">${aa}</td>
+      </tr>`;
   });
 
-  const outHtml = currentLang === "ru" ? `
-    <div class="step-box">
-      <strong>✅ Формулы решения:</strong><br>
-      • Чаргафф: A = T = <strong>${A}</strong> (${Ap}%), G = C = <strong>${G}</strong> (${Gp}%)<br>
-      • Всего нуклеотидов: N = 2×(${A}+${G}) = <strong>${N}</strong> | Длина: L = ${N2} × 0.34 = <strong>${L} нм</strong><br>
-      • Водородные связи: V = 2(${A}) + 3(${G}) = <strong>${V}</strong> | Фосфодиэфирные: F = ${N} − 2 = <strong>${F}</strong><br>
-      • Белок: и-РНК = ${rna} нукл. → <strong>${ak} АК</strong> (${pm.toLocaleString()} Да), пептидных связей = <strong>${pep}</strong>
-    </div>` : (currentLang === "en" ? `
-    <div class="step-box">
-      <strong>✅ Solution formulas:</strong><br>
-      • Chargaff: A = T = <strong>${A}</strong> (${Ap}%), G = C = <strong>${G}</strong> (${Gp}%)<br>
-      • Total nucleotides: N = 2×(${A}+${G}) = <strong>${N}</strong> | Length: L = ${N2} × 0.34 = <strong>${L} nm</strong><br>
-      • H-bonds: V = 2(${A}) + 3(${G}) = <strong>${V}</strong> | Phosphodiester: F = ${N} − 2 = <strong>${F}</strong><br>
-      • Protein: mRNA = ${rna} nucl. → <strong>${ak} AA</strong> (${pm.toLocaleString()} Da), peptide bonds = <strong>${pep}</strong>
-    </div>` : `
-    <div class="step-box">
-      <strong>✅ Yechim formulalari:</strong><br>
-      • Chargaff: A = T = <strong>${A}</strong> (${Ap}%), G = S = <strong>${G}</strong> (${Gp}%)<br>
-      • Jami nukleotid: N = 2×(${A}+${G}) = <strong>${N}</strong> | Uzunlik: L = ${N2} × 0.34 = <strong>${L} nm</strong><br>
-      • Vodorod bog‘lari: V = 2(${A}) + 3(${G}) = <strong>${V}</strong> | Fosfodiefir: F = ${N} − 2 = <strong>${F}</strong><br>
-      • Oqsil: i-RNK = ${rna} nukl. → <strong>${ak} AK</strong> (${pm.toLocaleString()} Da), peptid bog‘ = <strong>${pep}</strong>
-    </div>`);
-  document.getElementById("dnaOut").innerHTML = outHtml;
+  const simHdr = currentLang === "ru" ? "🧪 Симулятор точечных мутаций (нажмите букву ниже):"
+    : (currentLang === "en" ? "🧪 Live Point Mutation Simulator (tap a base below):"
+    : "🧪 Jonli Mutatsiya Simulyatori (pastdagi harfni o‘zgartiring):");
+  const polyLbl = currentLang === "ru" ? "Полипептидная цепь:" : (currentLang === "en" ? "Polypeptide chain:" : "Polipeptid (oqsil) zanjiri:");
+
+  outEl.innerHTML = `
+    <div class="step-box" style="font-family:'Courier New',monospace; font-size:12.5px;">
+      <div><strong>3'-DNK:</strong> ${formatTriplets(cur.tplDna)} -5'</div>
+      <div><strong>5'-DNK:</strong> ${formatTriplets(cur.codDna)} -3'</div>
+      <div style="color:#065f46;"><strong>5'-iRNK:</strong> ${formatTriplets(cur.mrna)} -3'</div>
+      <hr style="border:none;border-top:1px solid #a7f3d0;margin:6px 0;">
+      <div style="font-family:sans-serif;">
+        <strong>🧬 ${polyLbl}</strong> <span style="color:#c2410c;font-weight:900;">${cur.aas.join(" – ")}</span><br>
+        <span style="font-size:12px;color:#365047;">2-DNK: A=${cntA}, T=${cntT}, G=${cntG}, C=${cntC} | V = ${hBonds}</span>
+      </div>
+    </div>
+    ${mutBanner}
+    <div class="tbl-wrap">
+      <table class="bio-tbl">
+        <thead><tr><th>${ths[0]}</th><th>${ths[1]}</th><th>${ths[2]}</th><th>${ths[3]}</th><th>${ths[4]}</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <div class="box-panel">
+      <strong style="font-size:12.5px;">${simHdr}</strong>
+      ${chipsHtml}
+    </div>
+  `;
 }
 
 /* ==================== 1.2 ECOLOGICAL PYRAMID ==================== */
