@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BioCalculator v4.6</title>
+  <title>BioCalculator v4.7</title>
   <style>
     :root {
       --emerald: #059669;
@@ -299,20 +299,13 @@
     }
     .dpad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8d8ce; }
 
-    /* ==================== 7-GAME SELECTOR GRID ==================== */
+    /* ==================== 8-GAME SELECTOR GRID (4x2) ==================== */
     .game-sub-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
-    .game-sub-grid .g-tab:nth-child(1),
-    .game-sub-grid .g-tab:nth-child(2),
-    .game-sub-grid .g-tab:nth-child(3),
-    .game-sub-grid .g-tab:nth-child(4) { grid-column: span 3; }
-    .game-sub-grid .g-tab:nth-child(5),
-    .game-sub-grid .g-tab:nth-child(6),
-    .game-sub-grid .g-tab:nth-child(7) { grid-column: span 4; }
     .g-tab {
       background: #ffffff;
       border: 1.5px solid #dce3e8;
@@ -715,66 +708,122 @@
     .det-opt-card.correct { border-color: #16a34a; background: #dcfce7; }
     .det-opt-card.wrong { border-color: #dc2626; background: #fee2e2; }
 
-    /* ==================== GAME 6: IMMUNITET MUDOFAASI (BRIGHT VESSEL TD) ==================== */
-    .imm-shell {
-      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
-      border: 2px solid #fda4af;
+    /* ==================== GAME 6: MIKRO-DUNYO FAGOTSIT OVI (BRIGHT AQUA CANVAS) ==================== */
+    .phago-shell {
+      background: linear-gradient(180deg, #ecfeff 0%, #e0f2fe 100%);
+      border: 2px solid #67e8f9;
       border-radius: 22px;
       padding: 10px;
-      color: #881337;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.14);
     }
-    .imm-hud {
+    .phago-hud {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px;
     }
-    .imm-stat {
-      background: #ffffff; border: 1.5px solid #fecdd3; border-radius: 12px;
+    .phago-stat {
+      background: #ffffff; border: 1.5px solid #a5f3fc; border-radius: 12px;
       padding: 4px 3px; text-align: center;
+      box-shadow: 0 2px 5px rgba(6, 182, 212, 0.08);
     }
-    .imm-stat-lbl { font-size: 8.8px; font-weight: 800; color: #be123c; text-transform: uppercase; }
-    .imm-stat-val { font-size: 14px; font-weight: 900; color: #0f172a; }
-    .imm-vessel-box {
-      background: #fff;
-      border: 2px solid #fb7185;
-      border-radius: 16px;
-      overflow: hidden;
+    .phago-stat-lbl { font-size: 8.8px; font-weight: 900; color: #0891b2; text-transform: uppercase; }
+    .phago-stat-val { font-size: 13.5px; font-weight: 900; color: #0f172a; }
+    .phago-canvas-wrap {
       position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid #38bdf8;
+      background: #e0f7fa;
+      box-shadow: inset 0 2px 10px rgba(14, 165, 233, 0.15);
     }
-    .imm-tower-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    .phago-canvas-wrap canvas {
+      display: block; width: 100%; height: auto; touch-action: none; user-select: none; cursor: crosshair;
     }
-    .imm-tbtn {
-      background: #ffffff;
-      border: 2px solid #fecdd3;
-      border-radius: 14px;
-      padding: 6px 4px;
-      cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10.5px; font-weight: 800; color: #1e293b; text-align: center;
+    .phago-legend {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px;
+      font-size: 10.5px; font-weight: 800; color: #0e7490;
     }
-    .imm-tbtn.selected {
-      border-color: #059669; background: #ecfdf5; color: #065f46;
-      box-shadow: 0 0 0 2px #6ee7b7;
+    .phago-chip {
+      background: #ffffff; border: 1px solid #a5f3fc; border-radius: 999px; padding: 2px 8px;
     }
 
-    /* ==================== GAME 7: EKOTIZIM BALANSI (BRIGHT NATURE SIM) ==================== */
-    .eco-sim-shell {
-      background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%);
-      border: 2px solid #86efac;
+    /* ==================== GAME 7: BIO-BLOKLAR (BLOCK BLAST 3D BRIGHT) ==================== */
+    .blocks-shell {
+      background: linear-gradient(180deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 2px solid #5eead4;
       border-radius: 22px;
       padding: 10px;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.13);
     }
-    .eco-slider-card {
-      background: #ffffff;
-      border: 1.5px solid #d1fae5;
-      border-radius: 14px;
-      padding: 8px 10px;
-      margin-top: 7px;
+    .blocks-hud {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px;
     }
-    .eco-slider-row {
-      display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800;
+    .blocks-stat {
+      background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 13px;
+      padding: 5px 6px; text-align: center;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.08);
     }
-    .eco-slider-card input[type="range"] {
-      width: 100%; accent-color: #059669; margin: 4px 0 0 0;
+    .blocks-stat-lbl { font-size: 9px; font-weight: 900; color: #0d9488; text-transform: uppercase; }
+    .blocks-stat-val { font-size: 16px; font-weight: 900; color: #0f172a; }
+    .blocks-canvas-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #5eead4;
+      background: #f8fafc;
+      box-shadow: inset 0 2px 8px rgba(13, 148, 136, 0.08);
+    }
+    .blocks-canvas-wrap canvas {
+      display: block; width: 100%; height: auto; touch-action: none; user-select: none; cursor: grab;
+    }
+
+    /* ==================== GAME 8: NEYRON RITMI (BRIGHT NEON-PASTEL REFLEX) ==================== */
+    .neuron-shell {
+      background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 52%, #e0f2fe 100%);
+      border: 2px solid #c4b5fd;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.13);
+    }
+    .neuron-hud {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px;
+    }
+    .neuron-stat {
+      background: #ffffff; border: 1.5px solid #ddd6fe; border-radius: 12px;
+      padding: 4px 3px; text-align: center;
+      box-shadow: 0 2px 5px rgba(124, 58, 237, 0.08);
+    }
+    .neuron-stat-lbl { font-size: 8.8px; font-weight: 900; color: #7c3aed; text-transform: uppercase; }
+    .neuron-stat-val { font-size: 13.5px; font-weight: 900; color: #0f172a; }
+    .neuron-canvas-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #a78bfa;
+      background: #f5f3ff;
+    }
+    .neuron-canvas-wrap canvas {
+      display: block; width: 100%; height: auto; touch-action: none; user-select: none;
+    }
+    .neuron-pads {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px;
+    }
+    .neuron-pad {
+      border: 2px solid rgba(255,255,255,0.85);
+      border-radius: 16px;
+      padding: 12px 4px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
+      transition: transform 0.06s ease, filter 0.08s ease;
+    }
+    .neuron-pad:active, .neuron-pad.lit {
+      transform: translateY(3px) scale(0.96);
+      filter: brightness(1.15);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
     }
 
     /* ==================== VIRTUAL LABORATORIES ==================== */
@@ -838,7 +887,7 @@
       </div>
       <div>
         <div class="brand-title">BioCalculator</div>
-        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.6</div>
+        <div class="brand-sub" data-i18n="subtitle">BIOLOGIYA YORDAMCHISI V4.7</div>
       </div>
     </div>
     <div class="header-actions">
@@ -1541,7 +1590,7 @@
       <button class="seg-btn" id="mainGameModeLabs" onclick="switchGameMain('labs')">🔬 <span data-i18n="gm_labs">Laboratoriya</span></button>
     </div>
 
-    <!-- SUB-SECTION A: O'YINLAR (7 TA INTERAKTIV BIOLOGIK O'YIN) -->
+    <!-- SUB-SECTION A: O'YINLAR (8 TA INTERAKTIV BIOLOGIK O'YIN) -->
     <div id="pane-games">
       <div class="game-sub-grid">
         <button class="g-tab active" id="subGame2048" onclick="switchGameSub('2048')">
@@ -1564,13 +1613,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span data-i18n="g_tab_det">Bio-Detektiv</span>
         </button>
-        <button class="g-tab" id="subGameImmune" onclick="switchGameSub('immune')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span data-i18n="g_tab_imm">Immunitet</span>
+        <button class="g-tab" id="subGamePhago" onclick="switchGameSub('phago')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2.2"><path d="M12 3c4.5 0 8.5 2.5 8.5 7.5 0 3.5-2 6-4.5 7.5-2 1.2-2.5 3-4.5 3-3.5 0-8-3-8-8.5C3.5 7.2 7 3 12 3z"/><circle cx="11" cy="11" r="2.6" fill="#0891b2"/></svg>
+          <span data-i18n="g_tab_phago">Fagotsit</span>
         </button>
-        <button class="g-tab" id="subGameEcoSim" onclick="switchGameSub('ecosim')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2"><path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <span data-i18n="g_tab_eco">Ekotizim</span>
+        <button class="g-tab" id="subGameBlocks" onclick="switchGameSub('blocks')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#d1fae5"/></svg>
+          <span data-i18n="g_tab_blocks">Bio-Blok</span>
+        </button>
+        <button class="g-tab" id="subGameNeuron" onclick="switchGameSub('neuron')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><polyline points="2 12 6 12 9 4 13 20 16 12 22 12"/></svg>
+          <span data-i18n="g_tab_neuron">Neyron</span>
         </button>
       </div>
 
@@ -1776,94 +1829,138 @@
         </div>
       </div>
 
-      <!-- GAME 6: IMMUNITET MUDOFAASI (TOWER DEFENSE) -->
-      <div id="game-immune-card" class="card hidden">
+      <!-- GAME 6: MIKRO-DUNYO: FAGOTSIT OVI (AGAR.IO STYLE) -->
+      <div id="game-phago-card" class="card hidden">
         <div class="card-head">
           <div>
-            <h2 class="card-title" data-i18n="imm_title">Immunitet Mudofaasi</h2>
-            <p class="card-desc" data-i18n="imm_desc">Qon tomiri bo‘ylab kelayotgan patogenlarga mos immun hujayralarni joylashtiring!</p>
+            <h2 class="card-title" data-i18n="ph_title">Mikro-Dunyo: Fagotsit Ovi</h2>
+            <p class="card-desc" data-i18n="ph_desc">Barmog‘ingizni surib Fagotsitni boshqaring: bakteriya va ATF yutib kattalashing, katta virusdan qoching!</p>
           </div>
-          <span class="badge-pill" id="immWaveBadge">To‘lqin 1/5</span>
+          <span class="badge-pill" id="phBestBadge">Rekord: 0</span>
         </div>
 
-        <div class="imm-shell">
-          <div class="imm-hud">
-            <div class="imm-stat">
-              <div class="imm-stat-lbl" data-i18n="imm_hp">Sog‘liq</div>
-              <div class="imm-stat-val" id="immHpVal">❤️ 10</div>
+        <div class="phago-shell">
+          <div class="phago-hud">
+            <div class="phago-stat">
+              <div class="phago-stat-lbl" data-i18n="m3_score">Ball</div>
+              <div class="phago-stat-val" id="phScoreVal">0</div>
             </div>
-            <div class="imm-stat">
-              <div class="imm-stat-lbl">ATF</div>
-              <div class="imm-stat-val" id="immAtpVal">⚡ 120</div>
+            <div class="phago-stat">
+              <div class="phago-stat-lbl" data-i18n="ph_size">Hajm</div>
+              <div class="phago-stat-val" id="phSizeVal">22 μm</div>
             </div>
-            <div class="imm-stat">
-              <div class="imm-stat-lbl" data-i18n="imm_def">Yo‘qotildi</div>
-              <div class="imm-stat-val" id="immKillVal">0</div>
+            <div class="phago-stat">
+              <div class="phago-stat-lbl" data-i18n="ph_shield">Qalqon</div>
+              <div class="phago-stat-val" id="phShieldVal">—</div>
             </div>
-            <div class="imm-stat">
-              <div class="imm-stat-lbl" data-i18n="imm_wave">To‘lqin</div>
-              <div class="imm-stat-val" id="immWaveNum">1/5</div>
+            <div class="phago-stat">
+              <div class="phago-stat-lbl" data-i18n="sp_lives">Jon</div>
+              <div class="phago-stat-val" id="phLivesVal">❤️❤️❤️</div>
             </div>
           </div>
 
-          <div class="imm-vessel-box">
-            <svg id="immSvg" viewBox="0 0 360 195" style="width:100%;height:198px;display:block;"></svg>
-            <div id="immOverlay" class="m3-overlay hidden"></div>
+          <div class="phago-canvas-wrap">
+            <canvas id="phagoCanvas" width="360" height="310"></canvas>
+            <div id="phOverlay" class="m3-overlay"></div>
           </div>
 
-          <div class="imm-tower-bar" id="immTowerBar"></div>
-          <div id="immTipBar" style="margin-top:7px;font-size:11.5px;font-weight:700;color:#9f1239;background:#fff;border:1px solid #fecdd3;border-radius:10px;padding:6px 8px;"></div>
+          <div class="phago-legend">
+            <span class="phago-chip" data-i18n="ph_leg1">🟡 ATF (+5)</span>
+            <span class="phago-chip" data-i18n="ph_leg2">🟢 Bakteriya (+15)</span>
+            <span class="phago-chip" data-i18n="ph_leg3">🛡️ Antitana (7s ov!)</span>
+            <span class="phago-chip" data-i18n="ph_leg4">🔴 Super-virus</span>
+          </div>
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-primary" id="immWaveBtn" onclick="startImmuneWave()" data-i18n="imm_start">▶ To‘lqinni boshlash</button>
-          <button class="btn btn-sec" onclick="resetImmuneGame()" data-i18n="cs_restart">↺ Qayta</button>
+          <button class="btn btn-primary" onclick="startPhagoGame()" data-i18n="sp_start">▶ Boshlash</button>
+          <button class="btn btn-sec" onclick="togglePhagoPause()" data-i18n="sp_pause">⏸ Pauza</button>
         </div>
       </div>
 
-      <!-- GAME 7: EKOTIZIM BALANSI (OZIQ ZANJIRI SIMULYATORI) -->
-      <div id="game-eco-card" class="card hidden">
+      <!-- GAME 7: BIO-BLOKLAR (BLOCK BLAST / 3D PUZZLE) -->
+      <div id="game-blocks-card" class="card hidden">
         <div class="card-head">
           <div>
-            <h2 class="card-title" data-i18n="es_title">Ekotizim Balansi</h2>
-            <p class="card-desc" data-i18n="es_desc">O‘t, o‘txo‘r va yirtqichlar sonini boshqarib ekotizimni 10 yil barqaror saqlang!</p>
+            <h2 class="card-title" data-i18n="bl_g_title">Bio-Bloklar</h2>
+            <p class="card-desc" data-i18n="bl_g_desc">8×8 maydonga yaltiroq hujayra va DNK bloklarini sudrab qo‘ying, qator to‘ldirib kombo to‘plang!</p>
           </div>
-          <span class="badge-pill" id="esYearBadge">Yil: 0 / 10</span>
+          <span class="badge-pill" id="blkBestBadge">Rekord: 0</span>
         </div>
 
-        <div class="seg-bar">
-          <button class="seg-btn active" id="esBiomeForest" onclick="setEcoBiome('forest')">🌲 <span data-i18n="es_forest">O‘rmon ekotizimi</span></button>
-          <button class="seg-btn" id="esBiomeLake" onclick="setEcoBiome('lake')">🌊 <span data-i18n="es_lake">Ko‘l ekotizimi</span></button>
-        </div>
-
-        <div class="eco-sim-shell">
-          <div style="background:#fff;border:1.5px solid #a7f3d0;border-radius:16px;overflow:hidden;">
-            <svg id="esSceneSvg" viewBox="0 0 360 140" style="width:100%;height:142px;display:block;"></svg>
+        <div class="blocks-shell">
+          <div class="blocks-hud">
+            <div class="blocks-stat">
+              <div class="blocks-stat-lbl" data-i18n="m3_score">Ball</div>
+              <div class="blocks-stat-val" id="blkScoreVal">0</div>
+            </div>
+            <div class="blocks-stat">
+              <div class="blocks-stat-lbl" data-i18n="sp_combo">Seriya</div>
+              <div class="blocks-stat-val" id="blkComboVal">×1</div>
+            </div>
+            <div class="blocks-stat">
+              <div class="blocks-stat-lbl" data-i18n="blk_lines">Qatorlar</div>
+              <div class="blocks-stat-val" id="blkLinesVal">0</div>
+            </div>
           </div>
 
-          <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:6px;margin-top:8px;">
-            <div style="font-size:11px;font-weight:800;color:#0f766e;margin-bottom:3px;" data-i18n="es_chart_lbl">📈 Populyatsiya to‘lqinlari grafigi (0–10 yil)</div>
-            <svg id="esChartSvg" viewBox="0 0 340 105" style="width:100%;height:105px;display:block;"></svg>
+          <div class="blocks-canvas-wrap">
+            <canvas id="blocksCanvas" width="360" height="456"></canvas>
+            <div id="blkOverlay" class="m3-overlay hidden"></div>
           </div>
-
-          <div class="eco-slider-card">
-            <div class="eco-slider-row"><span id="esLblP" style="color:#15803d;">🌿 O‘tlar</span><strong id="esValP" style="color:#15803d;">80</strong></div>
-            <input type="range" id="esSlideP" min="10" max="140" value="80" oninput="onEcoSliderChange()" />
-
-            <div class="eco-slider-row" style="margin-top:6px;"><span id="esLblH" style="color:#d97706;">🐇 Quyonlar</span><strong id="esValH" style="color:#d97706;">36</strong></div>
-            <input type="range" id="esSlideH" min="5" max="100" value="36" oninput="onEcoSliderChange()" />
-
-            <div class="eco-slider-row" style="margin-top:6px;"><span id="esLblC" style="color:#0284c7;">🐺 Bo‘rilar</span><strong id="esValC" style="color:#0284c7;">12</strong></div>
-            <input type="range" id="esSlideC" min="2" max="50" value="12" oninput="onEcoSliderChange()" />
-          </div>
-
-          <div id="esStatusBox" class="step-box" style="margin-top:8px;"></div>
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-primary" id="esStepBtn" onclick="stepEcoSimYear()" data-i18n="es_step">⏭ +1 Yil</button>
-          <button class="btn btn-orange" id="esAutoBtn" onclick="toggleEcoAuto()" data-i18n="es_auto">▶ 10 Yil Avto</button>
-          <button class="btn btn-sec" onclick="resetEcoSim()" data-i18n="cs_restart">↺ Qayta</button>
+          <button class="btn btn-primary" onclick="initBlocksGame()" data-i18n="g2048_new">Yangi o‘yin</button>
+        </div>
+      </div>
+
+      <!-- GAME 8: NEYRON RITMI (PIANO TILES / REFLEX ARC) -->
+      <div id="game-neuron-card" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="nr_title">Neyron Ritmi</h2>
+            <p class="card-desc" data-i18n="nr_desc">4 ta akson yo‘lagidan kelayotgan nerv impulslarini nishon chizig‘ida aniq bosing — har 15 soniyada tezlashadi!</p>
+          </div>
+          <span class="badge-pill" id="nrBestBadge">Rekord: 0</span>
+        </div>
+
+        <div class="neuron-shell">
+          <div class="neuron-hud">
+            <div class="neuron-stat">
+              <div class="neuron-stat-lbl" data-i18n="m3_score">Ball</div>
+              <div class="neuron-stat-val" id="nrScoreVal">0</div>
+            </div>
+            <div class="neuron-stat">
+              <div class="neuron-stat-lbl" data-i18n="sp_combo">Seriya</div>
+              <div class="neuron-stat-val" id="nrComboVal">0</div>
+            </div>
+            <div class="neuron-stat">
+              <div class="neuron-stat-lbl" data-i18n="nr_spd">Tezlik</div>
+              <div class="neuron-stat-val" id="nrSpeedVal">1.0×</div>
+            </div>
+            <div class="neuron-stat">
+              <div class="neuron-stat-lbl" data-i18n="nr_arc">Refleks</div>
+              <div class="neuron-stat-val" id="nrLivesVal">5/5</div>
+            </div>
+          </div>
+
+          <div class="neuron-canvas-wrap">
+            <canvas id="neuronCanvas" width="360" height="315"></canvas>
+            <div id="nrOverlay" class="m3-overlay"></div>
+          </div>
+
+          <div class="neuron-pads" id="nrPadsRow">
+            <button class="neuron-pad" id="nrPad0" style="background:linear-gradient(180deg,#34d399,#059669);" onpointerdown="event.preventDefault();hitNeuronLane(0)">⚡<span>Na⁺</span></button>
+            <button class="neuron-pad" id="nrPad1" style="background:linear-gradient(180deg,#38bdf8,#0284c7);" onpointerdown="event.preventDefault();hitNeuronLane(1)">⚡<span>K⁺</span></button>
+            <button class="neuron-pad" id="nrPad2" style="background:linear-gradient(180deg,#a78bfa,#7c3aed);" onpointerdown="event.preventDefault();hitNeuronLane(2)">⚡<span>Ca²⁺</span></button>
+            <button class="neuron-pad" id="nrPad3" style="background:linear-gradient(180deg,#fb923c,#ea580c);" onpointerdown="event.preventDefault();hitNeuronLane(3)">⚡<span>ATF</span></button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="startNeuronGame()" data-i18n="sp_start">▶ Boshlash</button>
+          <button class="btn btn-sec" onclick="toggleNeuronPause()" data-i18n="sp_pause">⏸ Pauza</button>
         </div>
       </div>
     </div>
@@ -1974,7 +2071,7 @@ function toggleHelp(show) {
 
 const I18N = {
   uz: {
-    subtitle: "BIOLOGIYA YORDAMCHISI V4.6",
+    subtitle: "BIOLOGIYA YORDAMCHISI V4.7",
     nav_calc: "Kalkulyator", nav_pennet: "Pennet", nav_eng: "Gen injeneriya", nav_game: "O‘yin",
     tab_dna: "DNK / RNK", tab_eco: "Oziq zanjiri", tab_mit: "Mitoz / Meyoz", tab_eng: "Energiya", tab_pho: "Fotosintez",
     btn_calc: "Hisoblash", btn_clear: "Tozalash", btn_sample: "Namuna", btn_reset: "Tiklash",
@@ -2104,7 +2201,7 @@ const I18N = {
 
     gm_games: "O‘yinlar", gm_labs: "Laboratoriya",
     g_tab_2048: "2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Kvest",
-    g_tab_sprint: "DNK Sprint", g_tab_det: "Bio-Detektiv", g_tab_imm: "Immunitet", g_tab_eco: "Ekotizim",
+    g_tab_sprint: "DNK Sprint", g_tab_det: "Bio-Detektiv", g_tab_phago: "Fagotsit", g_tab_blocks: "Bio-Blok", g_tab_neuron: "Neyron",
     sp_title: "DNK Sprint",
     sp_desc: "Yuqoridan tushayotgan DNK nukleotidiga vaqt tugamasidan komplementar juftini bosing!",
     sp_m_rep: "Replikatsiya (A↔T, G↔C)", sp_m_tr: "Transkripsiya (A→U)",
@@ -2112,14 +2209,16 @@ const I18N = {
     det_title: "Bio-Detektiv: Qon va Irsiyat",
     det_desc: "Pennet qoidalari, qon guruhlari va irsiy belgilarga qarab haqiqiy egasi yoki ota-onani toping!",
     det_hint: "💡 Pennet maslahati", det_next: "Keyingi ish ▶",
-    imm_title: "Immunitet Mudofaasi",
-    imm_desc: "Qon tomiri bo‘ylab kelayotgan patogenlarga mos immun hujayralarni joylashtiring!",
-    imm_hp: "Sog‘liq", imm_def: "Yo‘qotildi", imm_wave: "To‘lqin", imm_start: "▶ To‘lqinni boshlash",
-    es_title: "Ekotizim Balansi",
-    es_desc: "O‘t, o‘txo‘r va yirtqichlar sonini boshqarib ekotizimni 10 yil barqaror saqlang!",
-    es_forest: "O‘rmon ekotizimi", es_lake: "Ko‘l ekotizimi",
-    es_chart_lbl: "📈 Populyatsiya to‘lqinlari grafigi (0–10 yil)",
-    es_step: "⏭ +1 Yil", es_auto: "▶ 10 Yil Avto",
+    ph_title: "Mikro-Dunyo: Fagotsit Ovi",
+    ph_desc: "Barmog‘ingizni surib Fagotsitni boshqaring: bakteriya va ATF yutib kattalashing, katta virusdan qoching!",
+    ph_size: "Hajm", ph_shield: "Qalqon",
+    ph_leg1: "🟡 ATF (+5)", ph_leg2: "🟢 Bakteriya (+15)", ph_leg3: "🛡️ Antitana (7s ov!)", ph_leg4: "🔴 Super-virus",
+    bl_g_title: "Bio-Bloklar",
+    bl_g_desc: "8×8 maydonga yaltiroq hujayra va DNK bloklarini sudrab qo‘ying, qator to‘ldirib kombo to‘plang!",
+    blk_lines: "Qatorlar",
+    nr_title: "Neyron Ritmi",
+    nr_desc: "4 ta akson yo‘lagidan kelayotgan nerv impulslarini nishon chizig‘ida aniq bosing — har 15 soniyada tezlashadi!",
+    nr_spd: "Tezlik", nr_arc: "Refleks",
     g2048_title: "Evolyutsiya 2048",
     g2048_desc: "Bir xil darajalarni birlashtirib Atomdan Biosferagacha yetib boring!",
     g2048_new: "Yangi o‘yin",
@@ -2142,7 +2241,7 @@ const I18N = {
     l2_p1: "1. Transkripsiya (Yadro)", l2_p2: "2. Translyatsiya (Ribosoma)"
   },
   ru: {
-    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.6",
+    subtitle: "ПОМОЩНИК ПО БИОЛОГИИ V4.7",
     nav_calc: "Калькулятор", nav_pennet: "Пеннет", nav_eng: "Ген. инженерия", nav_game: "Игра",
     tab_dna: "ДНК / РНК", tab_eco: "Цепь питания", tab_mit: "Митоз / Мейоз", tab_eng: "Энергия", tab_pho: "Фотосинтез",
     btn_calc: "Рассчитать", btn_clear: "Очистить", btn_sample: "Пример", btn_reset: "Сброс",
@@ -2272,7 +2371,7 @@ const I18N = {
 
     gm_games: "Игры", gm_labs: "Лаборатория",
     g_tab_2048: "2048", g_tab_m3: "Match-3", g_tab_quest: "Био-Квест",
-    g_tab_sprint: "ДНК Спринт", g_tab_det: "Био-Детектив", g_tab_imm: "Иммунитет", g_tab_eco: "Экосистема",
+    g_tab_sprint: "ДНК Спринт", g_tab_det: "Био-Детектив", g_tab_phago: "Фагоцит", g_tab_blocks: "Био-Блоки", g_tab_neuron: "Нейрон",
     sp_title: "ДНК Спринт",
     sp_desc: "Успейте нажать комплементарный нуклеотид к падающему основанию ДНК!",
     sp_m_rep: "Репликация (A↔T, G↔C)", sp_m_tr: "Транскрипция (A→U)",
@@ -2280,14 +2379,16 @@ const I18N = {
     det_title: "Био-Детектив: Кровь и Наследственность",
     det_desc: "Используя законы Пеннета, группы крови и сцепленные признаки, раскройте генетические дела!",
     det_hint: "💡 Подсказка Пеннета", det_next: "Следующее дело ▶",
-    imm_title: "Иммунная Оборона",
-    imm_desc: "Разместите нужные иммунные клетки вдоль сосуда против бактерий и вирусов!",
-    imm_hp: "Здоровье", imm_def: "Уничтожено", imm_wave: "Волна", imm_start: "▶ Начать волну",
-    es_title: "Баланс Экосистемы",
-    es_desc: "Настройте численность растений, травоядных и хищников и удержите равновесие 10 лет!",
-    es_forest: "Лесная экосистема", es_lake: "Озёрная экосистема",
-    es_chart_lbl: "📈 График популяционных волн (0–10 лет)",
-    es_step: "⏭ +1 Год", es_auto: "▶ 10 Лет Авто",
+    ph_title: "Микро-Мир: Охота Фагоцита",
+    ph_desc: "Ведите пальцем фагоцит: поглощайте бактерии и АТФ, избегайте крупных супер-вирусов и токсинов!",
+    ph_size: "Размер", ph_shield: "Щит",
+    ph_leg1: "🟡 АТФ (+5)", ph_leg2: "🟢 Бактерия (+15)", ph_leg3: "🛡️ Антитела (7с охота!)", ph_leg4: "🔴 Супер-вирус",
+    bl_g_title: "Био-Блоки",
+    bl_g_desc: "Перетаскивайте яркие 3D-блоки клеток на поле 8×8, собирайте линии и комбо!",
+    blk_lines: "Линии",
+    nr_title: "Ритм Нейрона",
+    nr_desc: "Нажимайте на нервные импульсы в 4 аксонах точно на линии синапса — скорость растёт каждые 15 секунд!",
+    nr_spd: "Скорость", nr_arc: "Рефлекс",
     g2048_title: "Эволюция 2048",
     g2048_desc: "Объединяйте одинаковые уровни от Атома до Биосферы!",
     g2048_new: "Новая игра",
@@ -2310,7 +2411,7 @@ const I18N = {
     l2_p1: "1. Транскрипция (Ядро)", l2_p2: "2. Трансляция (Рибосома)"
   },
   en: {
-    subtitle: "BIOLOGY ASSISTANT V4.6",
+    subtitle: "BIOLOGY ASSISTANT V4.7",
     nav_calc: "Calculator", nav_pennet: "Punnett", nav_eng: "Gen. Engineering", nav_game: "Game",
     tab_dna: "DNA / RNA", tab_eco: "Food Chain", tab_mit: "Mitosis / Meiosis", tab_eng: "Energy", tab_pho: "Photosynthesis",
     btn_calc: "Calculate", btn_clear: "Clear", btn_sample: "Sample", btn_reset: "Reset",
@@ -2440,7 +2541,7 @@ const I18N = {
 
     gm_games: "Games", gm_labs: "Virtual Lab",
     g_tab_2048: "2048", g_tab_m3: "Match-3", g_tab_quest: "Bio-Quest",
-    g_tab_sprint: "DNA Sprint", g_tab_det: "Bio-Detective", g_tab_imm: "Immunity TD", g_tab_eco: "Ecosystem",
+    g_tab_sprint: "DNA Sprint", g_tab_det: "Bio-Detective", g_tab_phago: "Phagocyte", g_tab_blocks: "Bio-Blocks", g_tab_neuron: "Neuron",
     sp_title: "DNA Sprint",
     sp_desc: "Tap the complementary nucleotide before the falling DNA base reaches the danger line!",
     sp_m_rep: "Replication (A↔T, G↔C)", sp_m_tr: "Transcription (A→U)",
@@ -2448,14 +2549,16 @@ const I18N = {
     det_title: "Bio-Detective: Blood & Heredity",
     det_desc: "Use Punnett rules, blood types, and sex-linked traits to solve forensic genetics mysteries!",
     det_hint: "💡 Punnett Hint", det_next: "Next Case ▶",
-    imm_title: "Immunity Defense",
-    imm_desc: "Deploy matching immune cells along the blood vessel to neutralize bacteria and viruses!",
-    imm_hp: "Health", imm_def: "Defeated", imm_wave: "Wave", imm_start: "▶ Start Wave",
-    es_title: "Ecosystem Balance",
-    es_desc: "Balance producers, herbivores, and predators to keep the ecosystem thriving for 10 years!",
-    es_forest: "Forest Ecosystem", es_lake: "Lake Ecosystem",
-    es_chart_lbl: "📈 Population Waves Chart (Years 0–10)",
-    es_step: "⏭ +1 Year", es_auto: "▶ 10-Yr Auto",
+    ph_title: "Micro-World: Phagocyte Hunt",
+    ph_desc: "Slide your finger to steer the Phagocyte: swallow bacteria & ATP to grow, dodge giant super-viruses!",
+    ph_size: "Size", ph_shield: "Shield",
+    ph_leg1: "🟡 ATP (+5)", ph_leg2: "🟢 Bacteria (+15)", ph_leg3: "🛡️ Antibody (7s hunt!)", ph_leg4: "🔴 Super-virus",
+    bl_g_title: "Bio-Blocks",
+    bl_g_desc: "Drag glossy 3D cell & DNA blocks onto the 8×8 board, clear rows & columns for big Combos!",
+    blk_lines: "Lines",
+    nr_title: "Neuron Rhythm",
+    nr_desc: "Tap incoming nerve impulses across 4 glowing axons right on the synapse line — speed jumps every 15s!",
+    nr_spd: "Speed", nr_arc: "Reflex",
     g2048_title: "Evolution 2048",
     g2048_desc: "Merge matching biological levels from Atom all the way to Biosphere!",
     g2048_new: "New Game",
@@ -2523,8 +2626,9 @@ function setLang(lang, btn) {
   renderBioQuest();
   renderSprintUI();
   renderDetectiveCase();
-  renderImmuneUI();
-  renderEcoSim();
+  renderPhagoHUD();
+  drawBlocksScene();
+  renderNeuronHUD();
   renderLab1();
   renderLab2();
   if (!document.getElementById("helpModal").classList.contains("hidden")) renderHelpModal();
@@ -2625,8 +2729,9 @@ function switchMain(sec, btn) {
     renderBioQuest();
     renderSprintUI();
     renderDetectiveCase();
-    renderImmuneUI();
-    renderEcoSim();
+    renderPhagoHUD();
+    drawBlocksScene();
+    renderNeuronHUD();
     renderLab1();
     renderLab2();
   }
@@ -4442,8 +4547,9 @@ function switchGameMain(mode) {
     renderBioQuest();
     renderSprintUI();
     renderDetectiveCase();
-    renderImmuneUI();
-    renderEcoSim();
+    renderPhagoHUD();
+    drawBlocksScene();
+    renderNeuronHUD();
   } else {
     pauseLiveGameLoops();
     renderLab1();
@@ -4456,10 +4562,13 @@ function pauseLiveGameLoops() {
     spState.paused = true;
     renderSprintUI();
   }
-  if (typeof esState !== "undefined" && esState.autoTimer) {
-    clearInterval(esState.autoTimer);
-    esState.autoTimer = null;
-    renderEcoSim();
+  if (typeof phState !== "undefined" && phState.running && !phState.paused) {
+    phState.paused = true;
+    renderPhagoHUD();
+  }
+  if (typeof nrState !== "undefined" && nrState.running && !nrState.paused) {
+    nrState.paused = true;
+    renderNeuronHUD();
   }
 }
 
@@ -4472,8 +4581,9 @@ function switchGameSub(sub) {
     "quest": ["subGameQuest", "game-quest-card"],
     "sprint": ["subGameSprint", "game-sprint-card"],
     "detective": ["subGameDetective", "game-detective-card"],
-    "immune": ["subGameImmune", "game-immune-card"],
-    "ecosim": ["subGameEcoSim", "game-eco-card"]
+    "phago": ["subGamePhago", "game-phago-card"],
+    "blocks": ["subGameBlocks", "game-blocks-card"],
+    "neuron": ["subGameNeuron", "game-neuron-card"]
   };
   Object.entries(map).forEach(([k, [btnId, cardId]]) => {
     document.getElementById(btnId).classList.toggle("active", k === sub);
@@ -4484,8 +4594,9 @@ function switchGameSub(sub) {
   else if (sub === "quest") renderBioQuest();
   else if (sub === "sprint") renderSprintUI();
   else if (sub === "detective") renderDetectiveCase();
-  else if (sub === "immune") renderImmuneUI();
-  else if (sub === "ecosim") renderEcoSim();
+  else if (sub === "phago") { setupHiDpiCanvas("phagoCanvas", 360, 310); renderPhagoHUD(); drawPhagoFrame(); }
+  else if (sub === "blocks") { setupHiDpiCanvas("blocksCanvas", 360, 456); drawBlocksScene(); }
+  else if (sub === "neuron") { setupHiDpiCanvas("neuronCanvas", 360, 315); renderNeuronHUD(); drawNeuronFrame(); }
 }
 
 function switchLabSub(num) {
@@ -6151,400 +6262,1367 @@ function nextDetCase() {
   }
 }
 
-/* ==================== GAME 6: IMMUNITET MUDOFAASI (TOWER DEFENSE) ==================== */
-const IMM_TOWERS = {
-  macro: { cost: 40, strong: "bact", color: "#059669", soft: "#d1fae5",
-    uz: ["Fagotsit", "Bakteriyaga 2.5×"], ru: ["Фагоцит", "Против бактерий 2.5×"], en: ["Phagocyte", "2.5× vs Bacteria"] },
-  bcell: { cost: 50, strong: "virus", color: "#0284c7", soft: "#e0f2fe",
-    uz: ["Antitana (B)", "Virusga 2.5×"], ru: ["Антитела (B)", "Против вирусов 2.5×"], en: ["Antibody (B)", "2.5× vs Virus"] },
-  tcell: { cost: 60, strong: "inf", color: "#7c3aed", soft: "#ede9fe",
-    uz: ["T-killer", "Zararlanganga 2.5×"], ru: ["T-киллер", "Против зараж. 2.5×"], en: ["T-Killer", "2.5× vs Infected"] }
+/* ==================== HIDPI CANVAS HELPER ==================== */
+if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const rad = Math.min(typeof r === "number" ? r : (r && r[0]) || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+function setupHiDpiCanvas(id, logicalW, logicalH) {
+  const c = document.getElementById(id);
+  if (!c) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  if (c.width !== Math.round(logicalW * dpr) || c.height !== Math.round(logicalH * dpr)) {
+    c.width = Math.round(logicalW * dpr);
+    c.height = Math.round(logicalH * dpr);
+  }
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { c, ctx, w: logicalW, h: logicalH };
+}
+
+/* ==================== GAME 6: MIKRO-DUNYO: FAGOTSIT OVI (AGAR.IO CANVAS) ==================== */
+let phState = {
+  running: false,
+  paused: false,
+  score: 0,
+  best: 0,
+  lives: 3,
+  level: 1,
+  time: 0,
+  shieldTime: 0,
+  invulnTime: 0,
+  player: { x: 180, y: 155, r: 19, tx: 180, ty: 155, vx: 0, vy: 0 },
+  bubbles: [],
+  atps: [],
+  bacteria: [],
+  viruses: [],
+  toxins: [],
+  shields: [],
+  particles: [],
+  floats: [],
+  pointerActive: false,
+  lastTs: 0
 };
 
-const IMM_SLOTS = [
-  { x: 64,  y: 44 },
-  { x: 128, y: 152 },
-  { x: 192, y: 44 },
-  { x: 256, y: 152 },
-  { x: 300, y: 44 }
+function initPhagoWorld() {
+  try { phState.best = parseInt(localStorage.getItem("biocalc_phago_best") || "0"); } catch(e) {}
+  phState.score = 0;
+  phState.lives = 3;
+  phState.level = 1;
+  phState.time = 0;
+  phState.shieldTime = 0;
+  phState.invulnTime = 0;
+  phState.player = { x: 180, y: 155, r: 18, tx: 180, ty: 155, vx: 0, vy: 0 };
+  phState.bubbles = Array.from({ length: 18 }, () => ({
+    x: Math.random() * 360, y: Math.random() * 310,
+    r: 3 + Math.random() * 9, vy: -0.18 - Math.random() * 0.35, phase: Math.random() * 6.28
+  }));
+  phState.atps = [];
+  phState.bacteria = [];
+  phState.viruses = [];
+  phState.toxins = [];
+  phState.shields = [];
+  phState.particles = [];
+  phState.floats = [];
+  for (let i = 0; i < 8; i++) spawnPhagoATP();
+  for (let i = 0; i < 5; i++) spawnPhagoBact();
+  for (let i = 0; i < 3; i++) spawnPhagoVirus(true);
+}
+
+function spawnPhagoATP() {
+  phState.atps.push({
+    x: 18 + Math.random() * 324,
+    y: 18 + Math.random() * 274,
+    r: 5.5,
+    pulse: Math.random() * 6.28
+  });
+}
+
+function spawnPhagoBact() {
+  const ang = Math.random() * Math.PI * 2;
+  const spd = 0.45 + Math.random() * 0.65;
+  const cols = ["#10b981", "#22c55e", "#14b8a6", "#84cc16"];
+  phState.bacteria.push({
+    x: 20 + Math.random() * 320,
+    y: 20 + Math.random() * 270,
+    r: 7.5 + Math.random() * 3.5,
+    vx: Math.cos(ang) * spd,
+    vy: Math.sin(ang) * spd,
+    col: cols[Math.floor(Math.random() * cols.length)],
+    wiggle: Math.random() * 6.28
+  });
+}
+
+function spawnPhagoVirus(farFromPlayer) {
+  let x = 20 + Math.random() * 320, y = 20 + Math.random() * 270;
+  if (farFromPlayer) {
+    let tries = 0;
+    while (Math.hypot(x - phState.player.x, y - phState.player.y) < 105 && tries < 15) {
+      x = 22 + Math.random() * 316;
+      y = 22 + Math.random() * 266;
+      tries++;
+    }
+  } else {
+    const side = Math.floor(Math.random() * 4);
+    if (side === 0) { x = 14; y = Math.random() * 310; }
+    else if (side === 1) { x = 346; y = Math.random() * 310; }
+    else if (side === 2) { x = Math.random() * 360; y = 14; }
+    else { x = Math.random() * 360; y = 296; }
+  }
+  const big = Math.random() < Math.min(0.82, 0.55 + phState.level * 0.06);
+  const r = big ? Math.max(21, phState.player.r + 3 + Math.random() * 8) : Math.max(11, phState.player.r - 5);
+  const ang = Math.random() * Math.PI * 2;
+  const spd = (0.75 + phState.level * 0.14) * (big ? 0.9 : 1.15);
+  phState.viruses.push({
+    x, y, r,
+    vx: Math.cos(ang) * spd,
+    vy: Math.sin(ang) * spd,
+    rot: Math.random() * 6.28,
+    spikes: big ? 10 : 7,
+    hue: big ? "#e11d48" : "#db2777"
+  });
+}
+
+function spawnPhagoToxin() {
+  let x = 24 + Math.random() * 312, y = 24 + Math.random() * 262;
+  if (Math.hypot(x - phState.player.x, y - phState.player.y) < 95) x = (x + 170) % 330 + 15;
+  phState.toxins.push({
+    x, y, r: 12,
+    vx: (Math.random() - 0.5) * 1.1,
+    vy: (Math.random() - 0.5) * 1.1,
+    life: 14
+  });
+}
+
+function spawnPhagoShield() {
+  phState.shields.push({
+    x: 28 + Math.random() * 304,
+    y: 28 + Math.random() * 254,
+    r: 12,
+    pulse: 0,
+    life: 11
+  });
+}
+
+function addPhagoBurst(x, y, col, count, label) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.2 + Math.random() * 2.8;
+    phState.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2.5 + Math.random() * 3, col, life: 1 });
+  }
+  if (label) phState.floats.push({ x, y: y - 8, txt: label, col, life: 1 });
+}
+
+function startPhagoGame() {
+  setupHiDpiCanvas("phagoCanvas", 360, 310);
+  initPhagoWorld();
+  phState.running = true;
+  phState.paused = false;
+  phState.lastTs = performance.now();
+  renderPhagoHUD();
+}
+
+function togglePhagoPause() {
+  if (!phState.running) return;
+  phState.paused = !phState.paused;
+  phState.lastTs = performance.now();
+  renderPhagoHUD();
+}
+
+function renderPhagoHUD() {
+  const L = currentLang;
+  try { phState.best = Math.max(phState.best, parseInt(localStorage.getItem("biocalc_phago_best") || "0")); } catch(e) {}
+  const bLbl = L === "ru" ? "Рекорд: " : (L === "en" ? "Best: " : "Rekord: ");
+  const bb = document.getElementById("phBestBadge"); if (bb) bb.textContent = bLbl + phState.best;
+  const sv = document.getElementById("phScoreVal"); if (sv) sv.textContent = phState.score;
+  const sz = document.getElementById("phSizeVal"); if (sz) sz.textContent = Math.round(phState.player.r) + " μm";
+  const sh = document.getElementById("phShieldVal");
+  if (sh) sh.textContent = phState.shieldTime > 0 ? ("🛡️ " + phState.shieldTime.toFixed(1) + "s") : ("Lv." + phState.level);
+  const lv = document.getElementById("phLivesVal");
+  if (lv) lv.textContent = phState.lives > 0 ? "❤️".repeat(phState.lives) : "💔";
+
+  const ov = document.getElementById("phOverlay");
+  if (!ov) return;
+  if (!phState.running) {
+    const over = phState.lives <= 0;
+    const title = over
+      ? (L === "ru" ? "🦠 Фагоцит ослаблен!" : (L === "en" ? "🦠 Phagocyte Overwhelmed!" : "🦠 Fagotsit zaiflashdi!"))
+      : (L === "ru" ? "🧫 Микро-Мир: Охота Фагоцита" : (L === "en" ? "🧫 Micro-World: Phagocyte Hunt" : "🧫 Mikro-Dunyo: Fagotsit Ovi"));
+    const sub = over
+      ? `${t("m3_score")}: <strong>${phState.score}</strong> | ${bLbl}<strong>${phState.best}</strong>`
+      : (L === "ru" ? "Ведите пальцем по экрану: ешьте бактерии и АТФ, хватайте щит 🛡️ для охоты на вирусы!"
+        : (L === "en" ? "Slide finger on screen: eat bacteria & ATP, grab shields 🛡️ to hunt giant viruses!"
+        : "Ekranda barmog‘ingizni suring: bakteriya va ATF yuting, 🛡️ qalqon bilan super-viruslarni ovlang!"));
+    const btnTxt = over ? t("g2048_new") : t("sp_start");
+    ov.innerHTML = `<div style="font-size:17px;font-weight:900;color:#0e7490;margin-bottom:5px;">${title}</div>
+      <div style="font-size:12px;color:#334155;margin-bottom:10px;max-width:260px;">${sub}</div>
+      <button class="btn btn-primary" onclick="startPhagoGame()">${btnTxt}</button>`;
+    ov.classList.remove("hidden");
+  } else if (phState.paused) {
+    const pT = L === "ru" ? "⏸ Пауза" : (L === "en" ? "⏸ Paused" : "⏸ Pauza");
+    const rT = L === "ru" ? "▶ Продолжить" : (L === "en" ? "▶ Resume" : "▶ Davom ettirish");
+    ov.innerHTML = `<div style="font-size:18px;font-weight:900;margin-bottom:10px;">${pT}</div><button class="btn btn-primary" onclick="togglePhagoPause()">${rT}</button>`;
+    ov.classList.remove("hidden");
+  } else {
+    ov.classList.add("hidden");
+  }
+}
+
+function updatePhagoPhysics(dt) {
+  phState.time += dt;
+  phState.level = 1 + Math.floor(phState.score / 120);
+  if (phState.shieldTime > 0) phState.shieldTime = Math.max(0, phState.shieldTime - dt);
+  if (phState.invulnTime > 0) phState.invulnTime = Math.max(0, phState.invulnTime - dt);
+
+  // Move player smoothly toward touch/mouse target
+  const p = phState.player;
+  const dx = p.tx - p.x, dy = p.ty - p.y;
+  const dist = Math.hypot(dx, dy);
+  const maxSpd = Math.max(2.6, 4.3 - (p.r - 18) * 0.045) * (phState.shieldTime > 0 ? 1.2 : 1);
+  if (dist > 3) {
+    const step = Math.min(dist * 0.16, maxSpd) * (dt * 60);
+    p.x = Math.max(p.r, Math.min(360 - p.r, p.x + (dx / dist) * step));
+    p.y = Math.max(p.r, Math.min(310 - p.r, p.y + (dy / dist) * step));
+  }
+
+  // Background bubbles
+  phState.bubbles.forEach(b => {
+    b.y += b.vy * (dt * 60);
+    b.x += Math.sin(phState.time * 1.4 + b.phase) * 0.25;
+    if (b.y < -12) { b.y = 322; b.x = Math.random() * 360; }
+  });
+
+  // Maintain population counts
+  if (phState.atps.length < 9 && Math.random() < 0.08) spawnPhagoATP();
+  if (phState.bacteria.length < 5 + Math.min(4, phState.level) && Math.random() < 0.05) spawnPhagoBact();
+  const targetViruses = Math.min(7, 3 + Math.floor(phState.level * 0.9));
+  if (phState.viruses.length < targetViruses && Math.random() < 0.03) spawnPhagoVirus(false);
+  if (phState.level >= 2 && phState.toxins.length < Math.min(3, phState.level - 1) && Math.random() < 0.012) spawnPhagoToxin();
+  if (phState.shields.length < 1 && phState.shieldTime <= 0 && Math.random() < 0.0055) spawnPhagoShield();
+
+  // Eat ATP
+  for (let i = phState.atps.length - 1; i >= 0; i--) {
+    const a = phState.atps[i];
+    a.pulse += dt * 4;
+    if (Math.hypot(a.x - p.x, a.y - p.y) < p.r + a.r) {
+      phState.atps.splice(i, 1);
+      phState.score += 5;
+      p.r = Math.min(35, p.r + 0.35);
+      addPhagoBurst(a.x, a.y, "#f59e0b", 6, "+5 ⚡");
+    }
+  }
+
+  // Bacteria movement & eating
+  for (let i = phState.bacteria.length - 1; i >= 0; i--) {
+    const b = phState.bacteria[i];
+    b.wiggle += dt * 7;
+    b.x += b.vx * (dt * 60); b.y += b.vy * (dt * 60);
+    if (b.x < 10 || b.x > 350) b.vx *= -1;
+    if (b.y < 10 || b.y > 300) b.vy *= -1;
+    if (Math.hypot(b.x - p.x, b.y - p.y) < p.r + b.r - 2) {
+      phState.bacteria.splice(i, 1);
+      phState.score += 15;
+      p.r = Math.min(35, p.r + 0.75);
+      addPhagoBurst(b.x, b.y, b.col, 10, "+15");
+    }
+  }
+
+  // Antibody shield pickups
+  for (let i = phState.shields.length - 1; i >= 0; i--) {
+    const s = phState.shields[i];
+    s.pulse += dt * 5;
+    s.life -= dt;
+    if (s.life <= 0) { phState.shields.splice(i, 1); continue; }
+    if (Math.hypot(s.x - p.x, s.y - p.y) < p.r + s.r) {
+      phState.shields.splice(i, 1);
+      phState.shieldTime = 7.0;
+      addPhagoBurst(s.x, s.y, "#0284c7", 16, "🛡️ 7s!");
+    }
+  }
+
+  // Toxins
+  for (let i = phState.toxins.length - 1; i >= 0; i--) {
+    const tx = phState.toxins[i];
+    tx.life -= dt;
+    tx.x += tx.vx * (dt * 60); tx.y += tx.vy * (dt * 60);
+    if (tx.x < 14 || tx.x > 346) tx.vx *= -1;
+    if (tx.y < 14 || tx.y > 296) tx.vy *= -1;
+    if (tx.life <= 0) { phState.toxins.splice(i, 1); continue; }
+    if (Math.hypot(tx.x - p.x, tx.y - p.y) < p.r + tx.r - 3) {
+      phState.toxins.splice(i, 1);
+      if (phState.shieldTime > 0) {
+        phState.score += 25;
+        addPhagoBurst(tx.x, tx.y, "#a855f7", 12, "+25 🛡️");
+      } else if (phState.invulnTime <= 0) {
+        phState.lives--;
+        p.r = Math.max(16, p.r - 3);
+        phState.invulnTime = 1.6;
+        addPhagoBurst(p.x, p.y, "#9333ea", 16, "-1 ❤️");
+        if (phState.lives <= 0) phState.running = false;
+      }
+    }
+  }
+
+  // Super-Viruses (active pursuit when big & close, flee when player has shield!)
+  for (let i = phState.viruses.length - 1; i >= 0; i--) {
+    const v = phState.viruses[i];
+    v.rot += dt * 1.4;
+    const dToP = Math.hypot(p.x - v.x, p.y - v.y);
+    const edible = phState.shieldTime > 0 || v.r < p.r - 2;
+    if (dToP < 120 && dToP > 1) {
+      const steer = edible ? -0.045 : (0.032 + phState.level * 0.005);
+      v.vx += ((p.x - v.x) / dToP) * steer;
+      v.vy += ((p.y - v.y) / dToP) * steer;
+      const spd = Math.hypot(v.vx, v.vy);
+      const cap = 1.25 + phState.level * 0.16;
+      if (spd > cap) { v.vx = (v.vx / spd) * cap; v.vy = (v.vy / spd) * cap; }
+    }
+    v.x += v.vx * (dt * 60); v.y += v.vy * (dt * 60);
+    if (v.x < v.r || v.x > 360 - v.r) { v.vx *= -1; v.x = Math.max(v.r, Math.min(360 - v.r, v.x)); }
+    if (v.y < v.r || v.y > 310 - v.r) { v.vy *= -1; v.y = Math.max(v.r, Math.min(310 - v.r, v.y)); }
+
+    if (dToP < p.r + v.r - 4) {
+      if (edible) {
+        phState.viruses.splice(i, 1);
+        const pts = phState.shieldTime > 0 ? 50 : 35;
+        phState.score += pts;
+        p.r = Math.min(35, p.r + 1.1);
+        addPhagoBurst(v.x, v.y, "#f43f5e", 18, `+${pts} 💥`);
+      } else if (phState.invulnTime <= 0) {
+        phState.lives--;
+        phState.invulnTime = 1.7;
+        // Knock virus away
+        v.vx = -((p.x - v.x) / (dToP || 1)) * 2.5;
+        v.vy = -((p.y - v.y) / (dToP || 1)) * 2.5;
+        addPhagoBurst(p.x, p.y, "#ef4444", 18, "-1 ❤️");
+        if (phState.lives <= 0) phState.running = false;
+      }
+    }
+  }
+
+  // Particles & floating text
+  phState.particles = phState.particles.filter(pt => {
+    pt.x += pt.vx; pt.y += pt.vy; pt.vx *= 0.94; pt.vy *= 0.94; pt.life -= dt * 1.8;
+    return pt.life > 0;
+  });
+  phState.floats = phState.floats.filter(fl => {
+    fl.y -= dt * 28; fl.life -= dt * 1.4;
+    return fl.life > 0;
+  });
+
+  if (phState.score > phState.best) {
+    phState.best = phState.score;
+    try { localStorage.setItem("biocalc_phago_best", String(phState.best)); } catch(e) {}
+  }
+}
+
+function drawPhagoFrame() {
+  const info = setupHiDpiCanvas("phagoCanvas", 360, 310);
+  if (!info) return;
+  const { ctx, w, h } = info;
+
+  // Bright aquatic microscopic background
+  const bg = ctx.createRadialGradient(180, 155, 20, 180, 155, 240);
+  bg.addColorStop(0, "#f0fdfa");
+  bg.addColorStop(0.55, "#e0f7fa");
+  bg.addColorStop(1, "#bae6fd");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle microscope field rings
+  ctx.strokeStyle = "rgba(14, 165, 233, 0.10)";
+  ctx.lineWidth = 1;
+  for (let rad = 55; rad <= 165; rad += 55) {
+    ctx.beginPath(); ctx.arc(180, 155, rad, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Drifting bubbles
+  phState.bubbles.forEach(b => {
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.48)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56,189,248,0.32)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // ATP energy orbs
+  phState.atps.forEach(a => {
+    const r = a.r + Math.sin(a.pulse) * 1.1;
+    const g = ctx.createRadialGradient(a.x - 1.5, a.y - 1.5, 1, a.x, a.y, r + 4);
+    g.addColorStop(0, "#fef08a");
+    g.addColorStop(0.55, "#f59e0b");
+    g.addColorStop(1, "rgba(245,158,11,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(a.x, a.y, r + 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fffbeb";
+    ctx.beginPath(); ctx.arc(a.x - 1.5, a.y - 1.5, 1.8, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Bacteria (wiggling bright rods)
+  phState.bacteria.forEach(b => {
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(Math.atan2(b.vy, b.vx));
+    // Wiggling flagellum
+    ctx.strokeStyle = b.col;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-b.r, 0);
+    ctx.quadraticCurveTo(-b.r - 5, Math.sin(b.wiggle) * 4, -b.r - 10, 0);
+    ctx.stroke();
+    // Capsule body
+    ctx.fillStyle = b.col;
+    ctx.beginPath();
+    ctx.roundRect(-b.r, -b.r * 0.58, b.r * 2, b.r * 1.16, b.r * 0.58);
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.5)";
+    ctx.beginPath(); ctx.ellipse(0, -b.r * 0.2, b.r * 0.55, b.r * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  });
+
+  // Antibody Shield pickups
+  phState.shields.forEach(s => {
+    const r = s.r + Math.sin(s.pulse) * 1.6;
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    const sg = ctx.createRadialGradient(0, 0, 2, 0, 0, r + 5);
+    sg.addColorStop(0, "#ffffff");
+    sg.addColorStop(0.6, "#38bdf8");
+    sg.addColorStop(1, "rgba(14,165,233,0)");
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(0, 0, r + 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#0369a1"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(0, 5); ctx.lineTo(0, 0); ctx.lineTo(-4.5, -5); ctx.moveTo(0, 0); ctx.lineTo(4.5, -5); ctx.stroke();
+    ctx.restore();
+  });
+
+  // Toxins (purple bubbling bio-hazard clouds)
+  phState.toxins.forEach(tx => {
+    ctx.save();
+    ctx.translate(tx.x, tx.y);
+    const tg = ctx.createRadialGradient(0, 0, 2, 0, 0, tx.r + 3);
+    tg.addColorStop(0, "#e879f9");
+    tg.addColorStop(0.7, "#9333ea");
+    tg.addColorStop(1, "rgba(147,51,234,0.1)");
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * Math.PI * 2 + phState.time * 2;
+      const rad = tx.r + (k % 2 === 0 ? 3 : -2);
+      if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "900 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("☠", 0, 3.5);
+    ctx.restore();
+  });
+
+  // Super-Viruses (spiky corona cells)
+  const p = phState.player;
+  phState.viruses.forEach(v => {
+    const edible = phState.shieldTime > 0 || v.r < p.r - 2;
+    ctx.save();
+    ctx.translate(v.x, v.y);
+    ctx.rotate(v.rot);
+    // Spikes
+    ctx.strokeStyle = edible ? "#f97316" : v.hue;
+    ctx.lineWidth = 2.5;
+    for (let k = 0; k < v.spikes; k++) {
+      const a = (k / v.spikes) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (v.r - 2), Math.sin(a) * (v.r - 2));
+      ctx.lineTo(Math.cos(a) * (v.r + 5.5), Math.sin(a) * (v.r + 5.5));
+      ctx.stroke();
+      ctx.fillStyle = edible ? "#fb923c" : "#fb7185";
+      ctx.beginPath(); ctx.arc(Math.cos(a) * (v.r + 6), Math.sin(a) * (v.r + 6), 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+    const vg = ctx.createRadialGradient(-v.r * 0.3, -v.r * 0.3, 2, 0, 0, v.r);
+    vg.addColorStop(0, edible ? "#fed7aa" : "#fda4af");
+    vg.addColorStop(0.7, edible ? "#f97316" : v.hue);
+    vg.addColorStop(1, edible ? "#c2410c" : "#9f1239");
+    ctx.fillStyle = vg;
+    ctx.beginPath(); ctx.arc(0, 0, v.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 1.6; ctx.stroke();
+    // Capsid core
+    ctx.fillStyle = "rgba(255,255,255,0.32)";
+    ctx.beginPath(); ctx.arc(-v.r * 0.28, -v.r * 0.25, v.r * 0.28, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  });
+
+  // Target touch guide reticle
+  if (phState.running && !phState.paused && phState.pointerActive) {
+    ctx.strokeStyle = "rgba(5, 150, 105, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.arc(p.tx, p.ty, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Player Phagocyte (organic undulating translucent membrane + lobed nucleus)
+  const blink = phState.invulnTime > 0 && Math.floor(phState.time * 14) % 2 === 0;
+  if (!blink) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+
+    // Antibody shield golden-cyan aura
+    if (phState.shieldTime > 0) {
+      ctx.strokeStyle = "#0ea5e9";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, p.r + 8, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+      ctx.fill();
+      for (let k = 0; k < 4; k++) {
+        const a = phState.time * 3 + (k * Math.PI) / 2;
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath(); ctx.arc(Math.cos(a) * (p.r + 8), Math.sin(a) * (p.r + 8), 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Undulating pseudopod outer membrane
+    ctx.beginPath();
+    const pts = 28;
+    for (let i = 0; i <= pts; i++) {
+      const a = (i / pts) * Math.PI * 2;
+      const wobble = Math.sin(a * 5 + phState.time * 4.5) * 1.9 + Math.cos(a * 3 - phState.time * 3) * 1.4;
+      const rad = p.r + wobble;
+      const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    const pg = ctx.createRadialGradient(-p.r * 0.25, -p.r * 0.25, 2, 0, 0, p.r + 3);
+    pg.addColorStop(0, "#ffffff");
+    pg.addColorStop(0.35, "#6ee7b7");
+    pg.addColorStop(0.85, "#10b981");
+    pg.addColorStop(1, "#047857");
+    ctx.fillStyle = pg;
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    // Multi-lobed macrophage nucleus inside
+    ctx.fillStyle = "rgba(79, 70, 229, 0.72)";
+    ctx.beginPath(); ctx.arc(-p.r * 0.18, p.r * 0.08, p.r * 0.34, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.r * 0.2, -p.r * 0.08, p.r * 0.28, 0, Math.PI * 2); ctx.fill();
+    // Gloss specular highlight
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    ctx.beginPath(); ctx.ellipse(-p.r * 0.3, -p.r * 0.35, p.r * 0.26, p.r * 0.14, -0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // Particles & floating score text
+  phState.particles.forEach(pt => {
+    ctx.globalAlpha = Math.max(0, pt.life);
+    ctx.fillStyle = pt.col;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  phState.floats.forEach(fl => {
+    ctx.globalAlpha = Math.max(0, fl.life);
+    ctx.font = "900 12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = fl.col;
+    ctx.fillText(fl.txt, fl.x, fl.y);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function bindPhagoEvents() {
+  const c = document.getElementById("phagoCanvas");
+  if (!c || c._phBound) return;
+  c._phBound = true;
+  const setTarget = (clientX, clientY) => {
+    const r = c.getBoundingClientRect();
+    phState.player.tx = Math.max(12, Math.min(348, ((clientX - r.left) / r.width) * 360));
+    phState.player.ty = Math.max(12, Math.min(298, ((clientY - r.top) / r.height) * 310));
+    phState.pointerActive = true;
+  };
+  c.addEventListener("pointerdown", e => { e.preventDefault(); setTarget(e.clientX, e.clientY); });
+  c.addEventListener("pointermove", e => { if (e.buttons > 0 || e.pointerType === "touch") { e.preventDefault(); setTarget(e.clientX, e.clientY); } });
+  c.addEventListener("pointerup", () => { phState.pointerActive = false; });
+}
+
+/* ==================== GAME 7: BIO-BLOKLAR (BLOCK BLAST 3D 8x8 CANVAS) ==================== */
+const BLK_PALETTE = [
+  { top: "#34d399", mid: "#10b981", bot: "#047857", icon: "cell" }, // Emerald Cell
+  { top: "#38bdf8", mid: "#0ea5e9", bot: "#0369a1", icon: "dna"  }, // Sky DNA
+  { top: "#fb7185", mid: "#f43f5e", bot: "#be123c", icon: "rbc"  }, // Coral Erythrocyte
+  { top: "#fbbf24", mid: "#f59e0b", bot: "#b45309", icon: "atp"  }, // Amber ATP
+  { top: "#a78bfa", mid: "#8b5cf6", bot: "#6d28d9", icon: "neu"  }, // Violet Neuron
+  { top: "#f472b6", mid: "#ec4899", bot: "#be185d", icon: "mito" }  // Magenta Mito
 ];
 
-let immState = {
-  hp: 10, atp: 130, wave: 1, maxWaves: 5, kills: 0,
-  selectedTool: "macro",
-  towers: [null, null, null, null, null], // { type, cd }
-  enemies: [], // { id, kind, x, y, hp, maxHp, speed }
-  shots: [],   // { x1, y1, x2, y2, col, ttl }
-  waveActive: false,
-  spawnQueue: [],
-  tick: 0,
-  nextEid: 1
+const BLK_SHAPES = [
+  [[1]],
+  [[1,1]], [[1],[1]],
+  [[1,1,1]], [[1],[1],[1]],
+  [[1,1,1,1]], [[1],[1],[1],[1]],
+  [[1,1],[1,1]],
+  [[1,1,1],[1,1,1],[1,1,1]],
+  [[1,0],[1,0],[1,1]], [[0,1],[0,1],[1,1]],
+  [[1,1],[1,0],[1,0]], [[1,1],[0,1],[0,1]],
+  [[1,1,1],[0,1,0]], [[0,1,0],[1,1,1]],
+  [[1,1,0],[0,1,1]], [[0,1,1],[1,1,0]],
+  [[1,1,1],[1,1,1]], [[1,1],[1,1],[1,1]],
+  [[1,1],[1,0]], [[1,1],[0,1]]
+];
+
+const BLK_GRID_X = 28, BLK_GRID_Y = 14, BLK_CELL = 38;
+const BLK_TRAY_Y = 336, BLK_SLOT_CENTERS = [66, 180, 294];
+
+let blkState = {
+  grid: [],
+  tray: [null, null, null],
+  score: 0,
+  best: 0,
+  combo: 0,
+  lines: 0,
+  gameOver: false,
+  drag: null, // { slotIdx, x, y, offsetY, hoverR, hoverC, valid, moved }
+  selectedSlot: null,
+  particles: [],
+  floats: [],
+  flashCells: []
 };
 
-function resetImmuneGame() {
-  immState = {
-    hp: 10, atp: 130, wave: 1, maxWaves: 5, kills: 0,
-    selectedTool: "macro",
-    towers: [null, null, null, null, null],
-    enemies: [], shots: [], waveActive: false, spawnQueue: [], tick: 0, nextEid: 1
-  };
-  document.getElementById("immOverlay").classList.add("hidden");
-  renderImmuneUI();
+function initBlocksGame() {
+  try { blkState.best = parseInt(localStorage.getItem("biocalc_blocks_best") || "0"); } catch(e) {}
+  blkState.grid = Array.from({ length: 8 }, () => Array(8).fill(-1));
+  blkState.score = 0;
+  blkState.combo = 0;
+  blkState.lines = 0;
+  blkState.gameOver = false;
+  blkState.drag = null;
+  blkState.selectedSlot = null;
+  blkState.particles = [];
+  blkState.floats = [];
+  blkState.flashCells = [];
+  dealBlocksTray();
+  document.getElementById("blkOverlay").classList.add("hidden");
+  updateBlocksHUD();
+  drawBlocksScene();
 }
 
-function selectImmTool(tKey) {
-  immState.selectedTool = tKey;
-  renderImmuneUI();
+function dealBlocksTray() {
+  for (let i = 0; i < 3; i++) {
+    const shape = BLK_SHAPES[Math.floor(Math.random() * BLK_SHAPES.length)];
+    const colIdx = Math.floor(Math.random() * BLK_PALETTE.length);
+    blkState.tray[i] = { shape, colIdx };
+  }
+  checkBlocksGameOver();
 }
 
-function clickImmSlot(idx) {
-  if (immState.hp <= 0) return;
-  const existing = immState.towers[idx];
-  const tool = IMM_TOWERS[immState.selectedTool];
-  if (existing) {
-    // Refund 50% ATP and clear slot
-    immState.atp += Math.round(IMM_TOWERS[existing.type].cost * 0.5);
-    immState.towers[idx] = null;
-  } else if (immState.atp >= tool.cost) {
-    immState.atp -= tool.cost;
-    immState.towers[idx] = { type: immState.selectedTool, cd: 0 };
-  }
-  renderImmuneUI();
-}
-
-function startImmuneWave() {
-  if (immState.waveActive || immState.hp <= 0) return;
-  const w = immState.wave;
-  const q = [];
-  const total = 5 + w * 2;
-  for (let i = 0; i < total; i++) {
-    let kind = "bact";
-    if (w === 1) kind = i % 3 === 2 ? "virus" : "bact";
-    else if (w === 2) kind = i % 2 === 0 ? "virus" : "bact";
-    else kind = ["bact", "virus", "inf"][i % 3];
-    q.push(kind);
-  }
-  immState.spawnQueue = q;
-  immState.waveActive = true;
-  immState.tick = 0;
-  renderImmuneUI();
-}
-
-function renderImmuneUI() {
-  const L = currentLang;
-  const wLbl = L === "ru" ? "Волна " : (L === "en" ? "Wave " : "To‘lqin ");
-  const wb = document.getElementById("immWaveBadge");
-  if (wb) wb.textContent = `${wLbl}${immState.wave}/${immState.maxWaves}`;
-  const hpEl = document.getElementById("immHpVal"); if (hpEl) hpEl.textContent = "❤️ " + immState.hp;
-  const atpEl = document.getElementById("immAtpVal"); if (atpEl) atpEl.textContent = "⚡ " + immState.atp;
-  const kEl = document.getElementById("immKillVal"); if (kEl) kEl.textContent = immState.kills;
-  const wnEl = document.getElementById("immWaveNum"); if (wnEl) wnEl.textContent = `${immState.wave}/${immState.maxWaves}`;
-
-  const bar = document.getElementById("immTowerBar");
-  if (bar) {
-    bar.innerHTML = Object.entries(IMM_TOWERS).map(([k, tw]) => {
-      const sel = immState.selectedTool === k ? "selected" : "";
-      const txt = tw[L] || tw.uz;
-      return `<button class="imm-tbtn ${sel}" onclick="selectImmTool('${k}')">
-        <span style="color:${tw.color};font-size:12px;">● ${txt[0]} (${tw.cost}⚡)</span>
-        <span style="font-size:9px;color:#64748b;">${txt[1]}</span>
-      </button>`;
-    }).join("");
-  }
-
-  const tip = document.getElementById("immTipBar");
-  if (tip) {
-    tip.innerHTML = L === "ru"
-      ? "🟢 Бактерия → Фагоцит | 🟣 Вирус → Антитела (B) | 🟠 Зараж. клетка → T-киллер. Нажмите на кружок `+` в сосуде!"
-      : (L === "en"
-        ? "🟢 Bacteria → Phagocyte | 🟣 Virus → Antibody (B) | 🟠 Infected cell → T-Killer. Tap any `+` pad to deploy!"
-        : "🟢 Bakteriya → Fagotsit | 🟣 Virus → Antitana (B) | 🟠 Zararlangan → T-killer. Joylash uchun `+` nuqtani bosing!");
-  }
-
-  const svg = document.getElementById("immSvg");
-  if (svg) {
-    let slotsSvg = IMM_SLOTS.map((s, idx) => {
-      const tw = immState.towers[idx];
-      if (!tw) {
-        return `<g style="cursor:pointer;" onclick="clickImmSlot(${idx})">
-          <circle cx="${s.x}" cy="${s.y}" r="16" fill="#ffffff" stroke="#fb7185" stroke-width="2" stroke-dasharray="4,2"/>
-          <text x="${s.x}" y="${s.y + 5}" text-anchor="middle" font-size="16" font-weight="900" fill="#e11d48">+</text>
-        </g>`;
-      }
-      const meta = IMM_TOWERS[tw.type];
-      const icon = tw.type === "macro" ? "M" : (tw.type === "bcell" ? "Y" : "T");
-      return `<g style="cursor:pointer;" onclick="clickImmSlot(${idx})">
-        <circle cx="${s.x}" cy="${s.y}" r="17" fill="${meta.soft}" stroke="${meta.color}" stroke-width="2.6"/>
-        <circle cx="${s.x}" cy="${s.y}" r="8" fill="${meta.color}"/>
-        <text x="${s.x}" y="${s.y + 3.5}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${icon}</text>
-      </g>`;
-    }).join("");
-
-    let shotsSvg = immState.shots.map(sh =>
-      `<line x1="${sh.x1}" y1="${sh.y1}" x2="${sh.x2}" y2="${sh.y2}" stroke="${sh.col}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>`
-    ).join("");
-
-    let enemiesSvg = immState.enemies.map(e => {
-      const pct = Math.max(0, e.hp / e.maxHp);
-      let body = "";
-      if (e.kind === "bact") {
-        body = `<rect x="${e.x-11}" y="${e.y-7}" width="22" height="14" rx="7" fill="#16a34a" stroke="#fff" stroke-width="1.8"/>`;
-      } else if (e.kind === "virus") {
-        body = `<circle cx="${e.x}" cy="${e.y}" r="9" fill="#9333ea" stroke="#fff" stroke-width="1.8"/><circle cx="${e.x-10}" cy="${e.y}" r="2.2" fill="#9333ea"/><circle cx="${e.x+10}" cy="${e.y}" r="2.2" fill="#9333ea"/><circle cx="${e.x}" cy="${e.y-10}" r="2.2" fill="#9333ea"/><circle cx="${e.x}" cy="${e.y+10}" r="2.2" fill="#9333ea"/>`;
-      } else {
-        body = `<polygon points="${e.x},${e.y-11} ${e.x+11},${e.y} ${e.x},${e.y+11} ${e.x-11},${e.y}" fill="#ea580c" stroke="#fff" stroke-width="1.8"/>`;
-      }
-      return `${body}
-        <rect x="${e.x-11}" y="${e.y-16}" width="22" height="3.5" rx="1.5" fill="#e2e8f0"/>
-        <rect x="${e.x-11}" y="${e.y-16}" width="${22*pct}" height="3.5" rx="1.5" fill="#10b981"/>`;
-    }).join("");
-
-    svg.innerHTML = `
-      <!-- Bright pastel vessel plasma background -->
-      <rect x="0" y="0" width="360" height="195" fill="#fff5f5"/>
-      <!-- Blood vessel lumen channel -->
-      <rect x="0" y="68" width="360" height="58" fill="#ffe4e6" stroke="#fda4af" stroke-width="2.5"/>
-      <line x1="15" y1="97" x2="310" y2="97" stroke="#fecdd3" stroke-width="2" stroke-dasharray="10,8"/>
-      <!-- Right Healthy Tissue / Heart Shield -->
-      <rect x="322" y="64" width="34" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
-      <text x="339" y="102" text-anchor="middle" font-size="16">❤️</text>
-      ${slotsSvg}
-      ${shotsSvg}
-      ${enemiesSvg}
-    `;
-  }
-
-  const ov = document.getElementById("immOverlay");
-  if (ov) {
-    if (immState.hp <= 0) {
-      const title = L === "ru" ? "🦠 Инфекция прорвалась!" : (L === "en" ? "🦠 Infection Breached!" : "🦠 Infeksiya o‘tib ketdi!");
-      ov.innerHTML = `<div style="font-size:18px;font-weight:900;color:#be123c;margin-bottom:8px;">${title}</div><button class="btn btn-primary" onclick="resetImmuneGame()">${t("cs_restart")}</button>`;
-      ov.classList.remove("hidden");
-    } else if (immState.wave > immState.maxWaves) {
-      const title = L === "ru" ? "🛡️ Иммунитет победил!" : (L === "en" ? "🛡️ Immunity Triumphed!" : "🛡️ Immunitet g‘alaba qozondi!");
-      ov.innerHTML = `<div style="font-size:18px;font-weight:900;color:#047857;margin-bottom:8px;">${title}</div><button class="btn btn-primary" onclick="resetImmuneGame()">${t("g2048_new")}</button>`;
-      ov.classList.remove("hidden");
-    } else {
-      ov.classList.add("hidden");
+function canPlaceBlock(shape, r, c) {
+  for (let dr = 0; dr < shape.length; dr++) {
+    for (let dc = 0; dc < shape[0].length; dc++) {
+      if (!shape[dr][dc]) continue;
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr >= 8 || nc < 0 || nc >= 8 || blkState.grid[nr][nc] !== -1) return false;
     }
   }
+  return true;
 }
 
-setInterval(() => {
-  const visible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameMain === "games" && activeGameSub === "immune";
-  if (!visible || !immState.waveActive || immState.hp <= 0) return;
-
-  immState.tick++;
-  if (immState.spawnQueue.length > 0 && immState.tick % 22 === 1) {
-    const kind = immState.spawnQueue.shift();
-    const baseHp = 45 + immState.wave * 18;
-    const spd = kind === "virus" ? 1.85 : (kind === "inf" ? 1.35 : 1.5);
-    immState.enemies.push({ id: immState.nextEid++, kind, x: 10, y: 84 + Math.random() * 26, hp: baseHp, maxHp: baseHp, speed: spd });
-  }
-
-  // Move enemies
-  for (let i = immState.enemies.length - 1; i >= 0; i--) {
-    const e = immState.enemies[i];
-    e.x += e.speed;
-    if (e.x >= 324) {
-      immState.enemies.splice(i, 1);
-      immState.hp = Math.max(0, immState.hp - 1);
+function anyPlacementExists() {
+  for (let i = 0; i < 3; i++) {
+    const p = blkState.tray[i];
+    if (!p) continue;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        if (canPlaceBlock(p.shape, r, c)) return true;
+      }
     }
   }
+  return false;
+}
 
-  // Age shots
-  immState.shots = immState.shots.filter(sh => { sh.ttl--; return sh.ttl > 0; });
+function checkBlocksGameOver() {
+  if (blkState.tray.every(x => x === null)) return;
+  if (!anyPlacementExists()) {
+    blkState.gameOver = true;
+    const L = currentLang;
+    const ov = document.getElementById("blkOverlay");
+    const title = L === "ru" ? "🧩 Ходов больше нет!" : (L === "en" ? "🧩 No Moves Left!" : "🧩 Bo‘sh joy qolmadi!");
+    const bLbl = L === "ru" ? "Рекорд: " : (L === "en" ? "Best: " : "Rekord: ");
+    ov.innerHTML = `<div style="font-size:19px;font-weight:900;color:#0f766e;margin-bottom:5px;">${title}</div>
+      <div style="font-size:13.5px;color:#334155;margin-bottom:12px;">${t("m3_score")}: <strong>${blkState.score}</strong> | ${bLbl}<strong>${blkState.best}</strong></div>
+      <button class="btn btn-primary" onclick="initBlocksGame()">${t("g2048_new")}</button>`;
+    ov.classList.remove("hidden");
+  }
+}
 
-  // Towers shoot nearest enemy in range
-  immState.towers.forEach((tw, idx) => {
-    if (!tw) return;
-    if (tw.cd > 0) { tw.cd--; return; }
-    const pos = IMM_SLOTS[idx];
-    let target = null, bestDist = 115;
-    immState.enemies.forEach(e => {
-      const d = Math.hypot(e.x - pos.x, e.y - pos.y);
-      if (d < bestDist) { bestDist = d; target = e; }
+function placeBlockAt(slotIdx, r, c) {
+  const piece = blkState.tray[slotIdx];
+  if (!piece || !canPlaceBlock(piece.shape, r, c)) return false;
+
+  let placedCells = 0;
+  for (let dr = 0; dr < piece.shape.length; dr++) {
+    for (let dc = 0; dc < piece.shape[0].length; dc++) {
+      if (piece.shape[dr][dc]) {
+        blkState.grid[r + dr][c + dc] = piece.colIdx;
+        placedCells++;
+      }
+    }
+  }
+  blkState.tray[slotIdx] = null;
+  blkState.selectedSlot = null;
+  blkState.score += placedCells * 5;
+
+  // Check completed rows & columns simultaneously
+  const fullRows = [], fullCols = [];
+  for (let rr = 0; rr < 8; rr++) if (blkState.grid[rr].every(v => v !== -1)) fullRows.push(rr);
+  for (let cc = 0; cc < 8; cc++) {
+    let ok = true;
+    for (let rr = 0; rr < 8; rr++) if (blkState.grid[rr][cc] === -1) { ok = false; break; }
+    if (ok) fullCols.push(cc);
+  }
+
+  const clearedLines = fullRows.length + fullCols.length;
+  if (clearedLines > 0) {
+    blkState.combo++;
+    blkState.lines += clearedLines;
+    const bonus = clearedLines * clearedLines * 45 * blkState.combo;
+    blkState.score += bonus;
+    const clearedSet = new Set();
+    fullRows.forEach(rr => { for (let cc = 0; cc < 8; cc++) clearedSet.add(rr * 8 + cc); });
+    fullCols.forEach(cc => { for (let rr = 0; rr < 8; rr++) clearedSet.add(rr * 8 + cc); });
+    clearedSet.forEach(idx => {
+      const rr = Math.floor(idx / 8), cc = idx % 8;
+      const col = BLK_PALETTE[blkState.grid[rr][cc]] || BLK_PALETTE[0];
+      const cx = BLK_GRID_X + cc * BLK_CELL + BLK_CELL / 2;
+      const cy = BLK_GRID_Y + rr * BLK_CELL + BLK_CELL / 2;
+      for (let k = 0; k < 6; k++) {
+        const a = Math.random() * Math.PI * 2, s = 1.5 + Math.random() * 3.2;
+        blkState.particles.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 3 + Math.random() * 3, col: col.mid, life: 1 });
+      }
+      blkState.grid[rr][cc] = -1;
     });
-    if (target) {
-      const meta = IMM_TOWERS[tw.type];
-      const dmg = target.kind === meta.strong ? 26 : 10;
-      target.hp -= dmg;
-      tw.cd = 10;
-      immState.shots.push({ x1: pos.x, y1: pos.y, x2: target.x, y2: target.y, col: meta.color, ttl: 3 });
-      if (target.hp <= 0) {
-        immState.enemies = immState.enemies.filter(e => e.id !== target.id);
-        immState.kills++;
-        immState.atp += 15;
+    const cLabel = blkState.combo >= 2
+      ? `🔥 COMBO ×${blkState.combo}! +${bonus}`
+      : (clearedLines >= 2 ? `✨ ×${clearedLines} +${bonus}` : `+${bonus}`);
+    blkState.floats.push({ x: 180, y: 165, txt: cLabel, life: 1.2 });
+  } else {
+    blkState.combo = 0;
+  }
+
+  if (blkState.score > blkState.best) {
+    blkState.best = blkState.score;
+    try { localStorage.setItem("biocalc_blocks_best", String(blkState.best)); } catch(e) {}
+  }
+  if (blkState.tray.every(x => x === null)) dealBlocksTray();
+  else checkBlocksGameOver();
+  updateBlocksHUD();
+  drawBlocksScene();
+  return true;
+}
+
+function updateBlocksHUD() {
+  const L = currentLang;
+  const bLbl = L === "ru" ? "Рекорд: " : (L === "en" ? "Best: " : "Rekord: ");
+  const bb = document.getElementById("blkBestBadge"); if (bb) bb.textContent = bLbl + blkState.best;
+  const sv = document.getElementById("blkScoreVal"); if (sv) sv.textContent = blkState.score;
+  const cv = document.getElementById("blkComboVal"); if (cv) cv.textContent = "×" + Math.max(1, blkState.combo);
+  const lv = document.getElementById("blkLinesVal"); if (lv) lv.textContent = blkState.lines;
+}
+
+function drawGlossyBioCube(ctx, x, y, size, palIdx, alpha) {
+  const pal = BLK_PALETTE[palIdx] || BLK_PALETTE[0];
+  ctx.save();
+  ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+  const pad = 1.5;
+  const rx = x + pad, ry = y + pad, rw = size - pad * 2, rad = Math.max(4, size * 0.22);
+
+  // Drop shadow & 3D bottom lip
+  ctx.fillStyle = pal.bot;
+  ctx.beginPath(); ctx.roundRect(rx, ry + 2, rw, rw, rad); ctx.fill();
+
+  // Main glossy gradient face
+  const g = ctx.createLinearGradient(rx, ry, rx, ry + rw);
+  g.addColorStop(0, pal.top);
+  g.addColorStop(0.55, pal.mid);
+  g.addColorStop(1, pal.bot);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.roundRect(rx, ry, rw, rw - 1.5, rad); ctx.fill();
+
+  // Specular highlight bar
+  ctx.fillStyle = "rgba(255,255,255,0.42)";
+  ctx.beginPath(); ctx.roundRect(rx + 3, ry + 2.5, rw - 6, rw * 0.28, rad * 0.5); ctx.fill();
+
+  // Subtle biological organelle emblem inside
+  ctx.fillStyle = "rgba(255,255,255,0.38)";
+  ctx.beginPath(); ctx.arc(rx + rw * 0.5, ry + rw * 0.55, rw * 0.16, 0, Math.PI * 2); ctx.fill();
+
+  // Crisp inner rim
+  ctx.strokeStyle = "rgba(255,255,255,0.55)";
+  ctx.lineWidth = 1.1;
+  ctx.beginPath(); ctx.roundRect(rx + 0.5, ry + 0.5, rw - 1, rw - 2.5, rad); ctx.stroke();
+  ctx.restore();
+}
+
+function drawBlocksScene() {
+  const info = setupHiDpiCanvas("blocksCanvas", 360, 456);
+  if (!info) return;
+  const { ctx, w, h } = info;
+
+  // Bright turquoise-white studio backdrop
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, "#f0fdfa");
+  bg.addColorStop(1, "#e0f2fe");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // 8x8 Board frame
+  ctx.fillStyle = "#ccfbf1";
+  ctx.strokeStyle = "#5eead4";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(BLK_GRID_X - 6, BLK_GRID_Y - 6, BLK_CELL * 8 + 12, BLK_CELL * 8 + 12, 16); ctx.fill(); ctx.stroke();
+
+  // Determine preview rows/cols that would clear while dragging
+  let clearPreviewRows = new Set(), clearPreviewCols = new Set();
+  if (blkState.drag && blkState.drag.valid) {
+    const p = blkState.tray[blkState.drag.slotIdx];
+    const tmp = blkState.grid.map(row => row.slice());
+    for (let dr = 0; dr < p.shape.length; dr++)
+      for (let dc = 0; dc < p.shape[0].length; dc++)
+        if (p.shape[dr][dc]) tmp[blkState.drag.hoverR + dr][blkState.drag.hoverC + dc] = p.colIdx;
+    for (let rr = 0; rr < 8; rr++) if (tmp[rr].every(v => v !== -1)) clearPreviewRows.add(rr);
+    for (let cc = 0; cc < 8; cc++) {
+      let ok = true;
+      for (let rr = 0; rr < 8; rr++) if (tmp[rr][cc] === -1) { ok = false; break; }
+      if (ok) clearPreviewCols.add(cc);
+    }
+  }
+
+  // Draw 8x8 cells
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const cx = BLK_GRID_X + c * BLK_CELL, cy = BLK_GRID_Y + r * BLK_CELL;
+      const inClear = clearPreviewRows.has(r) || clearPreviewCols.has(c);
+      ctx.fillStyle = inClear ? "#fef08a" : ((r + c) % 2 === 0 ? "#ffffff" : "#f0f9ff");
+      ctx.strokeStyle = inClear ? "#f59e0b" : "#cbd5e1";
+      ctx.lineWidth = inClear ? 1.8 : 1;
+      ctx.beginPath(); ctx.roundRect(cx + 1.5, cy + 1.5, BLK_CELL - 3, BLK_CELL - 3, 7); ctx.fill(); ctx.stroke();
+      if (blkState.grid[r][c] !== -1) {
+        drawGlossyBioCube(ctx, cx, cy, BLK_CELL, blkState.grid[r][c], 1);
+      }
+    }
+  }
+
+  // Draw valid ghost shadow on board
+  if (blkState.drag && blkState.drag.valid) {
+    const p = blkState.tray[blkState.drag.slotIdx];
+    for (let dr = 0; dr < p.shape.length; dr++) {
+      for (let dc = 0; dc < p.shape[0].length; dc++) {
+        if (p.shape[dr][dc]) {
+          drawGlossyBioCube(ctx, BLK_GRID_X + (blkState.drag.hoverC + dc) * BLK_CELL, BLK_GRID_Y + (blkState.drag.hoverR + dr) * BLK_CELL, BLK_CELL, p.colIdx, 0.42);
+        }
+      }
+    }
+  }
+
+  // Bottom 3-piece dock
+  for (let i = 0; i < 3; i++) {
+    const sx = BLK_SLOT_CENTERS[i] - 54;
+    const isSel = blkState.selectedSlot === i;
+    ctx.fillStyle = isSel ? "#ecfdf5" : "#ffffff";
+    ctx.strokeStyle = isSel ? "#10b981" : "#bae6fd";
+    ctx.lineWidth = isSel ? 2.5 : 1.5;
+    ctx.beginPath(); ctx.roundRect(sx, BLK_TRAY_Y, 108, 108, 16); ctx.fill(); ctx.stroke();
+
+    const p = blkState.tray[i];
+    if (!p || (blkState.drag && blkState.drag.slotIdx === i)) continue;
+    const rows = p.shape.length, cols = p.shape[0].length;
+    const mini = Math.min(24, Math.floor(82 / Math.max(rows, cols)));
+    const ox = BLK_SLOT_CENTERS[i] - (cols * mini) / 2;
+    const oy = BLK_TRAY_Y + 54 - (rows * mini) / 2;
+    for (let dr = 0; dr < rows; dr++) {
+      for (let dc = 0; dc < cols; dc++) {
+        if (p.shape[dr][dc]) drawGlossyBioCube(ctx, ox + dc * mini, oy + dr * mini, mini, p.colIdx, 1);
+      }
+    }
+  }
+
+  // Floating dragged piece above finger
+  if (blkState.drag) {
+    const p = blkState.tray[blkState.drag.slotIdx];
+    if (p) {
+      const rows = p.shape.length, cols = p.shape[0].length;
+      const ox = blkState.drag.x - (cols * BLK_CELL) / 2;
+      const oy = (blkState.drag.y - blkState.drag.offsetY) - (rows * BLK_CELL) / 2;
+      for (let dr = 0; dr < rows; dr++) {
+        for (let dc = 0; dc < cols; dc++) {
+          if (p.shape[dr][dc]) drawGlossyBioCube(ctx, ox + dc * BLK_CELL, oy + dr * BLK_CELL, BLK_CELL, p.colIdx, 0.94);
+        }
+      }
+    }
+  }
+
+  // Burst particles & floating combo banner
+  blkState.particles.forEach(pt => {
+    ctx.globalAlpha = Math.max(0, pt.life);
+    ctx.fillStyle = pt.col;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  blkState.floats.forEach(fl => {
+    ctx.globalAlpha = Math.max(0, Math.min(1, fl.life));
+    ctx.font = "900 18px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ea580c";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 4;
+    ctx.strokeText(fl.txt, fl.x, fl.y);
+    ctx.fillText(fl.txt, fl.x, fl.y);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function bindBlocksEvents() {
+  const c = document.getElementById("blocksCanvas");
+  if (!c || c._blkBound) return;
+  c._blkBound = true;
+  const getPt = e => {
+    const r = c.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 360, y: ((e.clientY - r.top) / r.height) * 456 };
+  };
+  const computeHover = d => {
+    const p = blkState.tray[d.slotIdx];
+    if (!p) { d.valid = false; return; }
+    const rows = p.shape.length, cols = p.shape[0].length;
+    const topLeftX = d.x - (cols * BLK_CELL) / 2;
+    const topLeftY = (d.y - d.offsetY) - (rows * BLK_CELL) / 2;
+    const col = Math.round((topLeftX - BLK_GRID_X) / BLK_CELL);
+    const row = Math.round((topLeftY - BLK_GRID_Y) / BLK_CELL);
+    d.hoverR = row; d.hoverC = col;
+    d.valid = canPlaceBlock(p.shape, row, col);
+  };
+
+  c.addEventListener("pointerdown", e => {
+    if (blkState.gameOver) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    // Check if touching a tray slot
+    if (pt.y >= BLK_TRAY_Y - 12) {
+      let slot = -1;
+      for (let i = 0; i < 3; i++) if (Math.abs(pt.x - BLK_SLOT_CENTERS[i]) <= 56 && blkState.tray[i]) slot = i;
+      if (slot !== -1) {
+        if (c.setPointerCapture) try { c.setPointerCapture(e.pointerId); } catch(err) {}
+        blkState.drag = { slotIdx: slot, x: pt.x, y: pt.y, startX: pt.x, startY: pt.y, offsetY: e.pointerType === "touch" ? 56 : 16, hoverR: -1, hoverC: -1, valid: false, moved: false };
+        computeHover(blkState.drag);
+        drawBlocksScene();
+        return;
+      }
+    }
+    // Fallback tap-to-place if a slot was tapped/selected earlier
+    if (blkState.selectedSlot !== null && pt.x >= BLK_GRID_X && pt.x <= BLK_GRID_X + BLK_CELL * 8 && pt.y >= BLK_GRID_Y && pt.y <= BLK_GRID_Y + BLK_CELL * 8) {
+      const p = blkState.tray[blkState.selectedSlot];
+      if (p) {
+        const col = Math.floor((pt.x - BLK_GRID_X) / BLK_CELL) - Math.floor(p.shape[0].length / 2);
+        const row = Math.floor((pt.y - BLK_GRID_Y) / BLK_CELL) - Math.floor(p.shape.length / 2);
+        placeBlockAt(blkState.selectedSlot, Math.max(0, Math.min(8 - p.shape.length, row)), Math.max(0, Math.min(8 - p.shape[0].length, col)));
       }
     }
   });
 
-  if (immState.spawnQueue.length === 0 && immState.enemies.length === 0 && immState.hp > 0) {
-    immState.waveActive = false;
-    immState.wave++;
-    immState.atp += 35;
-  }
-  renderImmuneUI();
-}, 75);
+  c.addEventListener("pointermove", e => {
+    if (!blkState.drag) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    blkState.drag.x = pt.x; blkState.drag.y = pt.y;
+    if (Math.hypot(pt.x - blkState.drag.startX, pt.y - blkState.drag.startY) > 10) blkState.drag.moved = true;
+    computeHover(blkState.drag);
+    drawBlocksScene();
+  });
 
-/* ==================== GAME 7: EKOTIZIM BALANSI (OZIQ ZANJIRI SIMULYATORI) ==================== */
-let esState = {
-  biome: "forest", // "forest" or "lake"
-  year: 0,
-  P: 80, H: 36, C: 12,
-  history: [{ y: 0, P: 80, H: 36, C: 12 }],
-  status: "ready", // ready | running | won | collapsed
-  collapseReason: "",
-  autoTimer: null
+  const endDrag = () => {
+    if (!blkState.drag) return;
+    const d = blkState.drag;
+    blkState.drag = null;
+    if (d.valid) {
+      placeBlockAt(d.slotIdx, d.hoverR, d.hoverC);
+    } else if (!d.moved) {
+      blkState.selectedSlot = (blkState.selectedSlot === d.slotIdx) ? null : d.slotIdx;
+      drawBlocksScene();
+    } else {
+      drawBlocksScene();
+    }
+  };
+  c.addEventListener("pointerup", endDrag);
+  c.addEventListener("pointercancel", endDrag);
+}
+
+/* ==================== GAME 8: NEYRON RITMI (PIANO TILES / REFLEX ARC) ==================== */
+const NR_LANES = [
+  { x: 45,  col: "#10b981", glow: "#a7f3d0", name: "Na⁺" },
+  { x: 135, col: "#0ea5e9", glow: "#bae6fd", name: "K⁺"  },
+  { x: 225, col: "#8b5cf6", glow: "#ddd6fe", name: "Ca²⁺" },
+  { x: 315, col: "#f97316", glow: "#fed7aa", name: "ATF" }
+];
+const NR_TARGET_Y = 266;
+
+let nrState = {
+  running: false,
+  paused: false,
+  score: 0,
+  best: 0,
+  combo: 0,
+  lives: 5,
+  elapsed: 0,
+  tier: 1,
+  spawnTimer: 0,
+  notes: [], // { id, lane, y, hit }
+  bursts: [], // { x, y, col, r, life }
+  floats: [], // { x, y, txt, col, life }
+  laneGlow: [0, 0, 0, 0],
+  ecgPhase: 0,
+  nextId: 1,
+  lastTs: 0
 };
 
-function setEcoBiome(b) {
-  esState.biome = b;
-  document.getElementById("esBiomeForest").classList.toggle("active", b === "forest");
-  document.getElementById("esBiomeLake").classList.toggle("active", b === "lake");
-  resetEcoSim();
+function startNeuronGame() {
+  try { nrState.best = parseInt(localStorage.getItem("biocalc_neuron_best") || "0"); } catch(e) {}
+  setupHiDpiCanvas("neuronCanvas", 360, 315);
+  nrState.running = true;
+  nrState.paused = false;
+  nrState.score = 0;
+  nrState.combo = 0;
+  nrState.lives = 5;
+  nrState.elapsed = 0;
+  nrState.tier = 1;
+  nrState.spawnTimer = 0.25;
+  nrState.notes = [];
+  nrState.bursts = [];
+  nrState.floats = [];
+  nrState.laneGlow = [0, 0, 0, 0];
+  nrState.lastTs = performance.now();
+  renderNeuronHUD();
 }
 
-function resetEcoSim() {
-  if (esState.autoTimer) { clearInterval(esState.autoTimer); esState.autoTimer = null; }
-  esState.year = 0;
-  esState.P = 80; esState.H = 36; esState.C = 12;
-  esState.history = [{ y: 0, P: 80, H: 36, C: 12 }];
-  esState.status = "ready";
-  esState.collapseReason = "";
-  document.getElementById("esSlideP").value = 80;
-  document.getElementById("esSlideH").value = 36;
-  document.getElementById("esSlideC").value = 12;
-  renderEcoSim();
+function toggleNeuronPause() {
+  if (!nrState.running) return;
+  nrState.paused = !nrState.paused;
+  nrState.lastTs = performance.now();
+  renderNeuronHUD();
 }
 
-function onEcoSliderChange() {
-  esState.P = parseInt(document.getElementById("esSlideP").value);
-  esState.H = parseInt(document.getElementById("esSlideH").value);
-  esState.C = parseInt(document.getElementById("esSlideC").value);
-  if (esState.year === 0) {
-    esState.history = [{ y: 0, P: esState.P, H: esState.H, C: esState.C }];
-  } else {
-    esState.history[esState.history.length - 1] = { y: esState.year, P: esState.P, H: esState.H, C: esState.C };
-  }
-  renderEcoSim();
-}
-
-function stepEcoSimYear() {
-  if (esState.status === "won" || esState.status === "collapsed") return;
-  esState.status = "running";
-  let P = esState.P, H = esState.H, C = esState.C;
-
-  // Ecologically realistic discrete predator-prey-producer balance
-  const nextP = Math.round(Math.max(0, Math.min(140, P + 0.38 * P * (1 - P / 135) - 0.52 * H)));
-  const nextH = Math.round(Math.max(0, Math.min(100, H + 0.0068 * P * H - 0.024 * H * C - 0.12 * H)));
-  const nextC = Math.round(Math.max(0, Math.min(50,  C + 0.0095 * H * C - 0.28 * C)));
-
-  esState.year++;
-  esState.P = nextP; esState.H = nextH; esState.C = nextC;
-  esState.history.push({ y: esState.year, P: nextP, H: nextH, C: nextC });
-
-  document.getElementById("esSlideP").value = nextP;
-  document.getElementById("esSlideH").value = nextH;
-  document.getElementById("esSlideC").value = nextC;
-
-  if (nextP <= 1) { esState.status = "collapsed"; esState.collapseReason = "P"; }
-  else if (nextH <= 1) { esState.status = "collapsed"; esState.collapseReason = "H"; }
-  else if (nextC <= 0) { esState.status = "collapsed"; esState.collapseReason = "C"; }
-  else if (esState.year >= 10) { esState.status = "won"; }
-
-  if ((esState.status === "won" || esState.status === "collapsed") && esState.autoTimer) {
-    clearInterval(esState.autoTimer);
-    esState.autoTimer = null;
-  }
-  renderEcoSim();
-}
-
-function toggleEcoAuto() {
-  if (esState.autoTimer) {
-    clearInterval(esState.autoTimer);
-    esState.autoTimer = null;
-    renderEcoSim();
-    return;
-  }
-  if (esState.status === "won" || esState.status === "collapsed") resetEcoSim();
-  esState.autoTimer = setInterval(() => stepEcoSimYear(), 650);
-  renderEcoSim();
-}
-
-function renderEcoSim() {
+function renderNeuronHUD() {
   const L = currentLang;
-  const isF = esState.biome === "forest";
-  const names = isF
-    ? (L === "ru" ? ["🌿 Трава", "🐇 Зайцы", "🐺 Волки"] : (L === "en" ? ["🌿 Grass", "🐇 Rabbits", "🐺 Wolves"] : ["🌿 O‘tlar", "🐇 Quyonlar", "🐺 Bo‘rilar"]))
-    : (L === "ru" ? ["🌱 Водоросли", "🐟 Рыбки", "🦈 Щуки"] : (L === "en" ? ["🌱 Algae", "🐟 Minnows", "🦈 Pike"] : ["🌱 Suv o‘tlari", "🐟 Baliqchalar", "🦈 Cho‘rtanlar"]));
+  try { nrState.best = Math.max(nrState.best, parseInt(localStorage.getItem("biocalc_neuron_best") || "0")); } catch(e) {}
+  const bLbl = L === "ru" ? "Рекорд: " : (L === "en" ? "Best: " : "Rekord: ");
+  const bb = document.getElementById("nrBestBadge"); if (bb) bb.textContent = bLbl + nrState.best;
+  const sv = document.getElementById("nrScoreVal"); if (sv) sv.textContent = nrState.score;
+  const cv = document.getElementById("nrComboVal"); if (cv) cv.textContent = nrState.combo;
+  const spv = document.getElementById("nrSpeedVal"); if (spv) spv.textContent = (1 + (nrState.tier - 1) * 0.18).toFixed(2) + "×";
+  const lv = document.getElementById("nrLivesVal"); if (lv) lv.textContent = `${nrState.lives}/5`;
 
-  document.getElementById("esLblP").textContent = names[0];
-  document.getElementById("esLblH").textContent = names[1];
-  document.getElementById("esLblC").textContent = names[2];
-  document.getElementById("esValP").textContent = esState.P;
-  document.getElementById("esValH").textContent = esState.H;
-  document.getElementById("esValC").textContent = esState.C;
-
-  const yWord = L === "ru" ? "Год: " : (L === "en" ? "Year: " : "Yil: ");
-  document.getElementById("esYearBadge").textContent = `${yWord}${esState.year} / 10`;
-
-  // Render bright daylight nature SVG scene
-  const nP = Math.min(12, Math.ceil(esState.P / 12));
-  const nH = Math.min(8, Math.ceil(esState.H / 12));
-  const nC = Math.min(5, Math.ceil(esState.C / 8));
-  let iconsSvg = "";
-  for (let i = 0; i < nP; i++) iconsSvg += `<text x="${22 + i * 28}" y="${isF ? 96 : 124}" font-size="16">${isF ? "🌿" : "🌱"}</text>`;
-  for (let i = 0; i < nH; i++) iconsSvg += `<text x="${36 + i * 38}" y="${isF ? 116 : 94}" font-size="16">${isF ? "🐇" : "🐟"}</text>`;
-  for (let i = 0; i < nC; i++) iconsSvg += `<text x="${62 + i * 58}" y="${isF ? 132 : 70}" font-size="17">${isF ? "🐺" : "🦈"}</text>`;
-
-  document.getElementById("esSceneSvg").innerHTML = isF
-    ? `<rect x="0" y="0" width="360" height="72" fill="#e0f2fe"/>
-       <circle cx="316" cy="26" r="14" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
-       <path d="M0,76 Q90,48 185,72 T360,68 L360,140 L0,140 Z" fill="#bbf7d0"/>
-       <path d="M0,96 Q120,82 240,98 T360,92 L360,140 L0,140 Z" fill="#86efac"/>
-       ${iconsSvg}`
-    : `<rect x="0" y="0" width="360" height="44" fill="#e0f2fe"/>
-       <circle cx="318" cy="22" r="12" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
-       <rect x="0" y="44" width="360" height="96" fill="#bae6fd"/>
-       <path d="M0,118 Q90,108 180,118 T360,114 L360,140 L0,140 Z" fill="#fef3c7"/>
-       ${iconsSvg}`;
-
-  // Render crisp SVG population wave chart
-  const pts = (key, maxV) => esState.history.map(h => `${24 + h.y * 30},${92 - (Math.min(maxV, h[key]) / maxV) * 78}`).join(" ");
-  document.getElementById("esChartSvg").innerHTML = `
-    <rect x="24" y="10" width="300" height="82" fill="#f8fafc" stroke="#e2e8f0"/>
-    <line x1="24" y1="51" x2="324" y2="51" stroke="#e2e8f0" stroke-dasharray="4,3"/>
-    <polyline points="${pts('P', 140)}" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
-    <polyline points="${pts('H', 100)}" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>
-    <polyline points="${pts('C', 50)}"  fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
-    <text x="24" y="103" font-size="9" font-weight="800" fill="#64748b">0</text>
-    <text x="170" y="103" font-size="9" font-weight="800" fill="#64748b">5</text>
-    <text x="316" y="103" font-size="9" font-weight="800" fill="#64748b">10</text>
-  `;
-
-  const stBox = document.getElementById("esStatusBox");
-  if (esState.status === "won") {
-    stBox.className = "step-box";
-    stBox.innerHTML = L === "ru"
-      ? "🏆 <strong>Победа!</strong> Экосистема успешно сохранила биологическое равновесие все 10 лет!"
-      : (L === "en" ? "🏆 <strong>Victory!</strong> Your ecosystem stayed in natural ecological balance for all 10 years!"
-      : "🏆 <strong>G‘alaba!</strong> Ekotizim 10 yil davomida biologik muvozanatni muvaffaqiyatli saqlab qoldi!");
-  } else if (esState.status === "collapsed") {
-    stBox.className = "alert-err";
-    const rMap = {
-      P: L === "ru" ? "Растения были полностью съедены — травоядным стало нечем питаться!" : (L === "en" ? "Producers were completely overgrazed — food chain collapsed!" : "O‘simliklar butunlay yeb bitirildi — oziq zanjiri uzildi!"),
-      H: L === "ru" ? "Травоядные вымерли (слишком много хищников или мало пищи)!" : (L === "en" ? "Herbivores went extinct (too many predators or scarce food)!" : "O‘txo‘rlar qirilib ketdi (yirtqichlar haddan ortiq ko‘paygan)!"),
-      C: L === "ru" ? "Хищники вымерли от голода — численность добычи была слишком мала!" : (L === "en" ? "Predators starved to extinction due to low prey population!" : "Yirtqichlar ozuqa yetishmasligidan qirilib ketdi!")
-    };
-    stBox.innerHTML = `⚠️ <strong>${L === "ru" ? "Экологическая катастрофа:" : (L === "en" ? "Ecosystem Collapse:" : "Ekologik halokat:")}</strong> ${rMap[esState.collapseReason]}`;
+  const ov = document.getElementById("nrOverlay");
+  if (!ov) return;
+  if (!nrState.running) {
+    const over = nrState.lives <= 0;
+    const title = over
+      ? (L === "ru" ? "⚡ Рефлекторная дуга прервана!" : (L === "en" ? "⚡ Reflex Arc Broken!" : "⚡ Refleks yoyi uzildi!"))
+      : (L === "ru" ? "🧠 Ритм Нейрона" : (L === "en" ? "🧠 Neuron Rhythm" : "🧠 Neyron Ritmi"));
+    const sub = over
+      ? `${t("m3_score")}: <strong>${nrState.score}</strong> | ${bLbl}<strong>${nrState.best}</strong>`
+      : (L === "ru" ? "Ловите нервные импульсы на линии синапса. Каждые 15 сек — ускорение и двойные импульсы!"
+        : (L === "en" ? "Tap impulses right on the synapse line. Every 15s speed rises & double chords drop!"
+        : "Nerv impulslarini sinaps chizig‘ida tuting. Har 15 soniyada tezlashadi va qo‘shaloq impulslar tushadi!"));
+    const btnTxt = over ? t("g2048_new") : t("sp_start");
+    ov.innerHTML = `<div style="font-size:17px;font-weight:900;color:#6d28d9;margin-bottom:5px;">${title}</div>
+      <div style="font-size:12px;color:#334155;margin-bottom:10px;max-width:260px;">${sub}</div>
+      <button class="btn btn-primary" onclick="startNeuronGame()">${btnTxt}</button>`;
+    ov.classList.remove("hidden");
+  } else if (nrState.paused) {
+    const pT = L === "ru" ? "⏸ Пауза" : (L === "en" ? "⏸ Paused" : "⏸ Pauza");
+    const rT = L === "ru" ? "▶ Продолжить" : (L === "en" ? "▶ Resume" : "▶ Davom ettirish");
+    ov.innerHTML = `<div style="font-size:18px;font-weight:900;margin-bottom:10px;">${pT}</div><button class="btn btn-primary" onclick="toggleNeuronPause()">${rT}</button>`;
+    ov.classList.remove("hidden");
   } else {
-    stBox.className = "step-box";
-    stBox.innerHTML = L === "ru"
-      ? "🌱 Изменяйте ползунки и нажимайте <strong>+1 Год</strong> или <strong>10 Лет Авто</strong>, чтобы наблюдать популяционные волны."
-      : (L === "en" ? "🌱 Adjust sliders and tap <strong>+1 Year</strong> or <strong>10-Yr Auto</strong> to watch predator-prey waves."
-      : "🌱 Slayderlar bilan sonlarni sozlang va <strong>+1 Yil</strong> yoki <strong>10 Yil Avto</strong> tugmasini bosib populyatsiya to‘lqinlarini kuzating.");
+    ov.classList.add("hidden");
   }
+}
+
+function hitNeuronLane(laneIdx) {
+  if (!nrState.running || nrState.paused) return;
+  nrState.laneGlow[laneIdx] = 1;
+  const padEl = document.getElementById("nrPad" + laneIdx);
+  if (padEl) { padEl.classList.add("lit"); setTimeout(() => padEl.classList.remove("lit"), 110); }
+
+  // Find closest note in this lane near NR_TARGET_Y
+  let bestIdx = -1, bestDist = 999;
+  for (let i = 0; i < nrState.notes.length; i++) {
+    const n = nrState.notes[i];
+    if (n.lane !== laneIdx) continue;
+    const d = Math.abs(n.y - NR_TARGET_Y);
+    if (d < bestDist) { bestDist = d; bestIdx = i; }
+  }
+
+  const L = currentLang;
+  const lx = NR_LANES[laneIdx].x, lcol = NR_LANES[laneIdx].col;
+  if (bestIdx !== -1 && bestDist <= 42) {
+    nrState.notes.splice(bestIdx, 1);
+    nrState.combo++;
+    const mult = Math.min(5, 1 + Math.floor(nrState.combo / 8));
+    const isPerf = bestDist <= 20;
+    const pts = (isPerf ? 30 : 15) * mult;
+    nrState.score += pts;
+    if (nrState.score > nrState.best) {
+      nrState.best = nrState.score;
+      try { localStorage.setItem("biocalc_neuron_best", String(nrState.best)); } catch(e) {}
+    }
+    const word = isPerf
+      ? (L === "ru" ? "ИДЕАЛЬНО!" : (L === "en" ? "PERFECT!" : "A’LO!"))
+      : (L === "ru" ? "ХОРОШО" : (L === "en" ? "GREAT" : "ZO‘R"));
+    nrState.bursts.push({ x: lx, y: NR_TARGET_Y, col: lcol, r: 10, life: 1 });
+    nrState.floats.push({ x: lx, y: NR_TARGET_Y - 22, txt: `${word} +${pts}`, col: lcol, life: 1 });
+  } else {
+    nrState.combo = 0;
+    nrState.lives--;
+    const missW = L === "ru" ? "ПРОМАХ" : (L === "en" ? "MISS" : "XATO");
+    nrState.floats.push({ x: lx, y: NR_TARGET_Y - 22, txt: missW, col: "#dc2626", life: 1 });
+    if (nrState.lives <= 0) nrState.running = false;
+  }
+  renderNeuronHUD();
+}
+
+function updateNeuronPhysics(dt) {
+  nrState.elapsed += dt;
+  nrState.ecgPhase += dt * (2.6 + nrState.tier * 0.35);
+
+  const newTier = 1 + Math.floor(nrState.elapsed / 15);
+  if (newTier > nrState.tier) {
+    nrState.tier = newTier;
+    const spdMsg = currentLang === "ru" ? `⚡ СКОРОСТЬ ×${(1 + (nrState.tier - 1) * 0.18).toFixed(2)}!`
+      : (currentLang === "en" ? `⚡ SPEED ×${(1 + (nrState.tier - 1) * 0.18).toFixed(2)}!`
+      : `⚡ TEZLIK ×${(1 + (nrState.tier - 1) * 0.18).toFixed(2)}!`);
+    nrState.floats.push({ x: 180, y: 120, txt: spdMsg, col: "#ea580c", life: 1.5 });
+  }
+
+  const speedPxPerSec = 148 * (1 + (nrState.tier - 1) * 0.18);
+  nrState.spawnTimer -= dt;
+  if (nrState.spawnTimer <= 0) {
+    const lane1 = Math.floor(Math.random() * 4);
+    nrState.notes.push({ id: nrState.nextId++, lane: lane1, y: 42 });
+    // Double simultaneous impulses appear from tier 2+ (and rarely in tier 1)
+    const dblChance = nrState.tier === 1 ? 0.08 : Math.min(0.45, 0.18 + (nrState.tier - 1) * 0.08);
+    if (Math.random() < dblChance) {
+      let lane2 = (lane1 + 1 + Math.floor(Math.random() * 3)) % 4;
+      nrState.notes.push({ id: nrState.nextId++, lane: lane2, y: 42 });
+    }
+    nrState.spawnTimer = Math.max(0.32, 0.72 - (nrState.tier - 1) * 0.075);
+  }
+
+  for (let i = nrState.notes.length - 1; i >= 0; i--) {
+    nrState.notes[i].y += speedPxPerSec * dt;
+    if (nrState.notes[i].y > 304) {
+      const missedLane = nrState.notes[i].lane;
+      nrState.notes.splice(i, 1);
+      nrState.combo = 0;
+      nrState.lives--;
+      const missW = currentLang === "ru" ? "ПРОПУСК" : (currentLang === "en" ? "MISSED" : "O‘TIB KETDI");
+      nrState.floats.push({ x: NR_LANES[missedLane].x, y: NR_TARGET_Y - 12, txt: missW, col: "#dc2626", life: 1 });
+      if (nrState.lives <= 0) nrState.running = false;
+    }
+  }
+
+  for (let i = 0; i < 4; i++) nrState.laneGlow[i] = Math.max(0, nrState.laneGlow[i] - dt * 5);
+  nrState.bursts = nrState.bursts.filter(b => { b.r += dt * 95; b.life -= dt * 2.8; return b.life > 0; });
+  nrState.floats = nrState.floats.filter(fl => { fl.y -= dt * 36; fl.life -= dt * 1.6; return fl.life > 0; });
+  renderNeuronHUD();
+}
+
+function drawNeuronFrame() {
+  const info = setupHiDpiCanvas("neuronCanvas", 360, 315);
+  if (!info) return;
+  const { ctx, w, h } = info;
+
+  // Bright pastel neuro-lab gradient
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, "#f5f3ff");
+  bg.addColorStop(0.6, "#eef2ff");
+  bg.addColorStop(1, "#e0f2fe");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Top Live ECG / Heartbeat Strip
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, 38);
+  ctx.strokeStyle = "#ddd6fe";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, 38); ctx.lineTo(w, 38); ctx.stroke();
+  ctx.strokeStyle = nrState.lives <= 1 ? "#ef4444" : "#10b981";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let x = 0; x <= w; x += 4) {
+    const tVal = (x * 0.045 - nrState.ecgPhase) % (Math.PI * 2);
+    const norm = ((tVal % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    let dy = 0;
+    if (norm > 2.6 && norm < 3.0) dy = -11 * Math.sin(((norm - 2.6) / 0.4) * Math.PI);
+    else if (norm >= 3.0 && norm < 3.25) dy = 8 * Math.sin(((norm - 3.0) / 0.25) * Math.PI);
+    else if (norm > 3.5 && norm < 4.1) dy = -3.5 * Math.sin(((norm - 3.5) / 0.6) * Math.PI);
+    if (x === 0) ctx.moveTo(x, 21 + dy); else ctx.lineTo(x, 21 + dy);
+  }
+  ctx.stroke();
+
+  // 4 Glowing Axon Lanes
+  NR_LANES.forEach((ln, idx) => {
+    const lx = idx * 90;
+    ctx.fillStyle = idx % 2 === 0 ? "rgba(255,255,255,0.45)" : "rgba(224,242,254,0.35)";
+    ctx.fillRect(lx, 38, 90, h - 38);
+    if (nrState.laneGlow[idx] > 0) {
+      ctx.fillStyle = ln.glow;
+      ctx.globalAlpha = nrState.laneGlow[idx] * 0.55;
+      ctx.fillRect(lx, 38, 90, h - 38);
+      ctx.globalAlpha = 1;
+    }
+    // Axon myelin fiber center rail
+    ctx.strokeStyle = ln.glow;
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(ln.x, 42); ctx.lineTo(ln.x, NR_TARGET_Y); ctx.stroke();
+    ctx.strokeStyle = ln.col;
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(ln.x, 42); ctx.lineTo(ln.x, NR_TARGET_Y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // Lane divider
+    if (idx > 0) {
+      ctx.strokeStyle = "rgba(167,139,250,0.28)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(lx, 38); ctx.lineTo(lx, h); ctx.stroke();
+    }
+  });
+
+  // Target Synapse Line & 4 Receptor Circles
+  ctx.strokeStyle = "rgba(124, 58, 237, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(10, NR_TARGET_Y); ctx.lineTo(w - 10, NR_TARGET_Y); ctx.stroke();
+  NR_LANES.forEach((ln, idx) => {
+    const pulse = nrState.laneGlow[idx] * 5;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = ln.col;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(ln.x, NR_TARGET_Y, 21 + pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ln.col;
+    ctx.font = "900 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(ln.name, ln.x, NR_TARGET_Y + 4);
+  });
+
+  // Streaming Nerve Impulses
+  nrState.notes.forEach(n => {
+    const ln = NR_LANES[n.lane];
+    // Electric tail
+    const tg = ctx.createLinearGradient(ln.x, n.y - 36, ln.x, n.y);
+    tg.addColorStop(0, "rgba(255,255,255,0)");
+    tg.addColorStop(1, ln.col);
+    ctx.fillStyle = tg;
+    ctx.beginPath(); ctx.roundRect(ln.x - 10, n.y - 36, 20, 36, 10); ctx.fill();
+    // Main luminous impulse capsule
+    ctx.fillStyle = ln.col;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(ln.x - 24, n.y - 14, 48, 28, 14); ctx.fill(); ctx.stroke();
+    // Gloss shine + bolt
+    ctx.fillStyle = "rgba(255,255,255,0.4)";
+    ctx.beginPath(); ctx.roundRect(ln.x - 18, n.y - 11, 36, 8, 4); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("⚡", ln.x, n.y + 5);
+  });
+
+  // Expanding starbursts & floating judgements
+  nrState.bursts.forEach(b => {
+    ctx.globalAlpha = Math.max(0, b.life);
+    ctx.strokeStyle = b.col;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+  nrState.floats.forEach(fl => {
+    ctx.globalAlpha = Math.max(0, Math.min(1, fl.life));
+    ctx.font = "900 13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.5;
+    ctx.strokeText(fl.txt, fl.x, fl.y);
+    ctx.fillStyle = fl.col;
+    ctx.fillText(fl.txt, fl.x, fl.y);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function bindNeuronEvents() {
+  const c = document.getElementById("neuronCanvas");
+  if (!c || c._nrBound) return;
+  c._nrBound = true;
+  const triggerAt = clientX => {
+    const r = c.getBoundingClientRect();
+    const lx = ((clientX - r.left) / r.width) * 360;
+    const lane = Math.max(0, Math.min(3, Math.floor(lx / 90)));
+    hitNeuronLane(lane);
+  };
+  c.addEventListener("touchstart", e => {
+    e.preventDefault();
+    for (let i = 0; i < e.changedTouches.length; i++) triggerAt(e.changedTouches[i].clientX);
+  }, { passive: false });
+  c.addEventListener("mousedown", e => { triggerAt(e.clientX); });
+  window.addEventListener("keydown", e => {
+    const visible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameMain === "games" && activeGameSub === "neuron";
+    if (!visible || !nrState.running || nrState.paused) return;
+    const k = e.key.toLowerCase();
+    if (k === "d" || k === "1") hitNeuronLane(0);
+    else if (k === "f" || k === "2") hitNeuronLane(1);
+    else if (k === "j" || k === "3") hitNeuronLane(2);
+    else if (k === "k" || k === "4") hitNeuronLane(3);
+  });
+}
+
+/* ==================== UNIFIED 60FPS ANIMATION LOOP FOR NEW CANVAS GAMES ==================== */
+function runCanvasGamesLoop(ts) {
+  const gameSecVisible = !document.getElementById("sec-game").classList.contains("hidden") && activeGameMain === "games";
+  if (gameSecVisible) {
+    if (activeGameSub === "phago") {
+      const dt = Math.min(0.05, ((ts - (phState.lastTs || ts)) / 1000) || 0.016);
+      phState.lastTs = ts;
+      if (phState.running && !phState.paused) {
+        updatePhagoPhysics(dt);
+        renderPhagoHUD();
+      }
+      drawPhagoFrame();
+    } else if (activeGameSub === "blocks") {
+      if (blkState.particles.length > 0 || blkState.floats.length > 0) {
+        blkState.particles = blkState.particles.filter(pt => {
+          pt.x += pt.vx; pt.y += pt.vy; pt.vx *= 0.93; pt.vy *= 0.93; pt.life -= 0.032;
+          return pt.life > 0;
+        });
+        blkState.floats = blkState.floats.filter(fl => { fl.y -= 0.9; fl.life -= 0.02; return fl.life > 0; });
+        drawBlocksScene();
+      }
+    } else if (activeGameSub === "neuron") {
+      const dt = Math.min(0.05, ((ts - (nrState.lastTs || ts)) / 1000) || 0.016);
+      nrState.lastTs = ts;
+      if (nrState.running && !nrState.paused) {
+        updateNeuronPhysics(dt);
+      }
+      drawNeuronFrame();
+    }
+  }
+  requestAnimationFrame(runCanvasGamesLoop);
 }
 
 /* ==================== VIRTUAL LAB 1: AGROBACTERIUM TI-PLASMID (IMAGE 1) ==================== */
@@ -6833,8 +7911,14 @@ document.addEventListener("DOMContentLoaded", () => {
   resetBioQuest(1);
   renderSprintUI();
   resetDetective();
-  resetImmuneGame();
-  resetEcoSim();
+  initPhagoWorld();
+  bindPhagoEvents();
+  initBlocksGame();
+  bindBlocksEvents();
+  bindNeuronEvents();
+  renderPhagoHUD();
+  renderNeuronHUD();
+  requestAnimationFrame(runCanvasGamesLoop);
   calcPunnett();
   calcCrossUnified();
   renderLab1();
