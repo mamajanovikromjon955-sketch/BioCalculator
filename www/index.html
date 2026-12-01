@@ -425,6 +425,8 @@
     .neuron-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
     .neuron-pad { border: 2px solid rgba(255,255,255,0.85); border-radius: 16px; padding: 12px 4px; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 
+    .g3d-cv { display: block; width: 100%; height: auto; touch-action: none; user-select: none; border-radius: 14px; }
+
     /* MODAL */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55);
@@ -1425,7 +1427,7 @@
           <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="gameBest">Rekord: 0</div>
         </div>
       </div>
-      <div class="evo-arena"><div id="gameBoard" class="game-board"></div></div>
+      <div class="evo-arena"><canvas id="gameBoard" class="g3d-cv"></canvas></div>
       <div class="dpad-grid">
         <div></div><button class="dpad-btn" onclick="moveGame('up')">▲</button><div></div>
         <button class="dpad-btn" onclick="moveGame('left')">◀</button>
@@ -1452,7 +1454,7 @@
           <div class="m3-panel"><div class="m3-panel-lbl" data-i18n="m3_score">Ball</div><div class="m3-panel-num" id="m3ScoreVal">0</div></div>
         </div>
         <div class="m3-grid-wrap" id="m3GridWrap">
-          <div class="m3-grid" id="m3Grid"></div>
+          <canvas id="m3Grid" class="g3d-cv"></canvas>
           <div id="m3Overlay" class="m3-overlay hidden"></div>
         </div>
         <div class="m3-boosters">
@@ -1519,7 +1521,7 @@
         </div>
         <div class="sprint-arena" id="spArena">
           <div class="sprint-danger-line"></div>
-          <div id="spOrbsLayer" style="position:absolute;inset:0;"></div>
+          <canvas id="spCanvas" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;"></canvas>
           <div id="spFeedback" style="position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:#0f766e;"></div>
           <div id="spOverlay" class="m3-overlay"></div>
         </div>
@@ -1546,7 +1548,7 @@
           <span class="badge-pill" id="detScoreBadge">Ball: 0</span>
         </div>
         <div class="det-evidence-box">
-          <div id="detVisualSvg" style="margin-bottom:7px;"></div>
+          <canvas id="detCanvas" class="g3d-cv" style="margin-bottom:7px;"></canvas>
           <div id="detStoryText" style="font-size:13px;color:#1e293b;font-weight:600;"></div>
         </div>
         <div id="detOptionsBox"></div>
@@ -4256,8 +4258,56 @@ function renderLabProteinCanvas(dt) {
   }
 }
 
-/* ==================== GAME 1: 2048 (TRILINGUAL) ==================== */
-let board = [], gameScore = 0, bestScore = 0, lastSpawnIdx = -1, mergedIndices = new Set();
+/* ==================== 3D CANVAS GAME ENGINE (HiDPI + 60fps, shared by all 8 games) ==================== */
+const $ = id => document.getElementById(id);
+const LG = (a, b, c) => currentLang === "ru" ? b : (currentLang === "en" ? c : a);
+const LI = () => ({ uz: 0, ru: 1, en: 2 })[currentLang] ?? 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const bestGet = k => { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
+const bestSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const sh = (h, f) => { const n = parseInt(h.slice(1), 16), m = f < 0 ? 0 : 255, p = Math.abs(f), k = v => Math.round(v + (m - v) * p); return `rgb(${k(n >> 16)},${k((n >> 8) & 255)},${k(n & 255)})`; };
+const G = {
+  fit(id, w, h) {
+    const c = $(id); if (!c) return null;
+    const d = Math.min(window.devicePixelRatio || 1, 3), W = Math.round(w * d), H = Math.round(h * d);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const q = c.getContext("2d"); q.setTransform(d, 0, 0, d, 0, 0); return { c, x: q, w, h };
+  },
+  pt(e, c, w, h) { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * w, (e.clientY - r.top) / r.height * h]; },
+  box(q, x, y, w, h, d, c, r = 8) {
+    q.fillStyle = sh(c, -.42); q.beginPath(); q.roundRect(x, y + d, w, h, r); q.fill();
+    const g = q.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, sh(c, .3)); g.addColorStop(1, c);
+    q.fillStyle = g; q.beginPath(); q.roundRect(x, y, w, h, r); q.fill();
+    q.fillStyle = "rgba(255,255,255,.36)"; q.beginPath(); q.roundRect(x + 3, y + 2, w - 6, Math.max(3, h * .26), r / 2); q.fill();
+  },
+  orb(q, x, y, r, c) { draw3DSphere(q, x, y, r, sh(c, .6), c, sh(c, -.45)); },
+  bg(q, w, h, a, b) { const g = q.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(1, b); q.fillStyle = g; q.fillRect(0, 0, w, h); },
+  txt(q, s, x, y, sz, c) { q.font = `900 ${sz}px sans-serif`; q.textAlign = "center"; q.textBaseline = "middle"; q.fillStyle = c; q.fillText(s, x, y); },
+  fx: [],
+  burst(x, y, c, n = 10) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 40 + Math.random() * 120; G.fx.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: .6, c }); } },
+  drawFx(q, dt) { G.fx = G.fx.filter(p => (p.l -= dt) > 0); G.fx.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 240 * dt; q.globalAlpha = Math.min(1, p.l * 2); G.orb(q, p.x, p.y, 3.2, p.c); }); q.globalAlpha = 1; }
+};
+function ovSet(id, show, title, btn, fn) {
+  const e = $(id); if (!e) return; e.classList.toggle("hidden", !show);
+  if (show) e.innerHTML = `<div style="font-size:17px;font-weight:900;margin-bottom:8px;text-align:center;">${title}</div><button class="btn btn-primary" onclick="${fn}">${btn}</button>`;
+}
+function gameFrame(dt, now) {
+  const s = activeGameSub;
+  if (s === "2048") draw2048(dt); else if (s === "match3") drawM3(dt); else if (s === "quest") bqFrame(dt, now);
+  else if (s === "sprint") sprintFrame(dt); else if (s === "detective") drawDet(now / 1000);
+  else if (s === "phago") phagoFrame(dt); else if (s === "blocks") blkDraw(dt); else if (s === "neuron") neuronFrame(dt);
+}
+window.addEventListener("keydown", e => {
+  if (activeMainSec !== "game" || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const k = e.key, s = activeGameSub;
+  if (s === "2048") { const m = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" }[k]; if (m) { e.preventDefault(); moveGame(m); } }
+  else if (s === "sprint" && k.length === 1 && "ATGCU".includes(k.toUpperCase())) pressSprintBase(k.toUpperCase());
+  else if (s === "neuron" && k.length === 1) { const l = "dfjk".indexOf(k.toLowerCase()), n = "1234".indexOf(k); if (l >= 0 || n >= 0) hitNeuronLane(l >= 0 ? l : n); }
+});
+
+/* ==================== GAME 1: 2048 (3D canvas, sliding tiles) ==================== */
+let tiles = [], gameScore = 0, bestScore = 0, g48 = { over: false, sx: 0, sy: 0 };
+const T48C = { 2: "#64748b", 4: "#0ea5e9", 8: "#14b8a6", 16: "#10b981", 32: "#84cc16", 64: "#f59e0b", 128: "#f97316", 256: "#f43f5e", 512: "#8b5cf6", 1024: "#ec4899" };
 const TIERS = {
   2: { uz: "Atom", ru: "Атом", en: "Atom", bg: "linear-gradient(135deg, #64748b, #475569)" },
   4: { uz: "Molekula", ru: "Молекула", en: "Molecule", bg: "linear-gradient(135deg, #0ea5e9, #0284c7)" },
@@ -4270,57 +4320,63 @@ const TIERS = {
   512: { uz: "Biogeotsenoz", ru: "Биогеоценоз", en: "Ecosystem", bg: "linear-gradient(135deg, #8b5cf6, #5b21b6)" },
   1024: { uz: "Biosfera", ru: "Биосфера", en: "Biosphere", bg: "linear-gradient(135deg, #ec4899, #831843)" }
 };
-function initGame() {
-  board = Array(16).fill(0); gameScore = 0; lastSpawnIdx = -1; mergedIndices.clear();
-  try { bestScore = parseInt(localStorage.getItem("biocalc_best") || "0"); } catch(e) {}
-  addRandomTile(); addRandomTile(); renderGame();
-}
+function initGame() { tiles = []; gameScore = 0; g48.over = false; bestScore = bestGet("biocalc_best"); addRandomTile(); addRandomTile(); renderGame(); }
 function addRandomTile() {
-  const empty = []; board.forEach((v, i) => { if (v === 0) empty.push(i); });
-  if (!empty.length) return;
-  const idx = empty[Math.floor(Math.random() * empty.length)];
-  board[idx] = Math.random() < 0.85 ? 2 : 4; lastSpawnIdx = idx;
+  const o = new Set(tiles.filter(t => !t.dead).map(t => t.r * 4 + t.c)), e = [];
+  for (let i = 0; i < 16; i++) if (!o.has(i)) e.push(i);
+  if (!e.length) return; const i = e[Math.random() * e.length | 0];
+  tiles.push({ v: Math.random() < .85 ? 2 : 4, r: i >> 2, c: i & 3, x: i & 3, y: i >> 2, s: 0, pop: 0 });
 }
 function renderGame() {
-  const bEl = document.getElementById("gameBoard"); if (!bEl) return;
-  const sW = currentLang === "ru" ? "Счёт: " : (currentLang === "en" ? "Score: " : "Ball: ");
-  const bW = currentLang === "ru" ? "Рекорд: " : (currentLang === "en" ? "Best: " : "Rekord: ");
-  document.getElementById("gameScore").textContent = sW + gameScore;
-  document.getElementById("gameBest").textContent = bW + bestScore;
-  document.getElementById("evoLegendBox").innerHTML = Object.entries(TIERS).map(([k, o]) => `${k} ${o[currentLang] || o.uz}`).join(" → ");
-  bEl.innerHTML = board.map((v, idx) => {
-    if (!v) return `<div class="tile-slot"></div>`;
-    const tier = TIERS[v] || { uz: "Super", ru: "Супер", en: "Super", bg: "linear-gradient(135deg,#0f766e,#065f46)" };
-    const anim = mergedIndices.has(idx) ? "tile-merge" : (idx === lastSpawnIdx ? "tile-pop" : "");
-    return `<div class="tile-slot"><div class="tile-card ${anim}" style="background:${tier.bg};"><div class="tile-num">${v}</div><div class="tile-lbl">${tier[currentLang] || tier.uz}</div></div></div>`;
-  }).join("");
+  if (!$("gameScore")) return;
+  $("gameScore").textContent = LG("Ball: ", "Счёт: ", "Score: ") + gameScore;
+  $("gameBest").textContent = LG("Rekord: ", "Рекорд: ", "Best: ") + bestScore;
+  $("evoLegendBox").innerHTML = Object.entries(TIERS).map(([k, o]) => `${k} ${o[currentLang] || o.uz}`).join(" → ");
 }
-function slideLine(line) {
-  const arr = line.filter(v => v !== 0), res = [], mergedPos = [];
-  for (let i = 0; i < arr.length; i++) {
-    if (i + 1 < arr.length && arr[i] === arr[i + 1]) { const nv = arr[i] * 2; res.push(nv); mergedPos.push(res.length - 1); gameScore += nv; i++; }
-    else res.push(arr[i]);
-  }
-  while (res.length < 4) res.push(0);
-  return { res, mergedPos };
+function chk48() {
+  const b = Array(16).fill(0); tiles.filter(t => !t.dead).forEach(t => b[t.r * 4 + t.c] = t.v);
+  if (b.includes(0)) return;
+  for (let i = 0; i < 16; i++) { if ((i & 3) < 3 && b[i] === b[i + 1]) return; if (i < 12 && b[i] === b[i + 4]) return; }
+  g48.over = true;
 }
 function moveGame(dir) {
-  const prev = board.join(","); mergedIndices.clear();
+  if (g48.over) return;
+  const H = dir === "left" || dir === "right", rev = dir === "right" || dir === "down";
+  const live = tiles.filter(t => !t.dead); let moved = false;
   for (let i = 0; i < 4; i++) {
-    let line = [], indices = [];
-    for (let j = 0; j < 4; j++) { const idx = (dir === "left" || dir === "right") ? i * 4 + j : j * 4 + i; indices.push(idx); line.push(board[idx]); }
-    if (dir === "right" || dir === "down") { line.reverse(); indices.reverse(); }
-    const { res, mergedPos } = slideLine(line);
-    mergedPos.forEach(p => mergedIndices.add(indices[p]));
-    for (let j = 0; j < 4; j++) board[indices[j]] = res[j];
+    const line = live.filter(t => (H ? t.r : t.c) === i).sort((a, b) => { const d = H ? a.c - b.c : a.r - b.r; return rev ? -d : d; });
+    let slot = 0, last = null;
+    for (const t of line) {
+      if (last && last.v === t.v) { t.r = last.r; t.c = last.c; t.dead = true; last.v *= 2; last.pop = 1; gameScore += last.v; moved = true; last = null; }
+      else { const p = rev ? 3 - slot : slot; slot++; const nr = H ? i : p, nc = H ? p : i; if (t.r !== nr || t.c !== nc) moved = true; t.r = nr; t.c = nc; last = t; }
+    }
   }
-  if (board.join(",") !== prev) {
-    if (gameScore > bestScore) { bestScore = gameScore; try { localStorage.setItem("biocalc_best", String(bestScore)); } catch(e) {} }
-    addRandomTile(); renderGame();
+  if (!moved) return;
+  if (gameScore > bestScore) { bestScore = gameScore; bestSet("biocalc_best", bestScore); }
+  addRandomTile(); chk48(); renderGame();
+}
+function draw2048(dt) {
+  const f = G.fit("gameBoard", 360, 360); if (!f) return; const { c, x: q } = f;
+  if (!c._b) {
+    c._b = 1;
+    c.addEventListener("pointerdown", e => { g48.sx = e.clientX; g48.sy = e.clientY; });
+    c.addEventListener("pointerup", e => { const dx = e.clientX - g48.sx, dy = e.clientY - g48.sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return; moveGame(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up")); });
   }
+  G.bg(q, 360, 360, "#d1fae5", "#a7f3d0");
+  for (let i = 0; i < 16; i++) G.box(q, 8 + (i & 3) * 90, 8 + (i >> 2) * 90, 82, 82, 2, "#6ee7b7", 15);
+  const k = Math.min(1, dt * 22);
+  tiles = tiles.filter(t => !(t.dead && Math.abs(t.x - t.c) < .04 && Math.abs(t.y - t.r) < .04));
+  [...tiles].sort((a, b) => (b.dead ? 1 : 0) - (a.dead ? 1 : 0)).forEach(t => {
+    t.x += (t.c - t.x) * k; t.y += (t.r - t.y) * k; t.s = Math.min(1, t.s + dt * 7); if (t.pop > 0) t.pop = Math.max(0, t.pop - dt * 5);
+    const sc = t.s * (1 + .16 * Math.sin(t.pop * Math.PI)), tr = TIERS[t.v] || { uz: "Super", ru: "Супер", en: "Super" };
+    q.save(); q.translate(8 + t.x * 90 + 41, 8 + t.y * 90 + 41); q.scale(sc, sc);
+    G.box(q, -41, -41, 82, 82, 6, T48C[t.v] || "#0f766e", 16);
+    G.txt(q, t.v, 0, -8, t.v >= 1024 ? 24 : 28, "#fff"); G.txt(q, tr[currentLang] || tr.uz, 0, 20, 11, "rgba(255,255,255,.93)"); q.restore();
+  });
+  if (g48.over) { q.fillStyle = "rgba(15,23,42,.55)"; q.fillRect(0, 0, 360, 360); G.txt(q, LG("O‘yin tugadi", "Игра окончена", "Game over"), 180, 170, 30, "#fff"); G.txt(q, gameScore, 180, 208, 22, "#fde68a"); }
 }
 
-/* ==================== GAME 2: MATCH-3 (TRILINGUAL) ==================== */
+/* ==================== GAME 2: MATCH-3 (3D canvas, real match/cascade engine) ==================== */
 const CELL_GEMS = [
   { id: 0, bg: "linear-gradient(135deg, #f43f5e, #be123c)", svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#fda4af" stroke="#fff" stroke-width="2"/></svg>` },
   { id: 1, bg: "linear-gradient(135deg, #8b5cf6, #5b21b6)", svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="#ddd6fe" stroke="#fff" stroke-width="2"/></svg>` },
@@ -4329,34 +4385,106 @@ const CELL_GEMS = [
   { id: 4, bg: "linear-gradient(135deg, #06b6d4, #0369a1)", svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#bae6fd" stroke="#fff" stroke-width="2"/></svg>` },
   { id: 5, bg: "linear-gradient(135deg, #ec4899, #9d174d)", svg: `<svg viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="12" rx="6" fill="#fbcfe8" stroke="#fff" stroke-width="2"/></svg>` }
 ];
-let m3State = { level: 1, grid: [], moves: 20, score: 0, goals: [], selected: null, busy: false, armedBooster: null, boostRowLeft: 2, boostBombLeft: 2 };
+const M3C = ["#f43f5e", "#8b5cf6", "#10b981", "#f59e0b", "#06b6d4", "#ec4899"], M3N = 7, M3S = 50;
+let m3State = { level: 1, grid: [], moves: 20, score: 0, goals: [], selected: null, busy: false, armedBooster: null, boostRowLeft: 2, boostBombLeft: 2, over: false };
+const m3Cell = (t, i) => ({ t, x: i % M3N, y: (i / M3N) | 0, s: 1, die: 0 });
+function m3Matches(g) {
+  const s = new Set();
+  for (let r = 0; r < M3N; r++) for (let c = 0; c < M3N; c++) {
+    const i = r * M3N + c, a = g[i] ? g[i].t : -1; if (a < 0) continue;
+    if (c < M3N - 2 && g[i + 1] && g[i + 2] && g[i + 1].t === a && g[i + 2].t === a) { s.add(i); s.add(i + 1); s.add(i + 2); }
+    if (r < M3N - 2 && g[i + M3N] && g[i + 2 * M3N] && g[i + M3N].t === a && g[i + 2 * M3N].t === a) { s.add(i); s.add(i + M3N); s.add(i + 2 * M3N); }
+  }
+  return s;
+}
+function m3HasMove(g) {
+  for (let i = 0; i < 49; i++) for (const j of [i + 1, i + M3N]) {
+    if (j >= 49 || (j === i + 1 && (i % M3N) === M3N - 1)) continue;
+    [g[i], g[j]] = [g[j], g[i]]; const ok = m3Matches(g).size > 0; [g[i], g[j]] = [g[j], g[i]]; if (ok) return true;
+  }
+  return false;
+}
 function initM3Level(lvl) {
-  m3State.level = lvl || 1; m3State.moves = 20; m3State.score = 0; m3State.selected = null; m3State.busy = false;
-  m3State.goals = [{ type: 0, rem: 15 }, { type: 2, rem: 15 }];
-  m3State.grid = Array.from({ length: 49 }, () => Math.floor(Math.random() * CELL_GEMS.length));
-  document.getElementById("m3Overlay").classList.add("hidden");
-  renderM3HUD(); renderM3Grid();
+  const S = m3State; S.level = lvl || 1; S.moves = 20; S.score = 0; S.selected = null; S.busy = false; S.over = false; S.armedBooster = null; S.boostRowLeft = 2; S.boostBombLeft = 2;
+  const a = S.level === 1 ? 0 : Math.random() * 6 | 0, b = S.level === 1 ? 2 : (a + 1 + (Math.random() * 5 | 0)) % 6, n = 15 + (S.level - 1) * 3;
+  S.goals = [{ type: a, rem: n }, { type: b, rem: n }];
+  do { S.grid = Array.from({ length: 49 }, (_, i) => m3Cell(Math.random() * 6 | 0, i)); } while (m3Matches(S.grid).size || !m3HasMove(S.grid));
+  $("m3Overlay").classList.add("hidden"); renderM3HUD();
 }
 function renderM3HUD() {
-  const bW = currentLang === "ru" ? "Уровень " : (currentLang === "en" ? "Stage " : "Bosqich ");
-  document.getElementById("m3LevelBadge").textContent = bW + m3State.level;
-  document.getElementById("m3MovesVal").textContent = m3State.moves;
-  document.getElementById("m3ScoreVal").textContent = m3State.score;
-  document.getElementById("m3GoalsRow").innerHTML = m3State.goals.map(gl => `<div class="m3-goal-chip ${gl.rem<=0?"done":""}"><span style="width:16px;height:16px;display:inline-flex;">${CELL_GEMS[gl.type].svg}</span><span>${gl.rem<=0?"✓":gl.rem}</span></div>`).join("");
+  const S = m3State; if (!$("m3LevelBadge")) return;
+  $("m3LevelBadge").textContent = LG("Bosqich ", "Уровень ", "Stage ") + S.level;
+  $("m3MovesVal").textContent = S.moves; $("m3ScoreVal").textContent = S.score;
+  $("m3GoalsRow").innerHTML = S.goals.map(gl => `<div class="m3-goal-chip ${gl.rem <= 0 ? "done" : ""}"><span style="width:16px;height:16px;display:inline-flex;">${CELL_GEMS[gl.type].svg}</span><span>${gl.rem <= 0 ? "✓" : gl.rem}</span></div>`).join("");
+  [["m3BoostRow", S.boostRowLeft, "row"], ["m3BoostBomb", S.boostBombLeft, "bomb"]].forEach(([id, n, k]) => {
+    const b = $(id), sp = b.querySelector("span"); sp.textContent = sp.textContent.replace(/\(\d+\)/, `(${n})`);
+    b.style.opacity = n > 0 ? 1 : .45; b.style.outline = S.armedBooster === k ? "3px solid #fde047" : "none";
+  });
 }
-function renderM3Grid() {
-  const el = document.getElementById("m3Grid"); if (!el) return;
-  el.innerHTML = m3State.grid.map((v, i) => `<div class="m3-cell" onclick="onM3CellClick(${i})"><div class="m3-gem ${m3State.selected===i?"selected":""}" style="background:${CELL_GEMS[v].bg};">${CELL_GEMS[v].svg}</div></div>`).join("");
+function armM3Booster(t) {
+  const S = m3State; if (S.busy || S.over || (t === "row" ? S.boostRowLeft : S.boostBombLeft) <= 0) return;
+  S.armedBooster = S.armedBooster === t ? null : t; S.selected = null; renderM3HUD();
 }
-function armM3Booster(t) { m3State.armedBooster = m3State.armedBooster === t ? null : t; }
-function shuffleM3Board() { m3State.grid.sort(() => Math.random() - 0.5); renderM3Grid(); }
-function onM3CellClick(idx) {
-  if (m3State.selected === null) { m3State.selected = idx; renderM3Grid(); return; }
-  const a = m3State.selected, b = idx; m3State.selected = null;
-  [m3State.grid[a], m3State.grid[b]] = [m3State.grid[b], m3State.grid[a]];
-  m3State.moves = Math.max(0, m3State.moves - 1); m3State.score += 30;
-  m3State.goals.forEach(g => { if (g.rem > 0) g.rem = Math.max(0, g.rem - 1); });
-  renderM3HUD(); renderM3Grid();
+function shuffleM3Board() {
+  const S = m3State; if (S.busy || S.over) return; const g = S.grid, ts = g.map(c => c.t);
+  do { ts.sort(() => Math.random() - .5); ts.forEach((t, i) => g[i].t = t); } while (m3Matches(g).size || !m3HasMove(g));
+  S.selected = null;
+}
+function m3Fall() {
+  const g = m3State.grid;
+  for (let c = 0; c < M3N; c++) {
+    const col = []; for (let r = M3N - 1; r >= 0; r--) if (g[r * M3N + c]) col.push(g[r * M3N + c]);
+    let k = 0; while (col.length < M3N) { const n = m3Cell(Math.random() * 6 | 0, c); n.y = -(++k); col.push(n); }
+    col.forEach((cell, j) => g[(M3N - 1 - j) * M3N + c] = cell);
+  }
+}
+async function m3Clear(set, combo) {
+  const S = m3State, g = S.grid; S.score += set.size * 10 * combo;
+  set.forEach(i => { const c = g[i]; if (!c) return; S.goals.forEach(q => { if (q.type === c.t && q.rem > 0) q.rem--; }); c.die = 1; G.burst(c.x * M3S + 25, c.y * M3S + 25, M3C[c.t], 8); });
+  renderM3HUD(); await sleep(230); set.forEach(i => g[i] = null); m3Fall(); await sleep(380);
+}
+async function m3Resolve() { let m, combo = 0; while ((m = m3Matches(m3State.grid)).size) await m3Clear(m, ++combo); }
+function m3End() {
+  const S = m3State; S.busy = false;
+  if (S.goals.every(g => g.rem <= 0)) { S.over = true; ovSet("m3Overlay", true, "🏆 " + LG("Bosqich yakunlandi!", "Уровень пройден!", "Stage cleared!") + `<br>${S.score}`, "▶ " + (S.level + 1), `initM3Level(${S.level + 1})`); }
+  else if (S.moves <= 0) { S.over = true; ovSet("m3Overlay", true, "💔 " + LG("Yurishlar tugadi", "Ходы закончились", "Out of moves"), "↺", `initM3Level(${S.level})`); }
+  else if (!m3HasMove(S.grid)) shuffleM3Board();
+  renderM3HUD();
+}
+async function m3Swap(a, b) {
+  const S = m3State, g = S.grid; S.busy = true; [g[a], g[b]] = [g[b], g[a]]; await sleep(190);
+  if (!m3Matches(g).size) { [g[a], g[b]] = [g[b], g[a]]; await sleep(190); S.busy = false; return; }
+  S.moves--; await m3Resolve(); m3End();
+}
+async function m3Boost(i) {
+  const S = m3State, set = new Set(), r = (i / M3N) | 0, c = i % M3N; S.busy = true;
+  if (S.armedBooster === "row") { for (let k = 0; k < M3N; k++) set.add(r * M3N + k); S.boostRowLeft--; }
+  else { for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < M3N && cc >= 0 && cc < M3N) set.add(rr * M3N + cc); } S.boostBombLeft--; }
+  S.armedBooster = null; await m3Clear(set, 1); await m3Resolve(); m3End();
+}
+function onM3CellClick(i) {
+  const S = m3State; if (S.busy || S.over) return;
+  if (S.armedBooster) { m3Boost(i); return; }
+  if (S.selected === null) { S.selected = i; return; }
+  const a = S.selected, d = Math.abs(((a / M3N) | 0) - ((i / M3N) | 0)) + Math.abs((a % M3N) - (i % M3N));
+  if (a === i) S.selected = null; else if (d === 1) { S.selected = null; m3Swap(a, i); } else S.selected = i;
+}
+function drawM3(dt) {
+  const f = G.fit("m3Grid", 350, 350); if (!f) return; const { c, x: q } = f, S = m3State;
+  if (!c._b) { c._b = 1; c.addEventListener("pointerdown", e => { const [x, y] = G.pt(e, c, 350, 350); onM3CellClick(Math.min(6, Math.max(0, y / M3S | 0)) * M3N + Math.min(6, Math.max(0, x / M3S | 0))); }); }
+  G.bg(q, 350, 350, "#f0f9ff", "#dbeafe"); const k = Math.min(1, dt * 14), tm = performance.now() / 1000;
+  for (let i = 0; i < 49; i++) G.box(q, (i % M3N) * M3S + 3, ((i / M3N) | 0) * M3S + 3, M3S - 6, M3S - 6, 2, "#bae6fd", 12);
+  S.grid.forEach((cl, i) => {
+    if (!cl) return; cl.x += ((i % M3N) - cl.x) * k; cl.y += (((i / M3N) | 0) - cl.y) * Math.min(1, dt * 12);
+    if (cl.die) cl.s = Math.max(0, cl.s - dt * 5); const sel = S.selected === i, sc = cl.s * (sel ? 1.12 + .05 * Math.sin(tm * 9) : 1);
+    q.save(); q.translate(cl.x * M3S + 25, cl.y * M3S + 25); q.scale(sc, sc); const R = 19, t = cl.t, col = M3C[t];
+    if (t === 2 || t === 3 || t === 5) { const w = t === 3 ? R * 2.2 : t === 5 ? R * 1.2 : R * 1.8, h = t === 3 ? R * 1.2 : t === 5 ? R * 2.2 : R * 1.8; G.box(q, -w / 2, -h / 2 - 2, w, h, 4, col, Math.min(w, h) / 2.4); }
+    else { G.orb(q, 0, 0, R, col); if (t === 1) G.orb(q, 0, 0, R * .38, "#4c1d95"); if (t === 4) { q.strokeStyle = "rgba(255,255,255,.85)"; q.lineWidth = 2; q.beginPath(); q.arc(0, 0, R * .62, 0, 7); q.stroke(); } }
+    if (sel) { q.strokeStyle = "#f59e0b"; q.lineWidth = 3; q.beginPath(); q.arc(0, 0, R + 5, 0, 7); q.stroke(); }
+    q.restore();
+  });
+  G.drawFx(q, dt);
+  if (S.armedBooster) G.txt(q, S.armedBooster === "row" ? "⚡ →" : "💥 3×3", 175, 12, 13, "#ea580c");
 }
 
 /* ==================== GAME 3: BIO-KVEST ESCAPE ROOM (FULL 2-ROOM TRILINGUAL) ==================== */
@@ -4384,7 +4512,7 @@ function resetBioQuest() {
 function setBqMessage(txt) { const el = document.getElementById("bqMsgText"); if (el) el.innerHTML = txt; }
 function closeBqZoom() { const m = document.getElementById("bqZoomModal"); if (m) m.classList.add("hidden"); bqState.inputBuf = ""; }
 function bqPressKey(ch) {
-  if (ch === "C") bqState.inputBuf = "";
+  if (ch === "⌫") bqState.inputBuf = "";
   else if (bqState.inputBuf.length < 5) bqState.inputBuf += ch;
   const d = document.getElementById("bqKeypadDisp"); if (d) d.textContent = bqState.inputBuf || "—";
 }
@@ -4414,7 +4542,7 @@ function bqCheckCode(pid) {
 }
 function openBqKeypad(title, desc, pid, keys) {
   const zm = document.getElementById("bqZoomModal"); bqState.inputBuf = "";
-  zm.innerHTML = `<div><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#0369a1;font-size:14px;">${title}</strong><button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button></div><div style="font-size:12.5px;margin-top:8px;">${desc}</div><div class="quest-disp" id="bqKeypadDisp">—</div><div class="quest-keypad">${keys.map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}</div></div><div class="btn-row"><button class="btn btn-sec" onclick="bqPressKey('C')">C</button><button class="btn btn-primary" onclick="bqCheckCode('${pid}')">OK</button></div>`;
+  zm.innerHTML = `<div><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#0369a1;font-size:14px;">${title}</strong><button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button></div><div style="font-size:12.5px;margin-top:8px;">${desc}</div><div class="quest-disp" id="bqKeypadDisp">—</div><div class="quest-keypad">${keys.map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}</div></div><div class="btn-row"><button class="btn btn-sec" onclick="bqPressKey('⌫')">⌫</button><button class="btn btn-primary" onclick="bqCheckCode('${pid}')">OK</button></div>`;
   zm.classList.remove("hidden");
 }
 function openBqHotspot(spot) {
@@ -4440,7 +4568,8 @@ function openBqHotspot(spot) {
       bqState.room = 2; setBqMessage(L==="ru"?"🚪 Комната 2: Генетика и Экология!":(L==="en"?"🚪 Room 2: Genetics & Ecology Lab!":"🚪 2-xona: Genetika va Ekologiya!")); renderBioQuest();
     }
   } else {
-    if (spot === "rack") { addBqItem("pipette"); setBqMessage(L==="ru"?"🧪 Взята микропипетка!":(L==="en"?"🧪 Micropipette collected!":"🧪 Mikropipetka olindi!")); renderBioQuest(); }
+    if (spot === "finaldoor") { if (bqState.r2EcoSolved) setBqMessage(L==="ru"?"🏆 ПОБЕДА! Вы прошли Био-Квест!":(L==="en"?"🏆 VICTORY! You escaped the Bio-Quest Lab!":"🏆 G‘ALABA! Bio-Kvestdan muvaffaqiyatli chiqdingiz!")); }
+    else if (spot === "rack") { addBqItem("pipette"); setBqMessage(L==="ru"?"🧪 Взята микропипетка!":(L==="en"?"🧪 Micropipette collected!":"🧪 Mikropipetka olindi!")); renderBioQuest(); }
     else if (spot === "bloodbench") {
       if (!bqState.inventory.some(i => i.id === "pipette")) { setBqMessage(L==="ru"?"⚠️ Возьмите пипетку слева!":(L==="en"?"⚠️ Pick up the pipette first!":"⚠️ Avval pipetkani oling!")); return; }
       openBqKeypad(L==="ru"?"🩸 Группы крови (Iᴬi⁰ Dd × Iᴮi⁰ dd)":(L==="en"?"🩸 Blood Cross (Iᴬi⁰ Dd × Iᴮi⁰ dd)":"🩸 Qon tahlili (Iᴬi⁰ Dd × Iᴮi⁰ dd)"),
@@ -4488,6 +4617,13 @@ function renderBioQuest() {
     }
     invEl.innerHTML = h;
   }
+  drawBqScene(performance.now() / 1000);
+}
+function bqFrame(dt, now) {
+  if (!bqState.r2EcoSolved) { bqState.seconds += dt; const s = bqState.seconds | 0, e = $("bqTimerVal"); if (e) e.textContent = String(s / 60 | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+  drawBqScene(now / 1000);
+}
+function drawBqScene(tm) {
   const info = setupHiDpiCanvas("bqRoomCanvas", 300, 335); if (!info) return;
   const { ctx, w, h } = info;
   const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#f0fdfa"); bg.addColorStop(0.72, "#e0f2fe"); bg.addColorStop(1, "#cbd5e1");
@@ -4508,7 +4644,7 @@ function renderBioQuest() {
       ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.roundRect(s.x, s.y, s.w, s.h, 8); ctx.fill(); ctx.stroke();
     }
-    if (s.active) draw3DSphere(ctx, s.bx, s.by, 8, "#fef08a", "#f97316", "#c2410c");
+    if (s.active) draw3DSphere(ctx, s.bx, s.by, 8 + Math.sin(tm * 5) * 1.7, "#fef08a", "#f97316", "#c2410c");
   });
 
   if (!info.c._bqBound) {
@@ -4521,98 +4657,254 @@ function renderBioQuest() {
   }
 }
 
-/* ==================== GAME 4 - 8 (TRILINGUAL) ==================== */
-let spState = { mode: "rep", running: false, paused: false, score: 0, best: 0, combo: 0, lives: 3, orbs: [], nextId: 1, spawnTick: 0, speed: 1.5 };
-function setSprintMode(m) { spState.mode = m; document.getElementById("spModeRep").classList.toggle("active", m === "rep"); document.getElementById("spModeTr").classList.toggle("active", m === "tr"); renderSprintUI(); }
-function startSprintGame() { spState.running = true; spState.paused = false; spState.score = 0; spState.lives = 3; spState.orbs = [{ id: 1, base: "A", xPct: 45, yPx: 10 }]; renderSprintUI(); }
-function toggleSprintPause() { spState.paused = !spState.paused; renderSprintUI(); }
+
+/* ==================== GAME 4: DNK SPRINT (3D falling nucleotides) ==================== */
+let spState = { mode: "rep", running: false, paused: false, score: 0, best: bestGet("bc_sp"), combo: 0, lives: 3, orbs: [], nextId: 1, spawn: 0, speed: 42, t: 0, shake: 0, flash: 0 };
+const SPC = { A: "#10b981", T: "#f59e0b", G: "#8b5cf6", C: "#0ea5e9", U: "#f43f5e" };
+function setSprintMode(m) { spState.mode = m; spState.running = false; spState.paused = false; spState.orbs = []; $("spModeRep").classList.toggle("active", m === "rep"); $("spModeTr").classList.toggle("active", m === "tr"); renderSprintUI(); }
+function startSprintGame() {
+  const S = spState; if (S.running && S.paused) S.paused = false;
+  else Object.assign(S, { running: true, paused: false, score: 0, combo: 0, lives: 3, orbs: [], spawn: 0, speed: 42, t: 0 });
+  renderSprintUI();
+}
+function toggleSprintPause() { if (!spState.running) return; spState.paused = !spState.paused; renderSprintUI(); }
+function endSprint() { const S = spState; S.running = false; if (S.score > S.best) { S.best = S.score; bestSet("bc_sp", S.best); } }
 function pressSprintBase(ch) {
-  if (!spState.running || spState.paused || !spState.orbs.length) return;
-  const exp = spState.mode === "rep" ? { A:"T", T:"A", G:"C", C:"G" }[spState.orbs[0].base] : { A:"U", T:"A", G:"C", C:"G" }[spState.orbs[0].base];
-  if (ch === exp) { spState.score += 10; spState.combo++; spState.orbs = [{ id: ++spState.nextId, base: ["A","T","G","C"][Math.floor(Math.random()*4)], xPct: 20 + Math.random() * 60, yPx: 0 }]; }
-  else { spState.lives--; if (spState.lives <= 0) spState.running = false; }
+  const S = spState; if (!S.running || S.paused) return;
+  const map = S.mode === "rep" ? { A: "T", T: "A", G: "C", C: "G" } : { A: "U", T: "A", G: "C", C: "G" };
+  let o = null; S.orbs.forEach(q => { if (!o || q.y > o.y) o = q; }); if (!o) return;
+  if (ch === map[o.base]) { S.combo++; S.score += 10 * Math.min(5, 1 + (S.combo / 5 | 0)); G.burst(o.xf * S.w, o.y, SPC[o.base], 14); S.orbs = S.orbs.filter(q => q !== o); S.flash = .25; }
+  else { S.lives--; S.combo = 0; S.shake = .3; if (S.lives <= 0) endSprint(); }
   renderSprintUI();
 }
 function renderSprintUI() {
-  const sc = document.getElementById("spScoreVal"); if (sc) sc.textContent = spState.score;
-  const lv = document.getElementById("spLivesVal"); if (lv) lv.textContent = spState.lives > 0 ? "❤️".repeat(spState.lives) : "💔";
-  const br = document.getElementById("spBtnsRow");
-  if (br) {
-    const keys = spState.mode === "rep" ? ["T","A","C","G"] : ["U","A","C","G"];
-    br.innerHTML = keys.map(k => `<button class="sprint-key" style="background:linear-gradient(135deg,#059669,#0284c7);" onclick="pressSprintBase('${k}')">${k}</button>`).join("");
+  const S = spState; if (!$("spScoreVal")) return;
+  $("spScoreVal").textContent = S.score; $("spComboVal").textContent = "×" + Math.min(5, 1 + (S.combo / 5 | 0));
+  $("spLivesVal").textContent = S.lives > 0 ? "❤️".repeat(S.lives) : "💔"; $("spBestBadge").textContent = LG("Rekord: ", "Рекорд: ", "Best: ") + S.best;
+  const br = $("spBtnsRow"), keys = S.mode === "rep" ? ["T", "A", "C", "G"] : ["U", "A", "C", "G"];
+  if (br.dataset.k !== keys.join("")) { br.dataset.k = keys.join(""); br.innerHTML = keys.map(k => `<button class="sprint-key" style="background:linear-gradient(135deg,${sh(SPC[k], .1)},${sh(SPC[k], -.25)});" onpointerdown="event.preventDefault();pressSprintBase('${k}')">${k}</button>`).join(""); }
+  if (S.running && S.paused) ovSet("spOverlay", true, "⏸ " + t("sp_pause"), "▶", "startSprintGame()");
+  else if (!S.running) ovSet("spOverlay", true, "⚡ " + t("sp_title") + (S.score ? `<br>${S.score}` : ""), t("sp_start"), "startSprintGame()");
+  else $("spOverlay").classList.add("hidden");
+}
+function sprintFrame(dt) {
+  const S = spState, ar = $("spArena"), w = (ar && ar.clientWidth) || 340, h = 235, f = G.fit("spCanvas", w, h); if (!f) return; const q = f.x; S.w = w;
+  if (S.running && !S.paused) {
+    S.t += dt; S.speed = Math.min(135, 42 + S.t * 1.6); S.spawn -= dt;
+    if (S.spawn <= 0) { S.spawn = Math.max(.75, 1.7 - S.t * .012); S.orbs.push({ base: "ATGC"[Math.random() * 4 | 0], xf: .12 + Math.random() * .76, y: -24 }); }
+    S.orbs.forEach(o => o.y += S.speed * dt);
+    const miss = S.orbs.filter(o => o.y > h - 26);
+    if (miss.length) { S.orbs = S.orbs.filter(o => o.y <= h - 26); S.lives -= miss.length; S.combo = 0; S.shake = .3; if (S.lives <= 0) endSprint(); renderSprintUI(); }
   }
-  const layer = document.getElementById("spOrbsLayer");
-  if (layer) layer.innerHTML = spState.orbs.map(o => `<div class="sprint-orb active-target" style="left:${o.xPct}%;top:${o.yPx}px;background:#059669;"><span style="font-size:20px;">${o.base}</span></div>`).join("");
-  const ov = document.getElementById("spOverlay");
-  if (ov) {
-    ov.classList.toggle("hidden", spState.running && !spState.paused);
-    if (!spState.running) ov.innerHTML = `<div style="font-size:18px;font-weight:900;margin-bottom:10px;">⚡ ${t("sp_title")}</div><button class="btn btn-primary" onclick="startSprintGame()">${t("sp_start")}</button>`;
-  }
+  S.shake = Math.max(0, S.shake - dt); S.flash = Math.max(0, S.flash - dt);
+  q.clearRect(0, 0, w, h); q.save(); if (S.shake) q.translate((Math.random() - .5) * 8 * S.shake / .3, 0);
+  const tm = performance.now() / 1000;
+  S.orbs.forEach((o, i) => {
+    const x = o.xf * w, y = o.y; q.fillStyle = "rgba(15,23,42,.12)"; q.beginPath(); q.ellipse(x, h - 30, 22, 5, 0, 0, 7); q.fill();
+    G.orb(q, x, y, 26, SPC[o.base]); q.strokeStyle = "rgba(255,255,255,.7)"; q.lineWidth = 2; q.beginPath(); q.arc(x, y, 31 + Math.sin(tm * 6 + i) * 1.5, 0, 7); q.stroke();
+    G.txt(q, o.base, x, y + 1, 26, "#fff");
+  });
+  G.drawFx(q, dt); q.restore();
+  if (S.flash) { q.fillStyle = `rgba(16,185,129,${S.flash})`; q.fillRect(0, 0, w, h); }
 }
 
+/* ==================== GAME 5: BIO-DETEKTIV (6 cases, animated 3D DNA helix) ==================== */
+const DET = [
+  { q: ["Chaqaloq qon guruhi <strong>I (0) Rh⁻</strong> (i⁰i⁰ dd). Qaysi ota-ona juftligi haqiqiy?", "Группа крови младенца <strong>I (0) Rh⁻</strong> (i⁰i⁰ dd). Какая пара — родители?", "Newborn has blood type <strong>I (0) Rh⁻</strong> (i⁰i⁰ dd). Which couple are the parents?"],
+    o: ["♀ IV (IᴬIᴮ) Dd × ♂ II (Iᴬi⁰) dd", "♀ II (Iᴬi⁰) Dd × ♂ III (Iᴮi⁰) dd", "♀ I (i⁰i⁰) DD × ♂ II (Iᴬi⁰) dd"], a: 1,
+    h: ["💡 Ikkala ota-onada ham i⁰ va d allellari bo‘lishi shart!", "💡 У обоих родителей должны быть аллели i⁰ и d!", "💡 Both parents must carry i⁰ and d alleles!"] },
+  { q: ["Farzand qon guruhi <strong>IV (IᴬIᴮ)</strong>. Qaysi juftlik ota-ona bo‘la oladi?", "У ребёнка группа крови <strong>IV (IᴬIᴮ)</strong>. Какая пара могла быть родителями?", "The child has blood type <strong>IV (IᴬIᴮ)</strong>. Which couple can be the parents?"],
+    o: ["♀ I (i⁰i⁰) × ♂ IV (IᴬIᴮ)", "♀ II (IᴬIᴬ) × ♂ III (IᴮIᴮ)", "♀ I (i⁰i⁰) × ♂ I (i⁰i⁰)"], a: 1,
+    h: ["💡 Bitta ota-ona Iᴬ, ikkinchisi Iᴮ berishi kerak.", "💡 Один родитель даёт Iᴬ, другой — Iᴮ.", "💡 One parent gives Iᴬ, the other gives Iᴮ."] },
+  { q: ["Ikkala ota-ona <strong>Rh⁺</strong>, farzand <strong>Rh⁻</strong> (dd). Ota-ona genotiplari?", "Оба родителя <strong>Rh⁺</strong>, ребёнок <strong>Rh⁻</strong> (dd). Генотипы родителей?", "Both parents are <strong>Rh⁺</strong>, the child is <strong>Rh⁻</strong> (dd). Parent genotypes?"],
+    o: ["DD × Dd", "Dd × Dd", "DD × DD"], a: 1,
+    h: ["💡 Rh⁻ bola ikkala ota-onadan d oladi.", "💡 Rh⁻ ребёнок получает d от обоих родителей.", "💡 An Rh⁻ child gets d from both parents."] },
+  { q: ["Sog‘lom ota-onadan gemofiliyali o‘g‘il (XʰY) tug‘ildi. Ota-ona genotipi? (X-birikkan retsessiv)", "У здоровых родителей родился сын-гемофилик (XʰY). Генотипы родителей? (Х-сцепл. рецессивный)", "Healthy parents have a hemophiliac son (XʰY). Parent genotypes? (X-linked recessive)"],
+    o: ["♀ XᴴXᴴ × ♂ XᴴY", "♀ XᴴXʰ × ♂ XᴴY", "♀ XʰXʰ × ♂ XᴴY"], a: 1,
+    h: ["💡 O‘g‘il Xʰ ni onadan oladi, ona esa sog‘lom — demak tashuvchi.", "💡 Сын получает Xʰ от матери, она здорова — значит, носительница.", "💡 The son gets Xʰ from his mother, who is healthy — so she is a carrier."] },
+  { q: ["F₂ avlodda fenotip bo‘yicha <strong>3 : 1</strong> nisbat chiqdi. F₁ genotiplari?", "В F₂ расщепление по фенотипу <strong>3 : 1</strong>. Генотипы F₁?", "F₂ shows a <strong>3 : 1</strong> phenotype ratio. F₁ genotypes?"],
+    o: ["AA × aa", "Aa × Aa", "Aa × aa"], a: 1,
+    h: ["💡 3 : 1 faqat ikki geterozigotadan chiqadi.", "💡 3 : 1 даёт только скрещивание двух гетерозигот.", "💡 3 : 1 comes only from two heterozygotes."] },
+  { q: ["Tahlil chatishtirishda nasl <strong>1 : 1</strong> nisbatda ajraldi. Ota-ona genotiplari?", "При анализирующем скрещивании расщепление <strong>1 : 1</strong>. Генотипы родителей?", "A test cross gives a <strong>1 : 1</strong> ratio. Parent genotypes?"],
+    o: ["AA × aa", "Aa × Aa", "Aa × aa"], a: 2,
+    h: ["💡 1 : 1 — geterozigota × retsessiv gomozigota.", "💡 1 : 1 — гетерозигота × рецессивная гомозигота.", "💡 1 : 1 — heterozygote × recessive homozygote."] }
+];
 let detState = { idx: 0, score: 0, answered: false, picked: -1 };
 function resetDetective() { detState = { idx: 0, score: 0, answered: false, picked: -1 }; renderDetectiveCase(); }
 function renderDetectiveCase() {
-  const L = currentLang;
-  const sb = document.getElementById("detScoreBadge"); if (sb) sb.textContent = `${t("m3_score")}: ${detState.score}`;
-  const st = document.getElementById("detStoryText");
-  if (st) st.innerHTML = L === "ru" ? "Группа крови младенца <strong>I (0) Rh⁻</strong> (i⁰i⁰ dd). Какая пара является его родителями?"
-    : (L === "en" ? "Newborn has blood type <strong>I (0) Rh⁻</strong> (i⁰i⁰ dd). Which couple are the biological parents?"
-    : "Chaqaloq qon guruhi <strong>I (0) Rh⁻</strong> (i⁰i⁰ dd). Qaysi ota-ona juftligi haqiqiy?");
-  const ob = document.getElementById("detOptionsBox");
-  if (ob) ob.innerHTML = ["♀ IV (IᴬIᴮ) Dd × ♂ II (Iᴬi⁰) dd", "♀ II (Iᴬi⁰) Dd × ♂ III (Iᴮi⁰) dd", "♀ I (i⁰i⁰) DD × ♂ II (Iᴬi⁰) dd"].map((o, i) => `<div class="det-opt-card ${detState.answered?(i===1?"correct":(i===detState.picked?"wrong":"")):""}" onclick="detState.answered=true;detState.picked=${i};if(${i}===1)detState.score+=20;renderDetectiveCase();"><span>${o}</span></div>`).join("");
+  const S = detState, i = LI(), fin = S.idx >= DET.length; if (!$("detStoryText")) return;
+  $("detScoreBadge").textContent = `${t("m3_score")}: ${S.score}`; $("detProgBadge").textContent = `${Math.min(S.idx + 1, DET.length)} / ${DET.length}`;
+  $("detCaseTag").textContent = "🔎 " + LG("Ish #", "Дело №", "Case #") + Math.min(S.idx + 1, DET.length);
+  const fb = $("detFeedbackBox"), nb = $("detNextBtn");
+  if (fin) { $("detStoryText").innerHTML = `🏆 <strong>${LG("Barcha ishlar yechildi!", "Все дела раскрыты!", "All cases solved!")}</strong> ${t("m3_score")}: ${S.score} / ${DET.length * 20}`; $("detOptionsBox").innerHTML = ""; fb.classList.add("hidden"); nb.classList.add("hidden"); return; }
+  const c = DET[S.idx]; $("detStoryText").innerHTML = c.q[i];
+  $("detOptionsBox").innerHTML = c.o.map((o, k) => `<div class="det-opt-card ${S.answered ? (k === c.a ? "correct" : (k === S.picked ? "wrong" : "")) : ""}" onclick="pickDet(${k})"><span>${o}</span></div>`).join("");
+  nb.classList.toggle("hidden", !S.answered);
+  if (S.answered) { fb.className = "step-box"; fb.innerHTML = S.picked === c.a ? "✅ " + LG("To‘g‘ri! +20", "Верно! +20", "Correct! +20") : "❌ " + LG("Noto‘g‘ri.", "Неверно.", "Incorrect.") + " " + c.h[i]; } else fb.classList.add("hidden");
 }
-function showDetHint() {
-  const L = currentLang, fb = document.getElementById("detFeedbackBox"); fb.className = "step-box";
-  fb.innerHTML = L === "ru" ? "💡 У обоих родителей должны быть аллели i⁰ и d!" : (L === "en" ? "💡 Both parents must carry i⁰ and d alleles!" : "💡 Ikkala ota-onada ham i⁰ va d allellari bo‘lishi shart!");
+function pickDet(k) { const S = detState; if (S.answered || S.idx >= DET.length) return; S.answered = true; S.picked = k; if (k === DET[S.idx].a) S.score += 20; renderDetectiveCase(); }
+function showDetHint() { const S = detState; if (S.idx >= DET.length) return; const fb = $("detFeedbackBox"); fb.className = "step-box"; fb.innerHTML = DET[S.idx].h[LI()]; }
+function nextDetCase() { detState.idx++; detState.answered = false; detState.picked = -1; renderDetectiveCase(); }
+function drawDet(tm) {
+  const f = G.fit("detCanvas", 340, 84); if (!f) return; const q = f.x; G.bg(q, 340, 84, "#fffbeb", "#fef3c7"); const pts = [];
+  for (let i = 0; i < 26; i++) { const x = 12 + i * 12.5, a = tm * 2 + i * .5, y1 = 42 + Math.sin(a) * 26, y2 = 42 - Math.sin(a) * 26, z = Math.cos(a); pts.push([x, y1, z, "#10b981"], [x, y2, -z, "#f59e0b"]); if (i % 2 === 0) { q.strokeStyle = "rgba(100,116,139,.35)"; q.lineWidth = 2; q.beginPath(); q.moveTo(x, y1); q.lineTo(x, y2); q.stroke(); } }
+  pts.sort((a, b) => a[2] - b[2]).forEach(p => G.orb(q, p[0], p[1], 4.5 + p[2] * 1.6, p[3]));
 }
-function nextDetCase() { resetDetective(); }
 
-let phState = { running: false, paused: false, score: 0, best: 0, lives: 3, player: { x: 180, y: 155, r: 20 } };
-function startPhagoGame() { phState.running = true; phState.paused = false; renderPhagoHUD(); }
-function togglePhagoPause() { phState.paused = !phState.paused; renderPhagoHUD(); }
+/* ==================== GAME 6: FAGOTSIT OVI (3D canvas action) ==================== */
+const phNew = () => ({ x: 180, y: 155, r: 22, tx: 180, ty: 155 });
+let phState = { running: false, paused: false, score: 0, best: bestGet("bc_ph"), lives: 3, player: phNew(), ents: [], spawn: 0, inv: 0, shield: 0, t: 0 };
+function startPhagoGame() {
+  const S = phState; if (S.running && S.paused) S.paused = false;
+  else Object.assign(S, { running: true, paused: false, score: 0, lives: 3, ents: [], spawn: 0, inv: 0, shield: 0, t: 0, player: phNew() });
+  renderPhagoHUD();
+}
+function togglePhagoPause() { if (!phState.running) return; phState.paused = !phState.paused; renderPhagoHUD(); }
 function renderPhagoHUD() {
-  const ov = document.getElementById("phOverlay");
-  if (ov) { ov.classList.toggle("hidden", phState.running && !phState.paused); ov.innerHTML = `<div style="font-size:17px;font-weight:900;margin-bottom:8px;">🧫 ${t("ph_title")}</div><button class="btn btn-primary" onclick="startPhagoGame()">${t("sp_start")}</button>`; }
-  drawPhagoFrame();
+  const S = phState; if (!$("phScoreVal")) return;
+  $("phScoreVal").textContent = S.score; $("phSizeVal").textContent = Math.round(S.player.r) + " μm"; $("phShieldVal").textContent = S.shield > 0 ? S.shield.toFixed(1) + "s" : "—";
+  $("phLivesVal").textContent = S.lives > 0 ? "❤️".repeat(S.lives) : "💔"; $("phBestBadge").textContent = LG("Rekord: ", "Рекорд: ", "Best: ") + S.best;
+  if (S.running && S.paused) ovSet("phOverlay", true, "⏸ " + t("sp_pause"), "▶", "startPhagoGame()");
+  else if (!S.running) ovSet("phOverlay", true, "🧫 " + t("ph_title") + (S.score ? `<br>${S.score}` : ""), t("sp_start"), "startPhagoGame()");
+  else $("phOverlay").classList.add("hidden");
 }
-function drawPhagoFrame() {
-  const info = setupHiDpiCanvas("phagoCanvas", 360, 310); if (!info) return;
-  const { ctx, w, h } = info; ctx.fillStyle = "#e0f7fa"; ctx.fillRect(0, 0, w, h);
-  draw3DSphere(ctx, phState.player.x, phState.player.y, phState.player.r, "#ffffff", "#38bdf8", "#0284c7");
-}
-
-function initBlocksGame() { drawBlocksScene(); }
-function drawBlocksScene() {
-  const info = setupHiDpiCanvas("blocksCanvas", 360, 456); if (!info) return;
-  const { ctx, w, h } = info; ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, w, h);
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-    ctx.fillStyle = "#e2e8f0"; ctx.beginPath(); ctx.roundRect(24 + c * 39, 16 + r * 39, 35, 35, 7); ctx.fill();
+function phagoFrame(dt) {
+  const f = G.fit("phagoCanvas", 360, 310); if (!f) return; const { c, x: q } = f, S = phState, p = S.player, tm = performance.now() / 1000;
+  if (!c._b) { c._b = 1; const mv = e => { const [x, y] = G.pt(e, c, 360, 310); phState.player.tx = x; phState.player.ty = y; }; c.addEventListener("pointerdown", e => { c.setPointerCapture(e.pointerId); mv(e); }); c.addEventListener("pointermove", mv); }
+  if (S.running && !S.paused) {
+    S.t += dt; S.inv = Math.max(0, S.inv - dt); S.shield = Math.max(0, S.shield - dt); S.spawn -= dt;
+    p.x += (p.tx - p.x) * Math.min(1, dt * 8); p.y += (p.ty - p.y) * Math.min(1, dt * 8);
+    if (S.spawn <= 0 && S.ents.length < 16) {
+      S.spawn = .55; const side = Math.random() * 4 | 0, a = Math.random(), k = Math.random(), kind = k < .55 ? "b" : k < .72 ? "a" : "v";
+      const x = side === 0 ? -30 : side === 1 ? 390 : a * 360, y = side === 2 ? -30 : side === 3 ? 340 : a * 310, ang = Math.atan2(155 - y + (Math.random() - .5) * 150, 180 - x + (Math.random() - .5) * 150), sp = 25 + Math.random() * 35;
+      S.ents.push({ k: kind, x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: kind === "b" ? 6 + Math.random() * 3 : kind === "a" ? 6 : Math.max(12, p.r * (.6 + Math.random() * 1.1)), ph: Math.random() * 6 });
+    }
+    S.ents = S.ents.filter(e => {
+      e.x += e.vx * dt; e.y += e.vy * dt; if (e.x < -70 || e.x > 430 || e.y < -70 || e.y > 380) return false;
+      if (Math.hypot(e.x - p.x, e.y - p.y) > p.r + e.r * .7) return true;
+      if (e.k === "b") { S.score += 5; p.r = Math.min(46, p.r + .6); }
+      else if (e.k === "a") { S.score += 15; S.shield = 5; }
+      else if (e.r < p.r * .85 || S.shield > 0) { S.score += 30; p.r = Math.min(46, p.r + (e.r < p.r * .85 ? 1.2 : 0)); }
+      else if (S.inv <= 0) { S.lives--; S.inv = 1.5; p.r = Math.max(18, p.r - 3); if (S.lives <= 0) { S.running = false; if (S.score > S.best) { S.best = S.score; bestSet("bc_ph", S.best); } } return true; }
+      else return true;
+      G.burst(e.x, e.y, e.k === "a" ? "#fbbf24" : e.k === "b" ? "#22c55e" : "#ef4444", 9); renderPhagoHUD(); return false;
+    });
+    renderPhagoHUD();
   }
+  G.bg(q, 360, 310, "#e0f7fa", "#a5f3fc");
+  for (let i = 0; i < 9; i++) { q.fillStyle = "rgba(255,255,255,.35)"; q.beginPath(); q.arc((i * 83 + tm * 6) % 380 - 10, 30 + (i * 47) % 260 + Math.sin(tm + i) * 8, 10 + (i % 3) * 7, 0, 7); q.fill(); }
+  S.ents.forEach(e => {
+    if (e.k === "v") { q.strokeStyle = "#b91c1c"; q.lineWidth = 3; for (let i = 0; i < 10; i++) { const a = i * .628 + tm; q.beginPath(); q.moveTo(e.x + Math.cos(a) * e.r, e.y + Math.sin(a) * e.r); q.lineTo(e.x + Math.cos(a) * (e.r + 6), e.y + Math.sin(a) * (e.r + 6)); q.stroke(); } G.orb(q, e.x, e.y, e.r, "#ef4444"); }
+    else if (e.k === "a") { G.orb(q, e.x, e.y, e.r + 2, "#fbbf24"); G.txt(q, "ATF", e.x, e.y, 7, "#78350f"); }
+    else { q.save(); q.translate(e.x, e.y); q.rotate(Math.atan2(e.vy, e.vx)); G.box(q, -e.r * 1.4, -e.r * .7, e.r * 2.8, e.r * 1.4, 2, "#22c55e", e.r * .7); q.restore(); }
+  });
+  q.globalAlpha = S.inv > 0 && ((tm * 12) | 0) % 2 ? .45 : 1;
+  for (let i = 0; i < 7; i++) { const a = i * .9 + tm * 1.5; G.orb(q, p.x + Math.cos(a) * p.r * .85, p.y + Math.sin(a) * p.r * .85, p.r * .3, "#7dd3fc"); }
+  G.orb(q, p.x, p.y, p.r, "#e0f2fe"); G.orb(q, p.x + p.r * .1, p.y + p.r * .1, p.r * .38, "#7c3aed");
+  if (S.shield > 0) { q.strokeStyle = "rgba(251,191,36,.9)"; q.lineWidth = 3; q.beginPath(); q.arc(p.x, p.y, p.r + 7 + Math.sin(tm * 8) * 1.5, 0, 7); q.stroke(); }
+  q.globalAlpha = 1; G.drawFx(q, dt);
 }
 
-let nrState = { running: false, paused: false, score: 0, lives: 5 };
-function startNeuronGame() { nrState.running = true; nrState.paused = false; renderNeuronHUD(); }
-function toggleNeuronPause() { nrState.paused = !nrState.paused; renderNeuronHUD(); }
-function hitNeuronLane(lane) { if (nrState.running) { nrState.score += 10; renderNeuronHUD(); } }
-function renderNeuronHUD() {
-  const sc = document.getElementById("nrScoreVal"); if (sc) sc.textContent = nrState.score;
-  const ov = document.getElementById("nrOverlay");
-  if (ov) { ov.classList.toggle("hidden", nrState.running && !nrState.paused); ov.innerHTML = `<div style="font-size:17px;font-weight:900;margin-bottom:8px;">⚡ ${t("nr_title")}</div><button class="btn btn-primary" onclick="startNeuronGame()">${t("sp_start")}</button>`; }
-  drawNeuronFrame();
+/* ==================== GAME 7: BIO-BLOKLAR (8x8 drag & drop, 3D blocks) ==================== */
+const BSH = [[[1]], [[1, 1]], [[1], [1]], [[1, 1, 1]], [[1], [1], [1]], [[1, 1], [1, 1]], [[1, 1, 1, 1]], [[1], [1], [1], [1]], [[1, 0], [1, 1]], [[1, 1], [1, 0]], [[0, 1], [1, 1]], [[1, 1], [0, 1]], [[1, 1, 1], [1, 1, 1], [1, 1, 1]], [[1, 1, 1], [0, 1, 0]]];
+const BCOL = ["#10b981", "#0ea5e9", "#f59e0b", "#f43f5e", "#8b5cf6", "#14b8a6", "#ec4899"];
+const BLK = { g: Array(64).fill(0), tray: [], score: 0, best: bestGet("bc_blk"), combo: 1, lines: 0, over: false, drag: null, clr: [] };
+const blkFits = (sh_, r, c) => r >= 0 && c >= 0 && r + sh_.length <= 8 && c + sh_[0].length <= 8 && sh_.every((row, i) => row.every((v, j) => !v || !BLK.g[(r + i) * 8 + c + j]));
+const blkSlotX = i => 60 + i * 120;
+function blkRefill() { BLK.tray = [0, 1, 2].map(() => ({ s: BSH[Math.random() * BSH.length | 0], c: 1 + (Math.random() * 7 | 0) })); }
+function initBlocksGame() { Object.assign(BLK, { g: Array(64).fill(0), score: 0, combo: 1, lines: 0, over: false, drag: null, clr: [] }); blkRefill(); $("blkOverlay").classList.add("hidden"); blkHud(); }
+function blkHud() { if (!$("blkScoreVal")) return; $("blkScoreVal").textContent = BLK.score; $("blkComboVal").textContent = "×" + BLK.combo; $("blkLinesVal").textContent = BLK.lines; $("blkBestBadge").textContent = LG("Rekord: ", "Рекорд: ", "Best: ") + BLK.best; }
+function blkPlace(i, r, c) {
+  const p = BLK.tray[i]; let n = 0;
+  p.s.forEach((row, a) => row.forEach((v, b) => { if (v) { BLK.g[(r + a) * 8 + c + b] = p.c; n++; } }));
+  BLK.tray[i] = null; const full = new Set();
+  for (let a = 0; a < 8; a++) { if ([...Array(8)].every((_, b) => BLK.g[a * 8 + b])) for (let b = 0; b < 8; b++) full.add(a * 8 + b); if ([...Array(8)].every((_, b) => BLK.g[b * 8 + a])) for (let b = 0; b < 8; b++) full.add(b * 8 + a); }
+  const lines = [0, 1, 2, 3, 4, 5, 6, 7].filter(a => [...Array(8)].every((_, b) => BLK.g[a * 8 + b])).length + [0, 1, 2, 3, 4, 5, 6, 7].filter(a => [...Array(8)].every((_, b) => BLK.g[b * 8 + a])).length;
+  full.forEach(k => { BLK.clr.push({ k, c: BLK.g[k], t: 0 }); G.burst(24 + (k % 8) * 39 + 19, 16 + ((k / 8) | 0) * 39 + 19, BCOL[BLK.g[k] - 1], 5); BLK.g[k] = 0; });
+  BLK.combo = lines ? BLK.combo + 1 : 1; BLK.lines += lines; BLK.score += n + lines * 10 * BLK.combo;
+  if (BLK.score > BLK.best) { BLK.best = BLK.score; bestSet("bc_blk", BLK.best); }
+  if (BLK.tray.every(x => !x)) blkRefill();
+  if (!BLK.tray.some(x => x && [...Array(64)].some((_, k) => blkFits(x.s, (k / 8) | 0, k % 8)))) { BLK.over = true; ovSet("blkOverlay", true, "💔 " + LG("O‘yin tugadi", "Игра окончена", "Game over") + `<br>${BLK.score}`, "↺", "initBlocksGame()"); }
+  blkHud();
 }
-function drawNeuronFrame() {
-  const info = setupHiDpiCanvas("neuronCanvas", 360, 315); if (!info) return;
-  const { ctx, w, h } = info; ctx.fillStyle = "#f5f3ff"; ctx.fillRect(0, 0, w, h);
+function blkPiece(q, p, cx, cy, cs) { const w = p.s[0].length * cs, h = p.s.length * cs; p.s.forEach((row, a) => row.forEach((v, b) => { if (v) G.box(q, cx - w / 2 + b * cs + 1.5, cy - h / 2 + a * cs + 1.5, cs - 3, cs - 3, 3, BCOL[p.c - 1], cs * .2); })); }
+function drawBlocksScene() { blkDraw(0); }
+function blkDraw(dt) {
+  const f = G.fit("blocksCanvas", 360, 456); if (!f) return; const { c, x: q } = f, B = BLK;
+  if (!c._b) {
+    c._b = 1;
+    c.addEventListener("pointerdown", e => { if (B.over) return; const [x, y] = G.pt(e, c, 360, 456); for (let i = 0; i < 3; i++) if (B.tray[i] && Math.abs(x - blkSlotX(i)) < 58 && y > 336) { c.setPointerCapture(e.pointerId); B.drag = { i, x, y }; } });
+    c.addEventListener("pointermove", e => { if (B.drag) { const [x, y] = G.pt(e, c, 360, 456); B.drag.x = x; B.drag.y = y; } });
+    c.addEventListener("pointerup", () => { const d = B.drag; B.drag = null; if (!d) return; const p = B.tray[d.i], s = blkSnap(d); if (s && blkFits(p.s, s[0], s[1])) blkPlace(d.i, s[0], s[1]); });
+    c.addEventListener("pointercancel", () => B.drag = null);
+  }
+  G.bg(q, 360, 456, "#f0fdfa", "#ccfbf1");
+  for (let i = 0; i < 64; i++) G.box(q, 24 + (i % 8) * 39, 16 + ((i / 8) | 0) * 39, 35, 35, 2, "#cbd5e1", 7);
+  for (let i = 0; i < 64; i++) if (B.g[i]) G.box(q, 24 + (i % 8) * 39, 16 + ((i / 8) | 0) * 39, 35, 35, 4, BCOL[B.g[i] - 1], 7);
+  B.clr = B.clr.filter(a => (a.t += dt) < .3); B.clr.forEach(a => { const k = 1 - a.t / .3, cx = 24 + (a.k % 8) * 39 + 17.5, cy = 16 + ((a.k / 8) | 0) * 39 + 17.5; q.globalAlpha = k; G.box(q, cx - 17.5 * k, cy - 17.5 * k, 35 * k, 35 * k, 3, BCOL[a.c - 1], 7); q.globalAlpha = 1; });
+  if (B.drag) { const p = B.tray[B.drag.i], s = blkSnap(B.drag); if (s && blkFits(p.s, s[0], s[1])) { q.globalAlpha = .4; p.s.forEach((row, a) => row.forEach((v, b) => { if (v) G.box(q, 24 + (s[1] + b) * 39, 16 + (s[0] + a) * 39, 35, 35, 2, BCOL[p.c - 1], 7); })); q.globalAlpha = 1; } }
+  q.fillStyle = "rgba(14,165,233,.12)"; q.beginPath(); q.roundRect(10, 344, 340, 100, 16); q.fill();
+  B.tray.forEach((p, i) => { if (p && !(B.drag && B.drag.i === i)) blkPiece(q, p, blkSlotX(i), 394, 24); });
+  if (B.drag) blkPiece(q, B.tray[B.drag.i], B.drag.x, B.drag.y - 56, 39);
+  G.drawFx(q, dt);
+}
+function blkSnap(d) { const p = BLK.tray[d.i]; return [Math.round((d.y - 56 - p.s.length * 19.5 - 16) / 39), Math.round((d.x - p.s[0].length * 19.5 - 24) / 39)]; }
+
+/* ==================== GAME 8: NEYRON RITMI (3D axon lanes, rhythm) ==================== */
+const NRC = ["#10b981", "#0ea5e9", "#8b5cf6", "#f97316"], NHIT = 255;
+let nrState = { running: false, paused: false, score: 0, best: bestGet("bc_nr"), lives: 5, combo: 0, speed: 1, notes: [], spawn: 0, t: 0, flash: [0, 0, 0, 0], grade: "", gt: 0 };
+function startNeuronGame() {
+  const S = nrState; if (S.running && S.paused) S.paused = false;
+  else Object.assign(S, { running: true, paused: false, score: 0, lives: 5, combo: 0, speed: 1, notes: [], spawn: .5, t: 0, grade: "" });
+  renderNeuronHUD();
+}
+function toggleNeuronPause() { if (!nrState.running) return; nrState.paused = !nrState.paused; renderNeuronHUD(); }
+function hitNeuronLane(l) {
+  const S = nrState; if (!S.running || S.paused) return; S.flash[l] = .2;
+  let n = null; S.notes.forEach(o => { if (o.l === l && Math.abs(o.y - NHIT) < 36 && (!n || Math.abs(o.y - NHIT) < Math.abs(n.y - NHIT))) n = o; });
+  if (n) { const perfect = Math.abs(n.y - NHIT) < 13; S.combo++; S.score += (perfect ? 20 : 10) * (1 + Math.min(4, S.combo / 10 | 0)); S.grade = perfect ? "PERFECT" : "GOOD"; S.gt = .5; G.burst(l * 90 + 45, NHIT, NRC[l], 12); S.notes = S.notes.filter(o => o !== n); }
+  else { S.combo = 0; S.grade = "MISS"; S.gt = .4; }
+  renderNeuronHUD();
+}
+function renderNeuronHUD() {
+  const S = nrState; if (!$("nrScoreVal")) return;
+  $("nrScoreVal").textContent = S.score; $("nrComboVal").textContent = S.combo; $("nrSpeedVal").textContent = S.speed.toFixed(1) + "×"; $("nrLivesVal").textContent = S.lives + "/5"; $("nrBestBadge").textContent = LG("Rekord: ", "Рекорд: ", "Best: ") + S.best;
+  if (S.running && S.paused) ovSet("nrOverlay", true, "⏸ " + t("sp_pause"), "▶", "startNeuronGame()");
+  else if (!S.running) ovSet("nrOverlay", true, "⚡ " + t("nr_title") + (S.score ? `<br>${S.score}` : ""), t("sp_start"), "startNeuronGame()");
+  else $("nrOverlay").classList.add("hidden");
+}
+function neuronFrame(dt) {
+  const f = G.fit("neuronCanvas", 360, 315); if (!f) return; const q = f.x, S = nrState, tm = performance.now() / 1000;
+  if (S.running && !S.paused) {
+    S.t += dt; S.speed = Math.min(2.6, 1 + S.t / 45); S.spawn -= dt;
+    if (S.spawn <= 0) { S.spawn = Math.max(.36, .85 / S.speed) * (.8 + Math.random() * .4); S.notes.push({ l: Math.random() * 4 | 0, y: -16 }); }
+    S.notes.forEach(o => o.y += 150 * S.speed * dt);
+    const miss = S.notes.filter(o => o.y > NHIT + 40);
+    if (miss.length) { S.notes = S.notes.filter(o => o.y <= NHIT + 40); S.lives -= miss.length; S.combo = 0; S.grade = "MISS"; S.gt = .4; if (S.lives <= 0) { S.lives = 0; S.running = false; if (S.score > S.best) { S.best = S.score; bestSet("bc_nr", S.best); } } renderNeuronHUD(); }
+    if (((S.t * 10) | 0) % 5 === 0) $("nrSpeedVal").textContent = S.speed.toFixed(1) + "×";
+  }
+  G.bg(q, 360, 315, "#f5f3ff", "#ddd6fe");
+  for (let l = 0; l < 4; l++) {
+    const x = l * 90, g = q.createLinearGradient(x, 0, x + 90, 0); g.addColorStop(0, sh(NRC[l], .75)); g.addColorStop(.5, sh(NRC[l], .9)); g.addColorStop(1, sh(NRC[l], .7));
+    q.fillStyle = g; q.beginPath(); q.roundRect(x + 8, 0, 74, 315, 14); q.fill(); S.flash[l] = Math.max(0, S.flash[l] - dt);
+    if (S.flash[l]) { q.fillStyle = `rgba(255,255,255,${S.flash[l] * 3})`; q.beginPath(); q.roundRect(x + 8, 0, 74, 315, 14); q.fill(); }
+    G.box(q, x + 14, NHIT - 14, 62, 28, 3, NRC[l], 12);
+  }
+  S.notes.forEach(o => { const x = o.l * 90 + 45; G.orb(q, x, o.y, 15 + Math.sin(tm * 10 + o.l) * 1.2, NRC[o.l]); G.txt(q, "⚡", x, o.y + 1, 14, "#fff"); });
+  if (S.gt > 0) { S.gt -= dt; G.txt(q, S.grade, 180, 120, 24, S.grade === "MISS" ? "#dc2626" : "#7c3aed"); }
+  G.drawFx(q, dt);
 }
 
 function switchGameSub(sub) {
-  activeGameSub = sub;
-  const map = { "2048": ["subGame2048","game-2048-card"], "match3": ["subGameMatch3","game-match3-card"], "quest": ["subGameQuest","game-quest-card"], "sprint": ["subGameSprint","game-sprint-card"], "detective": ["subGameDetective","game-detective-card"], "phago": ["subGamePhago","game-phago-card"], "blocks": ["subGameBlocks","game-blocks-card"], "neuron": ["subGameNeuron","game-neuron-card"] };
-  Object.entries(map).forEach(([k, [b, c]]) => { document.getElementById(b).classList.toggle("active", k === sub); document.getElementById(c).classList.toggle("hidden", k !== sub); });
+  activeGameSub = sub; pauseLiveGameLoops(); G.fx = [];
+  const map = { "2048": ["subGame2048", "game-2048-card"], "match3": ["subGameMatch3", "game-match3-card"], "quest": ["subGameQuest", "game-quest-card"], "sprint": ["subGameSprint", "game-sprint-card"], "detective": ["subGameDetective", "game-detective-card"], "phago": ["subGamePhago", "game-phago-card"], "blocks": ["subGameBlocks", "game-blocks-card"], "neuron": ["subGameNeuron", "game-neuron-card"] };
+  Object.entries(map).forEach(([k, [b, c]]) => { $(b).classList.toggle("active", k === sub); $(c).classList.toggle("hidden", k !== sub); });
   if (sub === "quest") renderBioQuest();
 }
-function pauseLiveGameLoops() { spState.paused = true; phState.paused = true; nrState.paused = true; }
+function pauseLiveGameLoops() {
+  [spState, phState, nrState].forEach(s => { if (s.running) s.paused = true; });
+  renderSprintUI(); renderPhagoHUD(); renderNeuronHUD();
+}
 
 /* ==================== MASTER 60FPS HIDPI ANIMATION LOOP ==================== */
 let lastMasterTs = performance.now();
@@ -4627,7 +4919,7 @@ function masterAnimLoop(now) {
     else if (activeLabKey === "resp") renderLabRespCanvas(dt);
     else if (activeLabKey === "plasmid") renderLabPlasmidCanvas(dt);
     else if (activeLabKey === "protein") renderLabProteinCanvas(dt);
-  }
+  } else if (activeMainSec === "game") gameFrame(dt, now);
   requestAnimationFrame(masterAnimLoop);
 }
 
