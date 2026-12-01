@@ -369,27 +369,141 @@
     .m3-boost-btn { background: linear-gradient(180deg, #fb923c, #ea580c); border: 1.5px solid #fed7aa; border-radius: 13px; padding: 6px 4px; color: #fff; font-size: 11px; font-weight: 900; cursor: pointer; }
     .m3-overlay { position: absolute; inset: 0; background: rgba(240, 249, 255, 0.94); backdrop-filter: blur(4px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; z-index: 20; border-radius: 16px; color: #0c4a6e; }
 
-    /* GAME 3: BIO-KVEST */
-    .quest-shell { background: linear-gradient(180deg, #ecfeff 0%, #e0f2fe 52%, #ecfdf5 100%); border-radius: 22px; padding: 10px; border: 2px solid #7dd3fc; position: relative; overflow: hidden; }
-    .quest-hud { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: rgba(255, 255, 255, 0.94); border: 1.5px solid #bae6fd; border-radius: 14px; padding: 6px 9px; margin-bottom: 8px; }
+    /* ==================== GAME 3: BIO-KVEST ESCAPE ROOM (3D GLOSSY DAYLIGHT CANVAS) ==================== */
+    .quest-shell {
+      background: linear-gradient(180deg, #ecfeff 0%, #e0f2fe 52%, #ecfdf5 100%);
+      border-radius: 22px;
+      padding: 10px;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.14), inset 0 2px 6px rgba(255,255,255,0.75);
+      color: #0f172a;
+      position: relative;
+      overflow: hidden;
+    }
+    .quest-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 8px rgba(14, 165, 233, 0.08);
+    }
     .quest-room-title { font-size: 12.2px; font-weight: 900; color: #047857; }
-    .quest-timer { background: #fef3c7; border: 1.5px solid #f59e0b; color: #b45309; font-family: monospace; font-size: 12.5px; font-weight: 900; padding: 2px 8px; border-radius: 9px; }
-    .quest-hint-btn { background: linear-gradient(180deg, #fb923c, #ea580c); border: 1.5px solid #fed7aa; color: #fff; font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 10px; cursor: pointer; }
-    .quest-main-area { display: grid; grid-template-columns: 60px 1fr; gap: 7px; }
-    .quest-inv-bar { background: rgba(255, 255, 255, 0.92); border: 1.5px solid #bae6fd; border-radius: 15px; padding: 6px 4px; display: flex; flex-direction: column; gap: 5px; }
-    .quest-inv-lbl { font-size: 8.2px; font-weight: 900; text-align: center; color: #0284c7; text-transform: uppercase; }
-    .quest-slot { aspect-ratio: 1 / 1; border-radius: 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 3px; }
-    .quest-slot.filled { background: #ecfdf5; border: 1.8px solid #10b981; }
-    .quest-slot.selected { border-color: #f97316; background: #ffedd5; }
-    .quest-slot svg { width: 26px; height: 26px; }
-    .quest-slot span { font-size: 7.4px; font-weight: 800; color: #0f172a; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .quest-room-view { background: #e0f7fa; border: 2.2px solid #38bdf8; border-radius: 17px; overflow: hidden; }
-    .quest-room-view canvas { display: block; width: 100%; height: auto; cursor: pointer; }
-    .quest-msg-bar { background: rgba(255, 255, 255, 0.96); border: 1.5px solid #bae6fd; border-radius: 13px; padding: 7px 10px; margin-top: 8px; font-size: 12px; font-weight: 600; min-height: 38px; }
-    .quest-zoom-overlay { position: absolute; inset: 0; background: rgba(240, 253, 250, 0.98); z-index: 25; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 19px; border: 2px solid #7dd3fc; }
-    .quest-keypad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px; }
-    .quest-key { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 8px 4px; font-size: 14px; font-weight: 900; cursor: pointer; }
-    .quest-disp { background: #d1fae5; border: 2px solid #10b981; color: #065f46; font-family: monospace; font-size: 21px; font-weight: 900; text-align: center; padding: 6px; border-radius: 12px; letter-spacing: 5px; margin-top: 6px; }
+    .quest-timer {
+      background: linear-gradient(180deg, #fffbeb, #fef3c7); border: 1.5px solid #f59e0b; color: #b45309;
+      font-family: "Courier New", monospace; font-size: 12.5px; font-weight: 900;
+      padding: 2px 8px; border-radius: 9px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.8);
+    }
+    .quest-hint-btn {
+      background: linear-gradient(180deg, #fb923c, #ea580c);
+      border: 1.5px solid #fed7aa;
+      color: #fff; font-size: 11px; font-weight: 900;
+      padding: 4px 9px; border-radius: 10px; cursor: pointer;
+      box-shadow: 0 2px 0 #c2410c;
+    }
+    .quest-hint-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #c2410c; }
+    .quest-main-area {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .quest-inv-bar {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #bae6fd;
+      border-radius: 15px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: inset 0 1px 4px rgba(14, 165, 233, 0.08);
+    }
+    .quest-inv-lbl {
+      font-size: 8.2px; font-weight: 900; text-align: center; color: #0284c7; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .quest-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      border: 1.5px dashed #cbd5e1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; position: relative; padding: 3px;
+      transition: all 0.16s ease;
+    }
+    .quest-slot.filled {
+      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 55%, #e0f2fe 100%);
+      border: 1.8px solid #10b981;
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.18), inset 0 1px 2px rgba(255,255,255,0.9);
+    }
+    .quest-slot.selected {
+      border-color: #f97316;
+      background: linear-gradient(145deg, #fffbeb, #ffedd5);
+      box-shadow: 0 0 0 2.5px #fb923c, 0 4px 10px rgba(249, 115, 22, 0.25);
+      transform: scale(1.06);
+    }
+    .quest-slot svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(15,23,42,0.16)); }
+    .quest-slot span {
+      font-size: 7.4px; font-weight: 800; color: #0f172a; line-height: 1.05; margin-top: 2px;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .quest-room-view {
+      background: #e0f7fa;
+      border: 2.2px solid #38bdf8;
+      border-radius: 17px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.15), inset 0 2px 8px rgba(255,255,255,0.6);
+    }
+    .quest-room-view canvas {
+      display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; cursor: pointer;
+    }
+    .quest-msg-bar {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #bae6fd;
+      border-radius: 13px;
+      padding: 7px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f172a;
+      min-height: 38px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.07);
+    }
+    .quest-zoom-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(240, 253, 250, 0.98) 0%, rgba(240, 249, 255, 0.98) 100%);
+      backdrop-filter: blur(6px);
+      z-index: 25;
+      padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: 19px;
+      color: #0f172a;
+      border: 2px solid #7dd3fc;
+    }
+    .quest-keypad {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px;
+    }
+    .quest-key {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1.5px solid #cbd5e1; color: #0f172a;
+      border-radius: 11px; padding: 8px 4px; font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.06s ease;
+    }
+    .quest-key:active { background: #d1fae5; border-color: #10b981; transform: translateY(2px); box-shadow: 0 1px 0 #10b981; }
+    .quest-disp {
+      background: linear-gradient(180deg, #ecfdf5, #d1fae5); border: 2px solid #10b981; color: #065f46;
+      font-family: "Courier New", monospace; font-size: 21px; font-weight: 900;
+      text-align: center; padding: 6px; border-radius: 12px; letter-spacing: 5px;
+      margin-top: 6px;
+      box-shadow: inset 0 2px 4px rgba(5, 150, 105, 0.14);
+    }
 
     /* GAME 4 - 8 */
     .sprint-shell { background: linear-gradient(180deg, #f0fdfa 0%, #e0f2fe 100%); border: 2px solid #5eead4; border-radius: 22px; padding: 10px; position: relative; overflow: hidden; }
@@ -1469,7 +1583,7 @@
       </div>
     </div>
 
-    <!-- GAME 3: BIO-KVEST ESCAPE ROOM (FULL 2-ROOM LOCALIZED) -->
+      <!-- GAME 3: BIO-KVEST ESCAPE ROOM -->
     <div id="game-quest-card" class="card hidden">
       <div class="card-head">
         <div>
@@ -1478,22 +1592,32 @@
         </div>
         <span class="badge-pill" id="bqStepBadge">0 / 3</span>
       </div>
+
       <div class="quest-shell">
         <div class="quest-hud">
           <span class="quest-room-title" id="bqRoomTitle">Bio-Kvest: 1-xona</span>
           <span class="quest-timer" id="bqTimerVal">00:00</span>
           <button class="quest-hint-btn" onclick="showBioQuestHint()">💡 <span data-i18n="bq_hint">Yordam</span></button>
         </div>
+
         <div class="quest-main-area">
           <div class="quest-inv-bar">
             <div class="quest-inv-lbl" data-i18n="bq_inv">Inventar</div>
             <div id="bqInvSlots" style="display:flex;flex-direction:column;gap:5px;"></div>
           </div>
-          <div class="quest-room-view"><canvas id="bqRoomCanvas" width="300" height="335"></canvas></div>
+
+          <div class="quest-room-view">
+            <canvas id="bqRoomCanvas" width="300" height="335"></canvas>
+          </div>
         </div>
-        <div class="quest-msg-bar"><span id="bqMsgText"></span></div>
+
+        <div class="quest-msg-bar">
+          <span id="bqMsgText">🔍 Laboratoriyani ko‘zdan kechiring va miltillayotgan nuqtalarni bosing!</span>
+        </div>
+
         <div id="bqZoomModal" class="quest-zoom-overlay hidden"></div>
       </div>
+
       <div class="btn-row">
         <button class="btn btn-primary" onclick="resetBioQuest()" data-i18n="g2048_new">Yangi o‘yin</button>
         <button class="btn btn-soft" onclick="showBioQuestHint()">💡 <span data-i18n="bq_hint">Yordam</span></button>
@@ -4487,175 +4611,1315 @@ function drawM3(dt) {
   if (S.armedBooster) G.txt(q, S.armedBooster === "row" ? "⚡ →" : "💥 3×3", 175, 12, 13, "#ea580c");
 }
 
-/* ==================== GAME 3: BIO-KVEST ESCAPE ROOM (FULL 2-ROOM TRILINGUAL) ==================== */
+/* ==================== GAME 3: BIO-KVEST ESCAPE ROOM (ULTRA-HD 60FPS 3D GLOSSY CANVAS) ==================== */
 let bqState = {
-  room: 1, seconds: 0, time: 0, inventory: [], selectedItem: null,
-  slidePlaced: false, puzzle1Solved: false, puzzle2Solved: false, puzzle3Solved: false,
-  r2BloodSolved: false, r2CrossSolved: false, r2EcoSolved: false, inputBuf: ""
+  room: 1,
+  seconds: 0,
+  time: 0,
+  lastTs: 0,
+  inventory: [],
+  selectedItem: null,
+  slidePlaced: false,
+  noteRead: false,
+  codeTableRead: false,
+  puzzle1Solved: false,
+  puzzle2Solved: false,
+  puzzle3Solved: false,
+  r2SampleTaken: false,
+  r2BloodSolved: false,
+  r2CrossSolved: false,
+  r2EcoSolved: false,
+  inputBuf: "",
+  activeZoom: null,
+  safeOpenAnim: 0,
+  doorOpenAnim: 0,
+  r2DoorAnim: 0,
+  motes: Array.from({ length: 16 }, () => ({
+    x: Math.random() * 300, y: Math.random() * 320,
+    r: 1.2 + Math.random() * 2.2, vx: 0.08 + Math.random() * 0.18, vy: -0.06 - Math.random() * 0.14, a: 0.25 + Math.random() * 0.5
+  })),
+  bubbles: Array.from({ length: 9 }, (_, i) => ({
+    x: 24 + (i % 3) * 14 + Math.random() * 6,
+    y: 100 + Math.random() * 25,
+    r: 1.2 + Math.random() * 1.8,
+    spd: 0.25 + Math.random() * 0.35
+  })),
+  sparks: [],
+  ripples: []
 };
+
 const BQ_ITEMS_META = {
-  slide: { id: "slide", uz: "Slayd", ru: "Слайд", en: "Slide", svg: `<svg viewBox="0 0 36 36"><rect x="3" y="10" width="30" height="16" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><circle cx="18" cy="18" r="4" fill="#10b981"/></svg>` },
-  safekey: { id: "safekey", uz: "Kalit", ru: "Ключ", en: "Safe Key", svg: `<svg viewBox="0 0 36 36"><circle cx="12" cy="18" r="7" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/><path d="M18 16h13v4h-3v3h-3v-3h-5z" fill="#f59e0b"/></svg>` },
-  card: { id: "card", uz: "ID-karta", ru: "Карта", en: "ID Card", svg: `<svg viewBox="0 0 36 36"><rect x="4" y="8" width="28" height="20" rx="4" fill="#0284c7" stroke="#fff" stroke-width="1.8"/></svg>` },
-  pipette: { id: "pipette", uz: "Pipetka", ru: "Пипетка", en: "Pipette", svg: `<svg viewBox="0 0 36 36"><path d="M24 5l7 7-17 17-6 2 2-6z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/></svg>` },
-  lens: { id: "lens", uz: "Lupa", ru: "Лупа", en: "Lens", svg: `<svg viewBox="0 0 36 36"><circle cx="15" cy="15" r="9" fill="#d1fae5" stroke="#10b981" stroke-width="3"/><line x1="22" y1="22" x2="31" y2="31" stroke="#047857" stroke-width="4"/></svg>` },
-  doorkey: { id: "doorkey", uz: "Kalit", ru: "Ключ", en: "Door Key", svg: `<svg viewBox="0 0 36 36"><circle cx="13" cy="14" r="7" fill="#10b981" stroke="#fff" stroke-width="1.8"/><path d="M18 19l12 12-3 2-11-11z" fill="#059669"/></svg>` }
+  slide: {
+    id: "slide", uz: "Slayd", ru: "Слайд", en: "Slide",
+    svg: `<svg viewBox="0 0 36 36"><rect x="3" y="10" width="30" height="16" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><rect x="5" y="12" width="26" height="5" rx="2" fill="rgba(255,255,255,0.75)"/><ellipse cx="18" cy="18" rx="6" ry="4.5" fill="#10b981" stroke="#fff" stroke-width="1.2"/><circle cx="16.5" cy="18" r="1.6" fill="#f43f5e"/><circle cx="19.5" cy="18" r="1.6" fill="#0ea5e9"/></svg>`
+  },
+  safekey: {
+    id: "safekey", uz: "Seyf kalit", ru: "Ключ", en: "Safe Key",
+    svg: `<svg viewBox="0 0 36 36"><defs><linearGradient id="bkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><circle cx="12" cy="18" r="7" fill="url(#bkG)" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="18" r="2.6" fill="#fffbeb"/><path d="M18 16h13v4h-3v3h-3v-3h-2v2h-3v-2h-2z" fill="url(#bkG)" stroke="#b45309" stroke-width="1"/></svg>`
+  },
+  card: {
+    id: "card", uz: "ID-karta", ru: "Карта", en: "ID Card",
+    svg: `<svg viewBox="0 0 36 36"><defs><linearGradient id="bcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect x="4" y="8" width="28" height="20" rx="4.5" fill="url(#bcG)" stroke="#fff" stroke-width="1.8"/><rect x="8" y="13" width="7" height="6" rx="1.5" fill="#fde047"/><line x1="18" y1="14" x2="28" y2="14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="19" x2="25" y2="19" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="24" x2="28" y2="24" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/></svg>`
+  },
+  pipette: {
+    id: "pipette", uz: "Pipetka", ru: "Пипетка", en: "Pipette",
+    svg: `<svg viewBox="0 0 36 36"><path d="M24 5l7 7-4 4-7-7z" fill="#f43f5e" stroke="#fff" stroke-width="1.4"/><path d="M21 10l5 5-13 13-6 2 2-6z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><path d="M12 22l4 4-4 4-3 1 1-3z" fill="#38bdf8"/></svg>`
+  },
+  lens: {
+    id: "lens", uz: "Lupa", ru: "Лупа", en: "Lens",
+    svg: `<svg viewBox="0 0 36 36"><line x1="22" y1="22" x2="31" y2="31" stroke="#047857" stroke-width="4.5" stroke-linecap="round"/><circle cx="15" cy="15" r="9.5" fill="#d1fae5" stroke="#10b981" stroke-width="3"/><path d="M11 11a5.5 5.5 0 0 1 7 -1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
+  },
+  doorkey: {
+    id: "doorkey", uz: "Kalit", ru: "Ключ", en: "Door Key",
+    svg: `<svg viewBox="0 0 36 36"><circle cx="13" cy="14" r="7.5" fill="#34d399" stroke="#fff" stroke-width="1.8"/><circle cx="13" cy="14" r="2.8" fill="#ecfdf5"/><path d="M18.5 19.5L30 31l-3 2-2.5-2.5-2 2-2.5-2.5 2-2-6-6z" fill="#059669" stroke="#fff" stroke-width="1.2"/></svg>`
+  }
 };
-function addBqItem(k) { if (!bqState.inventory.some(x => x.id === k)) { bqState.inventory.push(BQ_ITEMS_META[k]); bqState.selectedItem = k; } }
-function removeBqItem(k) { bqState.inventory = bqState.inventory.filter(x => x.id !== k); if (bqState.selectedItem === k) bqState.selectedItem = null; }
-function resetBioQuest() {
-  bqState = { room: 1, seconds: 0, time: 0, inventory: [], selectedItem: null, slidePlaced: false, puzzle1Solved: false, puzzle2Solved: false, puzzle3Solved: false, r2BloodSolved: false, r2CrossSolved: false, r2EcoSolved: false, inputBuf: "" };
+
+function spawnBqSparks(x, y, col, count) {
+  for (let i = 0; i < (count || 16); i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.2 + Math.random() * 2.8;
+    bqState.sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2 + Math.random() * 2.8, col, life: 1 });
+  }
+  bqState.ripples.push({ x, y, r: 8, col, life: 1 });
+}
+
+function addBqItem(key) {
+  if (!bqState.inventory.some(x => x.id === key)) {
+    bqState.inventory.push(BQ_ITEMS_META[key]);
+    bqState.selectedItem = key;
+  }
+}
+function removeBqItem(key) {
+  bqState.inventory = bqState.inventory.filter(x => x.id !== key);
+  if (bqState.selectedItem === key) bqState.selectedItem = null;
+}
+
+function resetBioQuest(roomNum) {
+  const r = roomNum || 1;
+  bqState.room = r;
+  bqState.seconds = 0;
+  bqState.inventory = [];
+  bqState.selectedItem = null;
+  bqState.slidePlaced = false;
+  bqState.noteRead = false;
+  bqState.codeTableRead = false;
+  bqState.puzzle1Solved = false;
+  bqState.puzzle2Solved = false;
+  bqState.puzzle3Solved = false;
+  bqState.r2SampleTaken = false;
+  bqState.r2BloodSolved = false;
+  bqState.r2CrossSolved = false;
+  bqState.r2EcoSolved = false;
+  bqState.inputBuf = "";
+  bqState.activeZoom = null;
+  bqState.safeOpenAnim = 0;
+  bqState.doorOpenAnim = 0;
+  bqState.r2DoorAnim = 0;
+  bqState.sparks = [];
+  bqState.ripples = [];
   closeBqZoom();
-  setBqMessage(currentLang === "ru" ? "🔍 Осмотрите лабораторию и нажимайте на сияющие оранжевые метки!" : (currentLang === "en" ? "🔍 Explore the lab and tap the glowing orange beacons!" : "🔍 Laboratoriyani ko‘zdan kechiring va yorqin to‘q sariq nuqtalarni bosing!"));
+  setBqMessage(
+    currentLang === "ru" ? "🔍 Осмотрите лабораторию и нажимайте на сияющие оранжевые метки!"
+    : (currentLang === "en" ? "🔍 Explore the bright lab and tap the glowing orange beacons!"
+    : "🔍 Laboratoriyani ko‘zdan kechiring va miltillayotgan yorqin nuqtalarni bosing!")
+  );
   renderBioQuest();
 }
-function setBqMessage(txt) { const el = document.getElementById("bqMsgText"); if (el) el.innerHTML = txt; }
-function closeBqZoom() { const m = document.getElementById("bqZoomModal"); if (m) m.classList.add("hidden"); bqState.inputBuf = ""; }
-function bqPressKey(ch) {
-  if (ch === "⌫") bqState.inputBuf = "";
-  else if (bqState.inputBuf.length < 5) bqState.inputBuf += ch;
-  const d = document.getElementById("bqKeypadDisp"); if (d) d.textContent = bqState.inputBuf || "—";
+
+function setBqMessage(txt) {
+  const el = document.getElementById("bqMsgText");
+  if (el) el.innerHTML = txt;
 }
+
+function selectBqInv(id) {
+  bqState.selectedItem = (bqState.selectedItem === id) ? null : id;
+  renderBioQuest();
+}
+
 function showBioQuestHint() {
   const L = currentLang;
+  let hint = "";
   if (bqState.room === 1) {
-    if (!bqState.puzzle1Solved) setBqMessage(L === "ru" ? "💡 Возьмите слайд из шкафа слева → нажмите микроскоп → Анафаза (2n=4 → 4n=8, 4c=8 → код 88)." : (L === "en" ? "💡 Take slide from left cabinet → tap microscope → Anaphase (2n=4 → 4n=8, 4c=8 → code 88)." : "💡 Chap javondan slaydni oling → mikroskopni bosing → Anafaza (2n=4 → 4n=8, 4c=8 → kod 88)."));
-    else if (!bqState.puzzle2Solved) setBqMessage(L === "ru" ? "💡 В тетради: N=800, A=240 ⇒ G=(800-480)/2=160. Откройте сейф кодом 160!" : (L === "en" ? "💡 Notebook: N=800, A=240 ⇒ G=(800-480)/2=160. Unlock safe with 160!" : "💡 Daftarda: N=800, A=240 ⇒ G=(800-480)/2=160. Seyfni 160 bilan oching!"));
-    else if (!bqState.puzzle3Solved) setBqMessage(L === "ru" ? "💡 Монитор: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → код MFA!" : (L === "en" ? "💡 Monitor: AUG→Met(M), UUU→Phe(F), GCA→Ala(A) → code MFA!" : "💡 Monitor: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → kod MFA!"));
-    else setBqMessage(L === "ru" ? "💡 Нажмите на открытую дверь справа!" : (L === "en" ? "💡 Tap the unlocked door on the right!" : "💡 O‘ngdagi ochilgan eshikni bosing!"));
-  } else {
-    if (!bqState.r2BloodSolved) setBqMessage(L === "ru" ? "💡 Возьмите пипетку слева → анализ крови: Iᴬi⁰ × Iᴮi⁰ (4 AB0) и Dd × dd (2 Rh) → код 42." : (L === "en" ? "💡 Pick up pipette → blood test: Iᴬi⁰ × Iᴮi⁰ (4 ABO) and Dd × dd (2 Rh) → code 42." : "💡 Pipetkani oling → qon tahlili: Iᴬi⁰ × Iᴮi⁰ (4 AB0) va Dd × dd (2 Rh) → kod 42."));
-    else if (!bqState.r2CrossSolved) setBqMessage(L === "ru" ? "💡 Карта хромосом: 180 / 1000 = 18 cM. Введите 18!" : (L === "en" ? "💡 Chromosome map: 180 / 1000 = 18 cM. Enter 18!" : "💡 Xromosoma xaritasi: 180 / 1000 = 18 cM. 18 kiriting!"));
-    else if (!bqState.r2EcoSolved) setBqMessage(L === "ru" ? "💡 Пирамида (10%): 5 кг → 50 → 500 → 5000 кг!" : (L === "en" ? "💡 Pyramid (10%): 5 kg → 50 → 500 → 5000 kg!" : "💡 Piramida (10%): 5 kg → 50 → 500 → 5000 kg!"));
-    else setBqMessage(L === "ru" ? "🏆 Выход открыт! Нажмите дверь EXIT." : (L === "en" ? "🏆 Exit unlocked! Tap the EXIT door." : "🏆 Chiqish eshigi ochildi! EXIT eshigini bosing."));
-  }
-}
-function bqCheckCode(pid) {
-  const v = bqState.inputBuf.toUpperCase(), L = currentLang;
-  if (pid === "r1_p1" && v === "88") { bqState.puzzle1Solved = true; addBqItem("safekey"); closeBqZoom(); setBqMessage(L==="ru"?"✅ Код 88 верен! Получен Ключ от сейфа.":(L==="en"?"✅ Code 88 accepted! Safe Key obtained.":"✅ Kod 88 to‘g‘ri! Seyf kaliti topildi.")); renderBioQuest(); }
-  else if (pid === "r1_p2" && v === "160") { bqState.puzzle2Solved = true; removeBqItem("safekey"); addBqItem("card"); closeBqZoom(); setBqMessage(L==="ru"?"✅ Сейф открыт (160)! Получена ID-карта.":(L==="en"?"✅ Safe unlocked (160)! ID Card obtained.":"✅ Seyf ochildi (160)! ID-karta olindi.")); renderBioQuest(); }
-  else if (pid === "r1_p3" && v === "MFA") { bqState.puzzle3Solved = true; removeBqItem("card"); closeBqZoom(); setBqMessage(L==="ru"?"🎉 Код MFA принят! Нажмите на дверь справа.":(L==="en"?"🎉 Code MFA accepted! Tap the exit door.":"🎉 MFA kodi tasdiqlandi! O‘ngdagi eshikni bosing.")); renderBioQuest(); }
-  else if (pid === "r2_p1" && v === "42") { bqState.r2BloodSolved = true; removeBqItem("pipette"); addBqItem("lens"); closeBqZoom(); setBqMessage(L==="ru"?"✅ Верно (42)! Получена Лупа.":(L==="en"?"✅ Correct (42)! Magnifying Lens obtained.":"✅ To‘g‘ri (42)! Lupa topildi.")); renderBioQuest(); }
-  else if (pid === "r2_p2" && v === "18") { bqState.r2CrossSolved = true; removeBqItem("lens"); addBqItem("doorkey"); closeBqZoom(); setBqMessage(L==="ru"?"✅ Верно (18 cM)! Получен Ключ.":(L==="en"?"✅ Correct (18 cM)! Terminal Key obtained.":"✅ To‘g‘ri (18 cM)! Terminal kaliti topildi.")); renderBioQuest(); }
-  else if (pid === "r2_p3" && v === "5000") { bqState.r2EcoSolved = true; removeBqItem("doorkey"); closeBqZoom(); setBqMessage(L==="ru"?"🏆 ПОБЕДА! Вы прошли Био-Квест!":(L==="en"?"🏆 VICTORY! You escaped the Bio-Quest Lab!":"🏆 G‘ALABA! Bio-Kvestdan muvaffaqiyatli chiqdingiz!")); renderBioQuest(); }
-  else setBqMessage(L==="ru"?"❌ Неверный код! Нажмите «Подсказка».":(L==="en"?"❌ Wrong code! Tap Hint for guidance.":"❌ Noto‘g‘ri kod! «Yordam» tugmasini bosing."));
-}
-function openBqKeypad(title, desc, pid, keys) {
-  const zm = document.getElementById("bqZoomModal"); bqState.inputBuf = "";
-  zm.innerHTML = `<div><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#0369a1;font-size:14px;">${title}</strong><button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button></div><div style="font-size:12.5px;margin-top:8px;">${desc}</div><div class="quest-disp" id="bqKeypadDisp">—</div><div class="quest-keypad">${keys.map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}</div></div><div class="btn-row"><button class="btn btn-sec" onclick="bqPressKey('⌫')">⌫</button><button class="btn btn-primary" onclick="bqCheckCode('${pid}')">OK</button></div>`;
-  zm.classList.remove("hidden");
-}
-function openBqHotspot(spot) {
-  const L = currentLang, numKeys = ["1","2","3","4","5","6","7","8","9","0"];
-  if (bqState.room === 1) {
-    if (spot === "cabinet") { addBqItem("slide"); setBqMessage(L==="ru"?"🔬 Взято предметное стекло (слайд)!":(L==="en"?"🔬 Glass slide collected!":"🔬 Mikroskop slaydi olindi!")); renderBioQuest(); }
-    else if (spot === "microscope") {
-      if (!bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced) { setBqMessage(L==="ru"?"⚠️ Сначала возьмите слайд из шкафа слева!":(L==="en"?"⚠️ Pick up the glass slide from the left cabinet first!":"⚠️ Avval chapdagi javondan slaydni oling!")); return; }
-      bqState.slidePlaced = true; removeBqItem("slide"); renderBioQuest();
-      openBqKeypad(L==="ru"?"🔬 Микроскоп: Анафаза (2n=4)":(L==="en"?"🔬 Microscope: Anaphase (2n=4)":"🔬 Mikroskop: Anafaza (2n=4)"),
-        L==="ru"?"Сколько хромосом (A) и ДНК (B) в анафазе? Код [AB]:":(L==="en"?"Chromosomes (A) & DNA (B) in Anaphase? Code [AB]:":"Anafazada xromosoma (A) va DNK (B) soni? [AB] kodi:"), "r1_p1", numKeys);
-    } else if (spot === "notebook") {
-      setBqMessage(L==="ru"?"📓 Тетрадь: ДНК N=800, A=240. Найдите Гуанин (G) для сейфа!":(L==="en"?"📓 Notebook: DNA N=800, A=240. Find Guanine (G) for safe!":"📓 Daftar: DNK N=800, A=240. Seyf uchun Guanin (G) ni toping!"));
-    } else if (spot === "safe") {
-      if (!bqState.puzzle1Solved) { setBqMessage(L==="ru"?"🔒 Нужен ключ от сейфа (решите микроскоп)!":(L==="en"?"🔒 Safe Key required (solve microscope first)!":"🔒 Seyf kaliti kerak (avval mikroskopni yeching)!")); return; }
-      openBqKeypad(L==="ru"?"🔐 Био-Сейф (N=800, A=240)":(L==="en"?"🔐 Bio-Safe (N=800, A=240)":"🔐 Bio-Seyf (N=800, A=240)"),
-        L==="ru"?"Введите количество Гуанина (G):":(L==="en"?"Enter Guanine (G) count:":"Guanin (G) nukleotidlari sonini kiriting:"), "r1_p2", numKeys);
-    } else if (spot === "pc") {
-      if (!bqState.puzzle2Solved) { setBqMessage(L==="ru"?"💻 Нужна ID-карта из сейфа!":(L==="en"?"💻 ID Card from safe required!":"💻 Seyf ichidagi ID-karta kerak!")); return; }
-      openBqKeypad(L==="ru"?"🧬 Код белка (AUG - UUU - GCA)":(L==="en"?"🧬 Protein Code (AUG - UUU - GCA)":"🧬 Oqsil kodi (AUG - UUU - GCA)"),
-        "AUG→Met(M), UUU→Fen(F), GCA→Ala(A):", "r1_p3", ["M","A","F","W","G","U","C","K","P","S"]);
-    } else if (spot === "door" && bqState.puzzle3Solved) {
-      bqState.room = 2; setBqMessage(L==="ru"?"🚪 Комната 2: Генетика и Экология!":(L==="en"?"🚪 Room 2: Genetics & Ecology Lab!":"🚪 2-xona: Genetika va Ekologiya!")); renderBioQuest();
+    if (!bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced) {
+      hint = L === "ru" ? "💡 Откройте стеклянный шкаф слева и возьмите предметное стекло (слайд)."
+        : (L === "en" ? "💡 Tap the glass cabinet on the left to pick up the microscope glass slide."
+        : "💡 Chap tomondagi shisha javonni bosib, ichidan mikroskop slaydni oling.");
+    } else if (!bqState.puzzle1Solved) {
+      hint = L === "ru" ? "💡 Положите слайд на микроскоп. В анафазе (2n=4) хромосомы и ДНК удваиваются: A=8, B=8 → код 88."
+        : (L === "en" ? "💡 Place the slide on the microscope. In Anaphase (2n=4), chromosomes & DNA double: A=8, B=8 → code 88."
+        : "💡 Slaydni mikroskopga qo‘ying. Anafazada (2n=4) xromosoma va DNK ikki hissa ortadi: A=8, B=8 → kod 88.");
+    } else if (!bqState.puzzle2Solved) {
+      hint = L === "ru" ? "💡 Прочитайте тетрадь на столе: N=800, A=240 ⇒ T=240, G+C=320 ⇒ G=160. Откройте сейф кодом 160!"
+        : (L === "en" ? "💡 Read the desk notebook: N=800, A=240 ⇒ T=240, G+C=320 ⇒ G=160. Unlock the safe with 160!"
+        : "💡 Stoldagi daftarni o‘qing: N=800, A=240 ⇒ T=240, G+S=320 ⇒ G=160. Seyfni 160 kodi bilan oching!");
+    } else if (!bqState.puzzle3Solved) {
+      hint = L === "ru" ? "💡 Нажмите на монитор: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → введите код MFA!"
+        : (L === "en" ? "💡 Tap the monitor: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → enter MFA!"
+        : "💡 Monitorni bosing: AUG→Met(M), UUU→Fen(F), GCA→Ala(A) → MFA kodini tering!");
+    } else {
+      hint = L === "ru" ? "💡 Дверь открыта! Нажмите на сияющую дверь справа, чтобы перейти во 2-ю комнату."
+        : (L === "en" ? "💡 The door is unlocked! Tap the glowing exit door on the right to enter Room 2."
+        : "💡 Eshik ochildi! 2-xonaga o‘tish uchun o‘ngdagi yashil nurli eshikni bosing.");
     }
   } else {
-    if (spot === "finaldoor") { if (bqState.r2EcoSolved) setBqMessage(L==="ru"?"🏆 ПОБЕДА! Вы прошли Био-Квест!":(L==="en"?"🏆 VICTORY! You escaped the Bio-Quest Lab!":"🏆 G‘ALABA! Bio-Kvestdan muvaffaqiyatli chiqdingiz!")); }
-    else if (spot === "rack") { addBqItem("pipette"); setBqMessage(L==="ru"?"🧪 Взята микропипетка!":(L==="en"?"🧪 Micropipette collected!":"🧪 Mikropipetka olindi!")); renderBioQuest(); }
-    else if (spot === "bloodbench") {
-      if (!bqState.inventory.some(i => i.id === "pipette")) { setBqMessage(L==="ru"?"⚠️ Возьмите пипетку слева!":(L==="en"?"⚠️ Pick up the pipette first!":"⚠️ Avval pipetkani oling!")); return; }
-      openBqKeypad(L==="ru"?"🩸 Группы крови (Iᴬi⁰ Dd × Iᴮi⁰ dd)":(L==="en"?"🩸 Blood Cross (Iᴬi⁰ Dd × Iᴮi⁰ dd)":"🩸 Qon tahlili (Iᴬi⁰ Dd × Iᴮi⁰ dd)"),
-        L==="ru"?"Число фенотипов AB0 (A) и Rh (B) → код [AB]:":(L==="en"?"ABO phenotypes (A) & Rh phenotypes (B) → code [AB]:":"AB0 (A) va Rh (B) fenotiplar soni → [AB] kodi:"), "r2_p1", numKeys);
-    } else if (spot === "chromomap") {
-      if (!bqState.r2BloodSolved) { setBqMessage(L==="ru"?"🔎 Нужна Лупа!":(L==="en"?"🔎 Magnifying Lens required!":"🔎 Lupa kerak!")); return; }
-      openBqKeypad(L==="ru"?"🧬 Карта хромосом (cM)":(L==="en"?"🧬 Chromosome Map (cM)":"🧬 Xromosoma xaritasi (cM)"),
-        L==="ru"?"180 кроссоверов из 1000 потомков → cM:":(L==="en"?"180 crossovers out of 1000 offspring → cM:":"1000 avloddan 180 krossover → cM:"), "r2_p2", numKeys);
-    } else if (spot === "ecoterm") {
-      if (!bqState.r2CrossSolved) { setBqMessage(L==="ru"?"🔑 Нужен ключ!":(L==="en"?"🔑 Key required!":"🔑 Kalit kerak!")); return; }
-      openBqKeypad(L==="ru"?"🌿 Пирамида 10% (III конс. = 5 кг)":(L==="en"?"🌿 10% Pyramid (Tertiary = 5 kg)":"🌿 10% Piramida (III kons. = 5 kg)"),
-        L==="ru"?"Масса продуцента (кг):":(L==="en"?"Producer biomass (kg):":"Produsent biomassasi (kg):"), "r2_p3", numKeys);
+    if (!bqState.inventory.some(i => i.id === "pipette") && !bqState.r2BloodSolved) {
+      hint = L === "ru" ? "💡 Возьмите микропипетку со штатива слева."
+        : (L === "en" ? "💡 Pick up the micropipette from the acrylic rack on the left."
+        : "💡 Chapdagi shtativdan mikropipetkani oling.");
+    } else if (!bqState.r2BloodSolved) {
+      hint = L === "ru" ? "💡 Нажмите на станцию анализа крови: Iᴬi⁰ × Iᴮi⁰ даёт 4 группы AB0, а Dd × dd даёт 2 Rh → код 42."
+        : (L === "en" ? "💡 Tap the blood test station: Iᴬi⁰ × Iᴮi⁰ gives 4 ABO groups and Dd × dd gives 2 Rh types → code 42."
+        : "💡 Qon tahlili stolini bosing: Iᴬi⁰ × Iᴮi⁰ dan 4 xil AB0, Dd × dd dan 2 xil Rh chiqadi → kod 42.");
+    } else if (!bqState.r2CrossSolved) {
+      hint = L === "ru" ? "💡 Нажмите на экран карты хромосом: 180 / 1000 = 18% (18 cM). Введите 18!"
+        : (L === "en" ? "💡 Tap the chromosome map display: 180 / 1000 = 18% (18 cM). Enter 18!"
+        : "💡 Xromosoma xaritasi ekranini bosing: 180 / 1000 = 18% (18 cM). 18 kiriting!");
+    } else if (!bqState.r2EcoSolved) {
+      hint = L === "ru" ? "💡 Голограмма пирамиды (10%): III конс. = 5 кг ⇒ II = 50 ⇒ I = 500 ⇒ Продуцент = 5000 кг!"
+        : (L === "en" ? "💡 Pyramid hologram (10%): Tertiary = 5 kg ⇒ Secondary = 50 ⇒ Primary = 500 ⇒ Producer = 5000 kg!"
+        : "💡 Piramida gologrammasi (10%): III kons. = 5 kg ⇒ II = 50 ⇒ I = 500 ⇒ Produsent = 5000 kg!");
+    } else {
+      hint = L === "ru" ? "💡 Главный выход открыт! Нажмите на сияющую дверь EXIT."
+        : (L === "en" ? "💡 Main exit is open! Tap the glowing EXIT door."
+        : "💡 Asosiy chiqish eshigi ochildi! EXIT eshigini bosing.");
     }
   }
+  setBqMessage(hint);
 }
-function getBqHotspots() {
-  if (bqState.room === 1) return [
-    { id: "cabinet", x: 14, y: 64, w: 62, h: 148, bx: 45, by: 105, active: !bqState.inventory.some(i=>i.id==="slide") && !bqState.slidePlaced },
-    { id: "microscope", x: 54, y: 146, w: 48, h: 60, bx: 78, by: 175, active: !bqState.puzzle1Solved },
-    { id: "notebook", x: 110, y: 205, w: 42, h: 32, bx: 131, by: 220, active: bqState.puzzle1Solved && !bqState.puzzle2Solved },
-    { id: "safe", x: 164, y: 82, w: 58, h: 56, bx: 193, by: 110, active: bqState.puzzle1Solved && !bqState.puzzle2Solved },
-    { id: "pc", x: 162, y: 158, w: 56, h: 46, bx: 190, by: 180, active: bqState.puzzle2Solved && !bqState.puzzle3Solved },
-    { id: "door", x: 234, y: 62, w: 58, h: 180, bx: 263, by: 150, active: bqState.puzzle3Solved }
-  ];
-  return [
-    { id: "rack", x: 14, y: 72, w: 56, h: 86, bx: 42, by: 115, active: !bqState.inventory.some(i=>i.id==="pipette") && !bqState.r2BloodSolved },
-    { id: "bloodbench", x: 50, y: 175, w: 72, h: 34, bx: 86, by: 190, active: !bqState.r2BloodSolved },
-    { id: "chromomap", x: 86, y: 24, w: 134, h: 68, bx: 153, by: 58, active: bqState.r2BloodSolved && !bqState.r2CrossSolved },
-    { id: "ecoterm", x: 150, y: 148, w: 68, h: 56, bx: 184, by: 176, active: bqState.r2CrossSolved && !bqState.r2EcoSolved },
-    { id: "finaldoor", x: 234, y: 62, w: 58, h: 180, bx: 263, by: 150, active: bqState.r2EcoSolved }
-  ];
+
+function closeBqZoom() {
+  const m = document.getElementById("bqZoomModal");
+  if (m) m.classList.add("hidden");
+  bqState.inputBuf = "";
+  bqState.activeZoom = null;
 }
-function renderBioQuest() {
+
+function bqPressKey(ch) {
+  if (ch === "C") bqState.inputBuf = "";
+  else if (ch === "⌫") bqState.inputBuf = bqState.inputBuf.slice(0, -1);
+  else if (bqState.inputBuf.length < 5) bqState.inputBuf += ch;
+  const disp = document.getElementById("bqKeypadDisp");
+  if (disp) disp.textContent = bqState.inputBuf || "—";
+}
+
+function bqCheckCode(puzzleId) {
+  const val = bqState.inputBuf.toUpperCase();
   const L = currentLang;
-  const rT = document.getElementById("bqRoomTitle");
-  if (rT) rT.textContent = L === "ru" ? `Био-Квест: Комната ${bqState.room}/2` : (L === "en" ? `Bio-Quest: Room ${bqState.room}/2` : `Bio-Kvest: ${bqState.room}-xona / 2`);
-  const solvedCnt = bqState.room === 1 ? [bqState.puzzle1Solved, bqState.puzzle2Solved, bqState.puzzle3Solved].filter(Boolean).length : [bqState.r2BloodSolved, bqState.r2CrossSolved, bqState.r2EcoSolved].filter(Boolean).length;
-  const sb = document.getElementById("bqStepBadge"); if (sb) sb.textContent = `${solvedCnt} / 3`;
-  const invEl = document.getElementById("bqInvSlots");
-  if (invEl) {
-    let h = "";
-    for (let i = 0; i < 5; i++) {
-      const it = bqState.inventory[i];
-      h += it ? `<div class="quest-slot filled" onclick="bqState.selectedItem='${it.id}'">${it.svg}<span>${it[L] || it.uz}</span></div>` : `<div class="quest-slot"></div>`;
+  if (puzzleId === "r1_p1") {
+    if (val === "88") {
+      bqState.puzzle1Solved = true;
+      addBqItem("safekey");
+      closeBqZoom();
+      spawnBqSparks(78, 178, "#10b981", 22);
+      setBqMessage(L === "ru" ? "✅ Верно! В анафазе 4n=8, 4c=8 (код 88). Вы получили Ключ от сейфа!"
+        : (L === "en" ? "✅ Correct! In Anaphase 4n=8, 4c=8 (code 88). You found the Safe Key!"
+        : "✅ To‘g‘ri! Anafazada 4n=8, 4c=8 (kod 88). Mikroskop ostidan Seyf kaliti topildi!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверный код. В анафазе хромосомы и ДНК удваиваются (2n=4 → 4n=?, 4c=?)."
+        : (L === "en" ? "❌ Wrong code. In Anaphase both chromosomes and DNA double (2n=4 → 4n=?, 4c=?)."
+        : "❌ Noto‘g‘ri kod. Anafazada xromosoma va DNK 2 barobar ortadi (2n=4 → 4n=?, 4c=?)."));
     }
-    invEl.innerHTML = h;
+  } else if (puzzleId === "r1_p2") {
+    if (val === "160") {
+      bqState.puzzle2Solved = true;
+      removeBqItem("safekey");
+      addBqItem("card");
+      closeBqZoom();
+      spawnBqSparks(194, 112, "#0ea5e9", 24);
+      setBqMessage(L === "ru" ? "✅ Сейф открыт! G = (800 - 480)/2 = 160. Вы получили ID-карту от монитора!"
+        : (L === "en" ? "✅ Safe unlocked! G = (800 - 480)/2 = 160. You obtained the Computer ID Card!"
+        : "✅ Seyf ochildi! G = (800 - 480)/2 = 160. Ichidan kompyuter ID-kartasi chiqdi!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверный код сейфа. По правилу Чаргаффа: A=T=240, G=(800-480)/2."
+        : (L === "en" ? "❌ Wrong safe code. Apply Chargaff's rule: A=T=240, G=(800-480)/2."
+        : "❌ Seyf kodi xato. Chargaff qoidasi bilan hisoblang: A=T=240, G=(800-480)/2."));
+    }
+  } else if (puzzleId === "r1_p3") {
+    if (val === "MFA") {
+      bqState.puzzle3Solved = true;
+      removeBqItem("card");
+      closeBqZoom();
+      spawnBqSparks(262, 148, "#10b981", 28);
+      setBqMessage(L === "ru" ? "🎉 Код MFA принят! Дверь 1-й комнаты открыта — нажмите на дверь!"
+        : (L === "en" ? "🎉 Code MFA accepted! Room 1 door is unlocked — tap the door to advance!"
+        : "🎉 MFA kodi tasdiqlandi! 1-xona eshigi ochildi — 2-xonaga o‘tish uchun eshikni bosing!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверный белковый код. Переведите AUG - UUU - GCA по таблице."
+        : (L === "en" ? "❌ Wrong amino acid code. Translate AUG - UUU - GCA using the codon chart."
+        : "❌ Oqsil kodi xato. Jadval bo‘yicha AUG - UUU - GCA kodonlarini harflarga o‘giring."));
+    }
+  } else if (puzzleId === "r2_p1") {
+    if (val === "42") {
+      bqState.r2BloodSolved = true;
+      removeBqItem("pipette");
+      addBqItem("lens");
+      closeBqZoom();
+      spawnBqSparks(88, 190, "#f43f5e", 22);
+      setBqMessage(L === "ru" ? "✅ Анализ верный (4 группы AB0 и 2 Rh → 42)! Вы получили Лупу."
+        : (L === "en" ? "✅ Blood analysis solved (4 ABO × 2 Rh → 42)! You got the Magnifying Lens."
+        : "✅ Qon tahlili to‘g‘ri (4 xil AB0 va 2 xil Rh → 42)! Xarita uchun Lupa topildi."));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Ошибка. Iᴬi⁰ × Iᴮi⁰ даёт 4 фенотипа AB0, а Dd × dd даёт 2 фенотипа Rh."
+        : (L === "en" ? "❌ Incorrect. Iᴬi⁰ × Iᴮi⁰ yields 4 ABO phenotypes and Dd × dd yields 2 Rh phenotypes."
+        : "❌ Xato. Iᴬi⁰ × Iᴮi⁰ dan 4 xil AB0 guruhi, Dd × dd dan esa 2 xil Rezus chiqadi."));
+    }
+  } else if (puzzleId === "r2_p2") {
+    if (val === "18") {
+      bqState.r2CrossSolved = true;
+      removeBqItem("lens");
+      addBqItem("doorkey");
+      closeBqZoom();
+      spawnBqSparks(152, 60, "#8b5cf6", 24);
+      setBqMessage(L === "ru" ? "✅ Верно! 180 / 1000 = 18 cM. Вы получили Ключ от пирамиды!"
+        : (L === "en" ? "✅ Correct! 180 / 1000 = 18 cM. You found the Pyramid Terminal Key!"
+        : "✅ To‘g‘ri! 180 / 1000 = 18 cM. Asosiy terminal kaliti topildi!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверно. Доля кроссоверных потомков = 180 / 1000 × 100%."
+        : (L === "en" ? "❌ Incorrect. Crossover percentage = (180 / 1000) × 100%."
+        : "❌ Noto‘g‘ri. Krossover avlodlar ulushi = (180 / 1000) × 100%."));
+    }
+  } else if (puzzleId === "r2_p3") {
+    if (val === "5000") {
+      bqState.r2EcoSolved = true;
+      removeBqItem("doorkey");
+      closeBqZoom();
+      spawnBqSparks(262, 150, "#10b981", 34);
+      setBqMessage(L === "ru" ? "🏆 ПОБЕДА! Все биологические головоломки решены, лаборатория открыта!"
+        : (L === "en" ? "🏆 VICTORY! All biology puzzles solved — you escaped the laboratory!"
+        : "🏆 G‘ALABA! Barcha biologik jumboqlar yechildi va laboratoriyadan muvaffaqiyatli chiqdingiz!"));
+      renderBioQuest();
+    } else {
+      setBqMessage(L === "ru" ? "❌ Неверная биомасса. Каждый уровень ниже больше в 10 раз: 5 → 50 → 500 → ?"
+        : (L === "en" ? "❌ Wrong biomass. Each lower trophic level is ×10 larger: 5 → 50 → 500 → ?"
+        : "❌ Noto‘g‘ri biomassa. Har bir quyi bo‘g‘in 10 barobar katta: 5 → 50 → 500 → ?"));
+    }
   }
-  drawBqScene(performance.now() / 1000);
 }
-function bqFrame(dt, now) {
-  if (!bqState.r2EcoSolved) { bqState.seconds += dt; const s = bqState.seconds | 0, e = $("bqTimerVal"); if (e) e.textContent = String(s / 60 | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
-  drawBqScene(now / 1000);
-}
-function drawBqScene(tm) {
-  const info = setupHiDpiCanvas("bqRoomCanvas", 300, 335); if (!info) return;
+
+function drawBqMitosisZoomCanvas() {
+  const info = setupHiDpiCanvas("bqMitZoomCanvas", 270, 114);
+  if (!info) return;
   const { ctx, w, h } = info;
-  const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#f0fdfa"); bg.addColorStop(0.72, "#e0f2fe"); bg.addColorStop(1, "#cbd5e1");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-  // Desk
-  ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.roundRect(22, 204, 214, 44, 8); ctx.fill(); ctx.stroke();
-  // Door
-  const unlocked = bqState.room === 1 ? bqState.puzzle3Solved : bqState.r2EcoSolved;
-  ctx.fillStyle = unlocked ? "#a7f3d0" : "#bae6fd"; ctx.strokeStyle = unlocked ? "#10b981" : "#64748b"; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.roundRect(234, 62, 58, 180, 8); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = unlocked ? "#047857" : "#0369a1"; ctx.font = "900 10px sans-serif"; ctx.textAlign = "center";
-  ctx.fillText(unlocked ? "OPEN" : "EXIT", 263, 95);
+  const tSec = bqState.time;
+
+  const bg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, 155);
+  bg.addColorStop(0, "#ecfdf5");
+  bg.addColorStop(0.6, "#d1fae5");
+  bg.addColorStop(1, "#bae6fd");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = "rgba(5, 150, 105, 0.16)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(w / 2, h / 2, 52, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.save();
+  ctx.translate(w / 2, h / 2 + 4);
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const a = (i / 40) * Math.PI * 2;
+    const pinch = 1 - 0.12 * Math.pow(Math.sin(a), 2);
+    const rx = 104 * pinch + Math.sin(a * 4 + tSec * 3) * 1.4;
+    const ry = 43 * pinch + Math.cos(a * 3 - tSec * 2.5) * 1.1;
+    const px = Math.cos(a) * rx, py = Math.sin(a) * ry;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  const cg = ctx.createRadialGradient(-20, -14, 8, 0, 0, 105);
+  cg.addColorStop(0, "rgba(255,255,255,0.9)");
+  cg.addColorStop(0.65, "rgba(167,243,208,0.68)");
+  cg.addColorStop(1, "rgba(16,185,129,0.45)");
+  ctx.fillStyle = cg;
+  ctx.fill();
+  ctx.strokeStyle = "#059669";
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+
+  const poles = [-84, 84];
+  const pull = Math.sin(tSec * 2.4) * 3.5;
+  const rowsY = [-24, -8, 8, 24];
+
+  poles.forEach((px, pIdx) => {
+    const dir = pIdx === 0 ? 1 : -1;
+    ctx.strokeStyle = "rgba(14, 165, 233, 0.45)";
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 3]);
+    rowsY.forEach(ry => {
+      const tipX = dir * (-34 - pull);
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(tipX, ry); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    const sg = ctx.createRadialGradient(px, 0, 1, px, 0, 10);
+    sg.addColorStop(0, "#fef08a");
+    sg.addColorStop(0.5, "#f59e0b");
+    sg.addColorStop(1, "rgba(245,158,11,0)");
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(px, 0, 10, 0, Math.PI * 2); ctx.fill();
+
+    rowsY.forEach(ry => {
+      const tipX = dir * (-34 - pull);
+      ctx.strokeStyle = pIdx === 0 ? "#e11d48" : "#0284c7";
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(tipX + dir * 13, ry - 4.5);
+      ctx.lineTo(tipX, ry);
+      ctx.lineTo(tipX + dir * 13, ry + 4.5);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(tipX + dir * 11, ry - 4);
+      ctx.lineTo(tipX + dir * 2, ry - 0.5);
+      ctx.stroke();
+    });
+  });
+  ctx.restore();
+
+  ctx.fillStyle = "rgba(255,255,255,0.88)";
+  ctx.beginPath(); ctx.roundRect(w / 2 - 58, 4, 116, 17, 8); ctx.fill();
+  ctx.fillStyle = "#065f46";
+  ctx.font = "900 10px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("2n = 4  •  Anafaza", w / 2, 16);
+}
+
+function openBqHotspot(spot) {
+  const L = currentLang;
+  const zm = document.getElementById("bqZoomModal");
+  bqState.inputBuf = "";
+  bqState.activeZoom = null;
+
+  if (bqState.room === 1) {
+    if (spot === "cabinet") {
+      if (!bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced) {
+        addBqItem("slide");
+        spawnBqSparks(48, 102, "#38bdf8", 18);
+        setBqMessage(L === "ru" ? "🔬 Вы взяли из шкафа предметное стекло (слайд) с препаратом делящейся клетки!"
+          : (L === "en" ? "🔬 You picked up a prepared glass slide of a dividing cell from the cabinet!"
+          : "🔬 Shisha javondan bo‘linayotgan hujayra preparati tushirilgan slayd oldingiz!"));
+        renderBioQuest();
+      } else {
+        setBqMessage(L === "ru" ? "🧪 В шкафу больше ничего нет. Нажмите на микроскоп, чтобы положить слайд."
+          : (L === "en" ? "🧪 Nothing else needed in the cabinet. Tap the microscope to place the slide."
+          : "🧪 Javonda boshqa kerakli buyum yo‘q. Slaydni qo‘yish uchun mikroskopni bosing."));
+      }
+    } else if (spot === "microscope") {
+      if (bqState.puzzle1Solved) {
+        setBqMessage(L === "ru" ? "✅ Микроскоп уже изучен (Анафаза: 4n=8, 4c=8 → код 88)."
+          : (L === "en" ? "✅ Microscope puzzle already solved (Anaphase: 4n=8, 4c=8 → code 88)."
+          : "✅ Mikroskop jumbog‘i yechilgan (Anafaza: 4n=8, 4c=8 → kod 88)."));
+        return;
+      }
+      if (!bqState.slidePlaced) {
+        if (bqState.selectedItem === "slide" || bqState.inventory.some(i => i.id === "slide")) {
+          bqState.slidePlaced = true;
+          removeBqItem("slide");
+          spawnBqSparks(78, 178, "#10b981", 14);
+          renderBioQuest();
+        } else {
+          setBqMessage(L === "ru" ? "⚠️ Предметный столик микроскопа пуст! Сначала возьмите слайд из шкафа слева."
+            : (L === "en" ? "⚠️ The microscope stage is empty! First pick up the glass slide from the left cabinet."
+            : "⚠️ Mikroskop buyum stolchasi bo‘sh! Avval chapdagi shisha javondan slaydni oling."));
+          return;
+        }
+      }
+      bqState.activeZoom = "mitosis";
+      const title = L === "ru" ? "1. Микроскоп: Митоз (2n = 4)" : (L === "en" ? "1. Microscope: Mitosis (2n = 4)" : "1. Mikroskop: Mitoz (2n = 4)");
+      const qTxt = L === "ru" ? "В <strong>Анафазе</strong> хроматиды расходятся к полюсам. Сколько хромосом (<strong>A</strong>) и молекул ДНК (<strong>B</strong>) в клетке? Введите код <strong>[AB]</strong>:"
+        : (L === "en" ? "In <strong>Anaphase</strong>, chromatids separate to opposite poles. How many chromosomes (<strong>A</strong>) and DNA molecules (<strong>B</strong>) are present? Enter code <strong>[AB]</strong>:"
+        : "<strong>Anafazada</strong> xromatidalar qutblarga tortiladi. Hujayradagi xromosomalar (<strong>A</strong>) va DNK (<strong>B</strong>) sonini topib <strong>[AB]</strong> kodini kiriting:");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#0369a1;font-size:14px;">🔬 ${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="border-radius:14px;overflow:hidden;border:2px solid #34d399;margin-top:6px;">
+            <canvas id="bqMitZoomCanvas" width="270" height="114" style="width:100%;height:auto;display:block;"></canvas>
+          </div>
+          <div style="font-size:12px;margin-top:6px;color:#1e293b;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r1_p1')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+      drawBqMitosisZoomCanvas();
+    } else if (spot === "notebook") {
+      bqState.noteRead = true;
+      const title = L === "ru" ? "📓 Лабораторный журнал (ДНК)" : (L === "en" ? "📓 Lab Notebook (DNA)" : "📓 Laboratoriya Daftari (DNK)");
+      const body = L === "ru"
+        ? `В фрагменте двуцепочечной ДНК всего <strong>800</strong> нуклеотидов.<br>Из них <strong>240</strong> — Аденин (<strong>A</strong>).<br><br>По правилу Чаргаффа (<strong>A = T, G = C</strong>) вычислите количество <strong>Гуанина (G)</strong> — это код от сейфа!`
+        : (L === "en"
+        ? `A double-stranded DNA fragment has <strong>800</strong> nucleotides in total.<br>Of these, <strong>240</strong> are Adenine (<strong>A</strong>).<br><br>Using Chargaff's rule (<strong>A = T, G = C</strong>), calculate the number of <strong>Guanine (G)</strong> — that is the safe code!`
+        : `Ikki zanjirli DNK fragmentida jami <strong>800 ta</strong> nukleotid bor.<br>Ulardan <strong>240 tasi</strong> Adenin (<strong>A</strong>).<br><br>Chargaff qoidasiga (<strong>A = T, G = S</strong>) ko‘ra <strong>Guanin (G)</strong> nukleotidlari sonini toping — bu seyf kodi!`);
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#b45309;font-size:14px;">${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div class="box-panel" style="background:linear-gradient(180deg,#fffbeb,#fef3c7);color:#451a03;border-color:#fbbf24;font-size:13px;margin-top:10px;line-height:1.55;">
+            ${body}
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="closeBqZoom()">OK</button>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "safe") {
+      if (bqState.puzzle2Solved) {
+        setBqMessage(L === "ru" ? "✅ Сейф уже открыт." : (L === "en" ? "✅ Safe is already open." : "✅ Seyf allaqachon ochilgan."));
+        return;
+      }
+      if (!bqState.puzzle1Solved) {
+        setBqMessage(L === "ru" ? "🔒 Замочная скважина сейфа закрыта! Сначала найдите ключ с помощью микроскопа."
+          : (L === "en" ? "🔒 The safe keyhole is locked! First solve the microscope puzzle to get the Safe Key."
+          : "🔒 Seyf qulfi yopiq! Avval mikroskop jumbog‘ini yechib Seyf kalitini toping."));
+        return;
+      }
+      const title = L === "ru" ? "2. Био-Сейф (Код Гуанина)" : (L === "en" ? "2. Bio-Safe (Guanine Code)" : "2. Bio-Seyf (Guanin kodi)");
+      const qTxt = L === "ru" ? "Введите количество нуклеотидов <strong>Гуанина (G)</strong> из тетради (N = 800, A = 240):"
+        : (L === "en" ? "Enter the <strong>Guanine (G)</strong> count from the notebook (N = 800, A = 240):"
+        : "Daftardagi masala bo‘yicha <strong>Guanin (G)</strong> nukleotidlari sonini kiriting (N = 800, A = 240):");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#0369a1;font-size:14px;">🔐 ${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r1_p2')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "pc") {
+      if (!bqState.puzzle2Solved && !bqState.inventory.some(i => i.id === "card")) {
+        setBqMessage(L === "ru" ? "💻 Монитор заблокирован! Нужна ID-карта из сейфа."
+          : (L === "en" ? "💻 Monitor locked! Insert the ID Card from the safe."
+          : "💻 Monitor bloklangan! Seyf ichidagi ID-karta kerak."));
+        return;
+      }
+      bqState.codeTableRead = true;
+      const title = L === "ru" ? "3. Трансляция и Генетический Код" : (L === "en" ? "3. Translation & Genetic Code" : "3. Translyatsiya va Genetik Kod");
+      const qTxt = L === "ru" ? "Цепь и-РНК: <strong style='color:#0f766e;'>AUG - UUU - GCA</strong><br>По таблице ниже составьте 3-буквенный код белка:"
+        : (L === "en" ? "mRNA sequence: <strong style='color:#0f766e;'>AUG - UUU - GCA</strong><br>Translate into the 3-letter amino acid code:"
+        : "i-RNK zanjiri: <strong style='color:#0f766e;'>AUG - UUU - GCA</strong><br>Quyidagi jadvaldan foydalanib 3 harfli oqsil kodini tering:");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#047857;font-size:14px;">🧬 ${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12px;margin-top:6px;color:#1e293b;">${qTxt}</div>
+          <div class="box-panel" style="background:#f0f9ff;border-color:#38bdf8;color:#0c4a6e;font-size:12px;margin-top:6px;padding:7px;">
+            • <strong>AUG</strong> → Met (<strong>M</strong>) &nbsp;|&nbsp; • <strong>UUU</strong> → Fen (<strong>F</strong>)<br>
+            • <strong>GCA</strong> → Ala (<strong>A</strong>) &nbsp;|&nbsp; • <strong>UGG</strong> → Trp (<strong>W</strong>)
+          </div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["M","A","F","W","G","U","C","K","P","S"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r1_p3')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "door") {
+      if (bqState.puzzle3Solved) {
+        bqState.room = 2;
+        spawnBqSparks(150, 165, "#10b981", 26);
+        setBqMessage(L === "ru" ? "🚪 Добро пожаловать во 2-ю комнату: Генетика и Экология!"
+          : (L === "en" ? "🚪 Welcome to Room 2: Genetics & Ecology Lab!"
+          : "🚪 2-xonaga xush kelibsiz: Genetika va Ekologiya laboratoriyasi!"));
+        renderBioQuest();
+      } else {
+        setBqMessage(L === "ru" ? "🚪 Дверь закрыта электронным замком! Сначала разгадайте код белка на мониторе."
+          : (L === "en" ? "🚪 The exit door is electronically locked! Solve the protein code on the monitor first."
+          : "🚪 Eshik elektron qulf bilan yopilgan! Avval monitordagi oqsil kodini toping."));
+      }
+    }
+  } else {
+    // ROOM 2 HOTSPOTS
+    if (spot === "rack") {
+      if (!bqState.inventory.some(i => i.id === "pipette") && !bqState.r2BloodSolved) {
+        addBqItem("pipette");
+        spawnBqSparks(44, 118, "#38bdf8", 18);
+        setBqMessage(L === "ru" ? "🧪 Вы взяли лабораторную микропипетку со штатива."
+          : (L === "en" ? "🧪 You picked up the laboratory micropipette from the rack."
+          : "🧪 Shtativdan laboratoriya mikropipetkasini oldingiz."));
+        renderBioQuest();
+      } else {
+        setBqMessage(L === "ru" ? "🧪 Пипетка уже у вас." : (L === "en" ? "🧪 You already have the pipette." : "🧪 Pipetka allaqachon olingan."));
+      }
+    } else if (spot === "bloodbench") {
+      if (bqState.r2BloodSolved) {
+        setBqMessage(L === "ru" ? "✅ Анализ крови завершён (код 42)." : (L === "en" ? "✅ Blood test completed (code 42)." : "✅ Qon tahlili bajarilgan (kod 42)."));
+        return;
+      }
+      if (!bqState.inventory.some(i => i.id === "pipette")) {
+        setBqMessage(L === "ru" ? "⚠️ Возьмите пипетку со штатива слева для проведения анализа крови."
+          : (L === "en" ? "⚠️ Pick up the pipette from the left rack to run the blood group test."
+          : "⚠️ Qon tahlili o‘tkazish uchun avval chapdagi shtativdan pipetka oling."));
+        return;
+      }
+      const title = L === "ru" ? "1. Анализ групп крови (AB0 и Rh)" : (L === "en" ? "1. Blood Group Cross (ABO & Rh)" : "1. Qon guruhlari tahlili (AB0 va Rh)");
+      const qTxt = L === "ru" ? "Брак: ♀ <strong>Iᴬi⁰ Dd</strong> × ♂ <strong>Iᴮi⁰ dd</strong>.<br>Сколько фенотипов по AB0 (<strong>A</strong>) и сколько по Rh (<strong>B</strong>) возможно у детей? Введите <strong>[AB]</strong>:"
+        : (L === "en" ? "Cross: ♀ <strong>Iᴬi⁰ Dd</strong> × ♂ <strong>Iᴮi⁰ dd</strong>.<br>How many ABO phenotypes (<strong>A</strong>) and Rh phenotypes (<strong>B</strong>) can appear? Enter <strong>[AB]</strong>:"
+        : "Nikoh: ♀ <strong>Iᴬi⁰ Dd</strong> × ♂ <strong>Iᴮi⁰ dd</strong>.<br>Farzandlarda necha xil AB0 (<strong>A</strong>) va necha xil Rezus (<strong>B</strong>) fenotipi kuzatiladi? <strong>[AB]</strong> kodini kiriting:");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#e11d48;font-size:14px;">🩸 ${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r2_p1')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "chromomap") {
+      if (bqState.r2CrossSolved) {
+        setBqMessage(L === "ru" ? "✅ Карта хромосом расшифрована (18 cM)." : (L === "en" ? "✅ Chromosome map solved (18 cM)." : "✅ Xromosoma xaritasi yechilgan (18 cM)."));
+        return;
+      }
+      if (!bqState.r2BloodSolved) {
+        setBqMessage(L === "ru" ? "🔎 Мелкий шрифт на стенде! Сначала решите задачу с группами крови, чтобы получить Лупу."
+          : (L === "en" ? "🔎 The map text is tiny! Solve the blood test first to get the Magnifying Lens."
+          : "🔎 Xaritadagi yozuv juda mayda! Lupa olish uchun avval qon tahlili jumbog‘ini yeching."));
+        return;
+      }
+      const title = L === "ru" ? "2. Кроссинговер и карта (cM)" : (L === "en" ? "2. Crossing-Over & Map (cM)" : "2. Krossingover va xarita (cM)");
+      const qTxt = L === "ru" ? "При анализирующем скрещивании <strong>AB/ab × ab/ab</strong> из <strong>1000</strong> потомков <strong>180</strong> оказались кроссоверными.<br>Чему равно расстояние между генами (<strong>cM</strong>)?"
+        : (L === "en" ? "In testcross <strong>AB/ab × ab/ab</strong>, <strong>180</strong> out of <strong>1000</strong> offspring are crossovers.<br>What is the distance between genes in <strong>cM</strong>?"
+        : "Analizlovchi chatishtirishda (<strong>AB/ab × ab/ab</strong>) <strong>1000 ta</strong> avloddan <strong>180 tasi</strong> krossover bo‘lib chiqdi.<br>Genlar orasidagi masofa (<strong>cM</strong>) necha?");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#6d28d9;font-size:14px;">🧬 ${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r2_p2')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "ecoterm") {
+      if (bqState.r2EcoSolved) {
+        setBqMessage(L === "ru" ? "🏆 Вы уже открыли главный выход!" : (L === "en" ? "🏆 Main exit is already unlocked!" : "🏆 Asosiy chiqish eshigi ochilgan!"));
+        return;
+      }
+      if (!bqState.r2CrossSolved) {
+        setBqMessage(L === "ru" ? "🔑 Терминал пирамиды заперт! Сначала найдите расстояние на карте хромосом."
+          : (L === "en" ? "🔑 Pyramid terminal requires a key! Solve the chromosome map first."
+          : "🔑 Piramida terminali kalit bilan yopilgan! Avval xromosoma xaritasi jumbog‘ini yeching."));
+        return;
+      }
+      const title = L === "ru" ? "3. Пирамида Линдемана (Финал)" : (L === "en" ? "3. Lindeman 10% Pyramid (Final)" : "3. Lindeman 10% piramidasi (Final)");
+      const qTxt = L === "ru" ? "Цепь: <em>Продуцент → I конс. → II конс. → III конс.</em><br>Масса III консумента = <strong>5 кг</strong>. Сколько <strong>кг</strong> продуцентов нужно?"
+        : (L === "en" ? "Chain: <em>Producer → Primary → Secondary → Tertiary</em>.<br>Tertiary consumer = <strong>5 kg</strong>. How many <strong>kg</strong> of producers are needed?"
+        : "Zanjir: <em>Produsent → I kons. → II kons. → III kons.</em><br>III konsument = <strong>5 kg</strong> bo‘lsa, necha <strong>kg</strong> produsent kerak?");
+      zm.innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#047857;font-size:14px;">🌿 ${title}</strong>
+            <button class="btn btn-sec" style="padding:4px 10px;" onclick="closeBqZoom()">✕</button>
+          </div>
+          <div style="font-size:12.5px;margin-top:8px;color:#1e293b;">${qTxt}</div>
+          <div class="quest-disp" id="bqKeypadDisp">—</div>
+          <div class="quest-keypad">
+            ${["1","2","3","4","5","6","7","8","9","0"].map(k => `<button class="quest-key" onclick="bqPressKey('${k}')">${k}</button>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sec" onclick="bqPressKey('C')">C</button>
+          <button class="btn btn-primary" onclick="bqCheckCode('r2_p3')">OK</button>
+        </div>
+      `;
+      zm.classList.remove("hidden");
+    } else if (spot === "finaldoor") {
+      if (bqState.r2EcoSolved) {
+        spawnBqSparks(260, 150, "#f59e0b", 32);
+        const winTxt = L === "ru" ? "🎉 Поздравляем! Вы прошли все комнаты Био-Квеста! Нажмите «Новая игра», чтобы сыграть снова."
+          : (L === "en" ? "🎉 Congratulations! You completed all Bio-Quest rooms! Tap New Game to replay."
+          : "🎉 Tabriklaymiz! Bio-Kvestning barcha xonalaridan muvaffaqiyatli o‘tdingiz!");
+        setBqMessage(winTxt);
+      } else {
+        setBqMessage(L === "ru" ? "🚪 Главная дверь закрыта! Введите код пирамиды на терминале."
+          : (L === "en" ? "🚪 Main exit door is locked! Solve the ecological pyramid terminal first."
+          : "🚪 Asosiy eshik yopiq! Avval ekologik piramida terminalini yeching."));
+      }
+    }
+  }
+}
+
+function getBqHotspots() {
+  if (bqState.room === 1) {
+    return [
+      { id: "cabinet",    x: 12,  y: 62,  w: 66, h: 150, bx: 50,  by: 102, active: !bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced },
+      { id: "microscope", x: 52,  y: 142, w: 50, h: 64,  bx: 77,  by: 174, active: !bqState.puzzle1Solved && (bqState.slidePlaced || bqState.inventory.some(i => i.id === "slide")) },
+      { id: "notebook",   x: 108, y: 204, w: 46, h: 36,  bx: 131, by: 222, active: bqState.puzzle1Solved && !bqState.puzzle2Solved && !bqState.noteRead },
+      { id: "safe",       x: 162, y: 82,  w: 62, h: 60,  bx: 194, by: 112, active: bqState.puzzle1Solved && !bqState.puzzle2Solved },
+      { id: "pc",         x: 160, y: 156, w: 58, h: 48,  bx: 189, by: 178, active: bqState.puzzle2Solved && !bqState.puzzle3Solved },
+      { id: "door",       x: 232, y: 60,  w: 62, h: 182, bx: 263, by: 148, active: bqState.puzzle3Solved }
+    ];
+  }
+  return [
+    { id: "rack",       x: 12,  y: 70,  w: 60, h: 90,  bx: 42,  by: 115, active: !bqState.inventory.some(i => i.id === "pipette") && !bqState.r2BloodSolved },
+    { id: "bloodbench", x: 48,  y: 170, w: 78, h: 40,  bx: 87,  by: 188, active: !bqState.r2BloodSolved && bqState.inventory.some(i => i.id === "pipette") },
+    { id: "chromomap",  x: 84,  y: 22,  w: 138, h: 72, bx: 153, by: 58,  active: bqState.r2BloodSolved && !bqState.r2CrossSolved },
+    { id: "ecoterm",    x: 148, y: 146, w: 72, h: 58,  bx: 184, by: 176, active: bqState.r2CrossSolved && !bqState.r2EcoSolved },
+    { id: "finaldoor",  x: 232, y: 60,  w: 62, h: 182, bx: 263, by: 148, active: bqState.r2EcoSolved }
+  ];
+}
+
+function drawBqBeacon(ctx, x, y, tSec, col) {
+  const pulse = (tSec * 1.45) % 1;
+  const r1 = 9 + pulse * 13;
+  ctx.save();
+  ctx.strokeStyle = col || "#f97316";
+  ctx.globalAlpha = Math.max(0, 0.85 * (1 - pulse));
+  ctx.lineWidth = 2.6 * (1 - pulse * 0.5);
+  ctx.beginPath(); ctx.arc(x, y, r1, 0, Math.PI * 2); ctx.stroke();
+
+  const r2 = 7 + Math.sin(tSec * 4.5) * 1.3;
+  const g = ctx.createRadialGradient(x - 1.5, y - 1.5, 1, x, y, r2 + 3);
+  g.addColorStop(0, "#ffffff");
+  g.addColorStop(0.45, "#fde047");
+  g.addColorStop(0.85, col || "#f97316");
+  g.addColorStop(1, "rgba(249,115,22,0)");
+  ctx.globalAlpha = 0.92;
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r2 + 3, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawBqRoomArchitecture(ctx, w, h, tSec) {
+  const wallG = ctx.createLinearGradient(0, 0, 0, 245);
+  wallG.addColorStop(0, "#f0fdfa");
+  wallG.addColorStop(0.55, "#e0f2fe");
+  wallG.addColorStop(1, "#bae6fd");
+  ctx.fillStyle = wallG;
+  ctx.fillRect(0, 0, w, 245);
+
+  const leftWallG = ctx.createLinearGradient(0, 0, 86, 0);
+  leftWallG.addColorStop(0, "#cde8f0");
+  leftWallG.addColorStop(1, "#e6f6fa");
+  ctx.fillStyle = leftWallG;
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(86, 0); ctx.lineTo(86, 240); ctx.lineTo(0, 266); ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(14, 116, 144, 0.14)";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(86, 0); ctx.lineTo(86, 240); ctx.stroke();
+
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.fillRect(86, 152, w - 86, 5);
+  ctx.fillStyle = "rgba(14, 116, 144, 0.08)";
+  ctx.fillRect(86, 157, w - 86, 83);
+
+  const floorG = ctx.createLinearGradient(0, 240, 0, h);
+  floorG.addColorStop(0, "#dbeafe");
+  floorG.addColorStop(0.45, "#e0f2fe");
+  floorG.addColorStop(1, "#cbd5e1");
+  ctx.fillStyle = floorG;
+  ctx.fillRect(0, 240, w, h - 240);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(86, 236, w - 86, 6);
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(86, 242); ctx.lineTo(w, 242); ctx.stroke();
+
+  ctx.strokeStyle = "rgba(14, 165, 233, 0.14)";
+  ctx.lineWidth = 1;
+  for (let y = 258; y < h; y += 22) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  for (let i = -2; i <= 7; i++) {
+    const topX = 30 + i * 44;
+    const botX = 150 + (topX - 150) * 1.48;
+    ctx.beginPath(); ctx.moveTo(topX, 242); ctx.lineTo(botX, h); ctx.stroke();
+  }
+
+  const rayG = ctx.createLinearGradient(40, 0, 220, 250);
+  rayG.addColorStop(0, "rgba(255, 255, 255, 0.42)");
+  rayG.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = rayG;
+  ctx.beginPath();
+  ctx.moveTo(20, 0); ctx.lineTo(135, 0); ctx.lineTo(260, 250); ctx.lineTo(95, 250); ctx.closePath();
+  ctx.fill();
+}
+
+function drawBqLabDesk(ctx) {
+  ctx.fillStyle = "rgba(15, 23, 42, 0.10)";
+  ctx.beginPath(); ctx.ellipse(134, 322, 110, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+  [36, 214].forEach(lx => {
+    const lg = ctx.createLinearGradient(lx, 0, lx + 14, 0);
+    lg.addColorStop(0, "#64748b");
+    lg.addColorStop(0.4, "#cbd5e1");
+    lg.addColorStop(1, "#475569");
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.roundRect(lx, 252, 13, 70, 3); ctx.fill();
+  });
+
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillRect(49, 260, 165, 8);
+
+  const topG = ctx.createLinearGradient(0, 200, 0, 246);
+  topG.addColorStop(0, "#ffffff");
+  topG.addColorStop(0.65, "#f1f5f9");
+  topG.addColorStop(1, "#e2e8f0");
+  ctx.fillStyle = topG;
+  ctx.beginPath();
+  ctx.moveTo(36, 202); ctx.lineTo(226, 202); ctx.lineTo(246, 244); ctx.lineTo(18, 244); ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  const frontG = ctx.createLinearGradient(0, 244, 0, 258);
+  frontG.addColorStop(0, "#cbd5e1");
+  frontG.addColorStop(1, "#94a3b8");
+  ctx.fillStyle = frontG;
+  ctx.beginPath(); ctx.roundRect(18, 244, 228, 13, [0, 0, 5, 5]); ctx.fill();
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+}
+
+function drawBqExitDoor(ctx, unlocked, animVal, isFinal) {
+  const x = 234, y = 62, dw = 58, dh = 180;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
+  ctx.beginPath(); ctx.roundRect(x - 3, y - 2, dw + 6, dh + 4, 8); ctx.fill();
+
+  const frG = ctx.createLinearGradient(x, y, x + dw, y);
+  frG.addColorStop(0, "#f8fafc");
+  frG.addColorStop(0.5, "#e2e8f0");
+  frG.addColorStop(1, "#cbd5e1");
+  ctx.fillStyle = frG;
+  ctx.strokeStyle = unlocked ? "#10b981" : "#64748b";
+  ctx.lineWidth = unlocked ? 3 : 2.2;
+  ctx.beginPath(); ctx.roundRect(x, y, dw, dh, 7); ctx.fill(); ctx.stroke();
+
+  if (animVal > 0.02) {
+    const auraG = ctx.createRadialGradient(x + dw / 2, y + dh / 2, 6, x + dw / 2, y + dh / 2, 46);
+    auraG.addColorStop(0, `rgba(16, 185, 129, ${0.42 * animVal})`);
+    auraG.addColorStop(1, "rgba(16, 185, 129, 0)");
+    ctx.fillStyle = auraG;
+    ctx.fillRect(x - 10, y - 10, dw + 20, dh + 20);
+  }
+
+  const glG = ctx.createLinearGradient(x + 8, y + 14, x + 50, y + 86);
+  glG.addColorStop(0, unlocked ? "#a7f3d0" : "#bae6fd");
+  glG.addColorStop(0.5, unlocked ? "#ecfdf5" : "#f0f9ff");
+  glG.addColorStop(1, unlocked ? "#6ee7b7" : "#7dd3fc");
+  ctx.fillStyle = glG;
+  ctx.strokeStyle = unlocked ? "#059669" : "#38bdf8";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(x + 8, y + 14, 42, 68, 5); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "rgba(255,255,255,0.52)";
+  ctx.beginPath();
+  ctx.moveTo(x + 12, y + 16); ctx.lineTo(x + 26, y + 16); ctx.lineTo(x + 12, y + 48); ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = unlocked ? "#10b981" : "#f43f5e";
+  ctx.beginPath(); ctx.roundRect(x + 13, y + 22, 32, 14, 4); ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 8.5px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(isFinal ? "EXIT" : (unlocked ? "OPEN" : "LOCK"), x + 29, y + 32);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = unlocked ? "#10b981" : "#94a3b8";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.roundRect(x + 36, y + 96, 15, 24, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = unlocked ? "#10b981" : "#ef4444";
+  ctx.beginPath(); ctx.arc(x + 43.5, y + 103, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#475569";
+  ctx.beginPath(); ctx.roundRect(x + 10, y + 104, 16, 4.5, 2); ctx.fill();
+}
+
+function drawBqRoom1Props(ctx, tSec) {
+  const L = currentLang;
+
+  // 1. UV LED Fixture
+  const uvGlow = ctx.createRadialGradient(48, 42, 4, 48, 42, 40);
+  uvGlow.addColorStop(0, "rgba(168, 85, 247, 0.34)");
+  uvGlow.addColorStop(1, "rgba(168, 85, 247, 0)");
+  ctx.fillStyle = uvGlow;
+  ctx.fillRect(8, 12, 80, 60);
+  const uvBar = ctx.createLinearGradient(16, 34, 16, 48);
+  uvBar.addColorStop(0, "#c084fc");
+  uvBar.addColorStop(1, "#7e22ce");
+  ctx.fillStyle = uvBar;
+  ctx.beginPath(); ctx.roundRect(16, 35, 62, 13, 6); ctx.fill();
+  ctx.fillStyle = "#faf5ff";
+  ctx.beginPath(); ctx.roundRect(22, 39, 50, 4.5, 2.2); ctx.fill();
+
+  // 2. Left 3D Glass Reagent Cabinet
+  ctx.fillStyle = "rgba(15, 23, 42, 0.10)";
+  ctx.beginPath(); ctx.roundRect(16, 67, 62, 150, 8); ctx.fill();
+  const cabG = ctx.createLinearGradient(12, 64, 74, 212);
+  cabG.addColorStop(0, "#ffffff");
+  cabG.addColorStop(0.6, "#f0f9ff");
+  cabG.addColorStop(1, "#dbeafe");
+  ctx.fillStyle = cabG;
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(13, 64, 62, 148, 8); ctx.fill(); ctx.stroke();
+
+  [114, 162].forEach(sy => {
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillRect(15, sy, 58, 4);
+  });
+
+  // Bubbling Emerald Erlenmeyer Flask
+  ctx.fillStyle = "rgba(224, 242, 254, 0.85)";
+  ctx.strokeStyle = "#0284c7";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(27, 82); ctx.lineTo(33, 82); ctx.lineTo(33, 92); ctx.lineTo(41, 111); ctx.lineTo(19, 111); ctx.lineTo(27, 92); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  const liqG = ctx.createLinearGradient(0, 96, 0, 111);
+  liqG.addColorStop(0, "#34d399"); liqG.addColorStop(1, "#059669");
+  ctx.fillStyle = liqG;
+  ctx.beginPath();
+  ctx.moveTo(24, 98); ctx.lineTo(36, 98); ctx.lineTo(40, 110); ctx.lineTo(20, 110); ctx.closePath();
+  ctx.fill();
+  bqState.bubbles.slice(0, 4).forEach((b, idx) => {
+    const by = 109 - ((tSec * 14 + idx * 4) % 12);
+    const bx = 26 + (idx % 3) * 4;
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.beginPath(); ctx.arc(bx, by, 1.3, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Collectible Microscope Slide
+  if (!bqState.inventory.some(i => i.id === "slide") && !bqState.slidePlaced) {
+    ctx.fillStyle = "#e0f2fe";
+    ctx.strokeStyle = "#0284c7";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(45, 96, 24, 14, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f43f5e";
+    ctx.beginPath(); ctx.arc(57, 103, 3.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(56, 102, 1.1, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Test tubes on middle shelf
+  ["#f97316", "#8b5cf6", "#0ea5e9"].forEach((tc, idx) => {
+    const tx = 24 + idx * 14;
+    ctx.fillStyle = "#f8fafc";
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(tx, 130, 8, 28, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = tc;
+    ctx.beginPath(); ctx.roundRect(tx + 1.2, 142, 5.6, 14.5, 3); ctx.fill();
+  });
+
+  ctx.fillStyle = "rgba(255,255,255,0.34)";
+  ctx.beginPath();
+  ctx.moveTo(15, 66); ctx.lineTo(36, 66); ctx.lineTo(15, 138); ctx.closePath();
+  ctx.fill();
+
+  // 3. Back Wall 3D Rotating DNA Showcase
+  ctx.fillStyle = "rgba(15, 23, 42, 0.08)";
+  ctx.beginPath(); ctx.roundRect(102, 16, 124, 58, 9); ctx.fill();
+  const postG = ctx.createLinearGradient(100, 14, 100, 72);
+  postG.addColorStop(0, "#ffffff"); postG.addColorStop(1, "#f0f9ff");
+  ctx.fillStyle = postG;
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(100, 14, 124, 58, 9); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#0369a1";
+  ctx.font = "900 8.5px sans-serif";
+  ctx.textAlign = "center";
+  const dnaTitle = L === "ru" ? "СТРУКТУРА ДНК" : (L === "en" ? "DNA STRUCTURE" : "DNK STRUKTURASI");
+  ctx.fillText(dnaTitle, 162, 26);
+
+  for (let i = 0; i < 11; i++) {
+    const hx = 112 + i * 10;
+    const phase = i * 0.65 + tSec * 2.2;
+    const y1 = 48 + Math.sin(phase) * 13;
+    const y2 = 48 - Math.sin(phase) * 13;
+    const z = Math.cos(phase);
+    ctx.strokeStyle = i % 2 === 0 ? "rgba(16, 185, 129, 0.65)" : "rgba(245, 158, 11, 0.65)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(hx, y1); ctx.lineTo(hx, y2); ctx.stroke();
+    const drawDot = (dx, dy, col, r) => {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(dx, dy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.beginPath(); ctx.arc(dx - 0.8, dy - 0.8, r * 0.38, 0, Math.PI * 2); ctx.fill();
+    };
+    if (z >= 0) {
+      drawDot(hx, y2, "#0284c7", 3.1);
+      drawDot(hx, y1, "#e11d48", 3.8);
+    } else {
+      drawDot(hx, y1, "#e11d48", 3.1);
+      drawDot(hx, y2, "#0284c7", 3.8);
+    }
+  }
+
+  // 4. Chargaff Golden Wall Plaque
+  ctx.fillStyle = "rgba(15,23,42,0.08)";
+  ctx.beginPath(); ctx.roundRect(102, 82, 54, 56, 8); ctx.fill();
+  const chG = ctx.createLinearGradient(100, 80, 100, 136);
+  chG.addColorStop(0, "#fffbeb"); chG.addColorStop(1, "#fef3c7");
+  ctx.fillStyle = chG;
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.roundRect(100, 80, 54, 56, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#b45309"; ctx.font = "900 8px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("CHARGAFF", 127, 94);
+  ctx.fillStyle = "#0f172a"; ctx.font = "900 10px sans-serif";
+  ctx.fillText("A = T", 127, 111);
+  ctx.fillText("G = C", 127, 126);
+
+  // 5. Brushed-Steel 3D Bio-Safe
+  ctx.fillStyle = "rgba(15, 23, 42, 0.14)";
+  ctx.beginPath(); ctx.roundRect(166, 84, 58, 56, 9); ctx.fill();
+  const sfG = ctx.createLinearGradient(164, 82, 222, 138);
+  sfG.addColorStop(0, "#f1f5f9"); sfG.addColorStop(0.5, "#cbd5e1"); sfG.addColorStop(1, "#94a3b8");
+  ctx.fillStyle = sfG;
+  ctx.strokeStyle = bqState.puzzle2Solved ? "#10b981" : "#64748b";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.roundRect(164, 82, 58, 56, 9); ctx.fill(); ctx.stroke();
+
+  if (bqState.safeOpenAnim > 0.1) {
+    ctx.fillStyle = "#e0f2fe";
+    ctx.beginPath(); ctx.roundRect(170, 88, 46, 44, 5); ctx.fill();
+    ctx.fillStyle = "#059669"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("✓", 193, 116);
+  } else {
+    const dialG = ctx.createRadialGradient(181, 108, 2, 183, 110, 11);
+    dialG.addColorStop(0, "#ffffff"); dialG.addColorStop(1, "#64748b");
+    ctx.fillStyle = dialG;
+    ctx.beginPath(); ctx.arc(183, 110, 10.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(183, 110, 3.2, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(199, 97, 16, 26, 3.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = bqState.puzzle1Solved ? "#f59e0b" : "#ef4444";
+    ctx.beginPath(); ctx.arc(207, 104, 3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 6. Exit Door & 7. Lab Desk
+  drawBqExitDoor(ctx, bqState.puzzle3Solved, bqState.doorOpenAnim, false);
+  drawBqLabDesk(ctx);
+
+  // 8. 3D Sculpted Binocular Microscope
+  ctx.save();
+  ctx.fillStyle = "rgba(15,23,42,0.14)";
+  ctx.beginPath(); ctx.ellipse(78, 208, 22, 5, 0, 0, Math.PI * 2); ctx.fill();
+  const mbG = ctx.createLinearGradient(58, 198, 98, 208);
+  mbG.addColorStop(0, "#34d399"); mbG.addColorStop(1, "#047857");
+  ctx.fillStyle = mbG;
+  ctx.beginPath(); ctx.roundRect(58, 198, 40, 10, 4.5); ctx.fill();
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 7.5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(86, 200); ctx.bezierCurveTo(100, 184, 98, 162, 82, 154); ctx.stroke();
+  ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(86, 200); ctx.bezierCurveTo(100, 184, 98, 162, 82, 154); ctx.stroke();
+  ctx.save();
+  ctx.translate(77, 156); ctx.rotate(-0.42);
+  const tubeG = ctx.createLinearGradient(-5, -14, 5, 14);
+  tubeG.addColorStop(0, "#ffffff"); tubeG.addColorStop(1, "#cbd5e1");
+  ctx.fillStyle = tubeG;
+  ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.roundRect(-5, -14, 10, 26, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#0f172a"; ctx.fillRect(-4.5, -16, 9, 4);
+  ctx.restore();
+  ctx.fillStyle = "#334155";
+  ctx.beginPath(); ctx.roundRect(62, 183, 28, 4.5, 2); ctx.fill();
+  const beamG = ctx.createLinearGradient(0, 198, 0, 174);
+  beamG.addColorStop(0, "rgba(56, 189, 248, 0.55)");
+  beamG.addColorStop(1, "rgba(56, 189, 248, 0)");
+  ctx.fillStyle = beamG;
+  ctx.beginPath(); ctx.moveTo(71, 198); ctx.lineTo(81, 198); ctx.lineTo(84, 174); ctx.lineTo(68, 174); ctx.closePath(); ctx.fill();
+  if (bqState.slidePlaced) {
+    ctx.fillStyle = "#bae6fd"; ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1;
+    ctx.fillRect(67, 180, 18, 3); ctx.strokeRect(67, 180, 18, 3);
+  }
+  ctx.restore();
+
+  // 9. Open Lab Notebook
+  ctx.fillStyle = "rgba(15,23,42,0.12)";
+  ctx.beginPath(); ctx.roundRect(112, 214, 42, 26, 4); ctx.fill();
+  const nbG = ctx.createLinearGradient(110, 210, 152, 236);
+  nbG.addColorStop(0, "#fef9c3"); nbG.addColorStop(1, "#fde047");
+  ctx.fillStyle = nbG;
+  ctx.strokeStyle = "#ca8a04"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(110, 210, 42, 26, 4); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(116, 218); ctx.lineTo(145, 218); ctx.moveTo(116, 224); ctx.lineTo(142, 224); ctx.moveTo(116, 230); ctx.lineTo(136, 230); ctx.stroke();
+
+  // 10. Sleek Curved Computer Monitor
+  ctx.fillStyle = "rgba(15,23,42,0.12)";
+  ctx.beginPath(); ctx.ellipse(190, 208, 22, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillRect(184, 196, 12, 11);
+  ctx.beginPath(); ctx.roundRect(174, 204, 32, 4.5, 2); ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(162, 158, 56, 39, 7); ctx.fill(); ctx.stroke();
+  const scrG = ctx.createLinearGradient(165, 161, 165, 194);
+  scrG.addColorStop(0, "#e0f2fe"); scrG.addColorStop(1, "#ccfbf1");
+  ctx.fillStyle = scrG;
+  ctx.beginPath(); ctx.roundRect(165, 161, 50, 33, 4.5); ctx.fill();
+  ctx.strokeStyle = "#059669"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let sx = 169; sx <= 211; sx += 3) {
+    const sy = 183 + Math.sin((sx - 169) * 0.22 + tSec * 4) * 4.5;
+    if (sx === 169) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }
+  ctx.stroke();
+  ctx.fillStyle = "#0369a1"; ctx.font = "900 8.5px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText(bqState.puzzle2Solved ? "AUG-UUU" : "i-RNK", 190, 173);
+}
+
+function drawBqRoom2Props(ctx, tSec) {
+  // 1. Acrylic Precision Micropipette Rack Left
+  ctx.fillStyle = "rgba(15,23,42,0.09)";
+  ctx.beginPath(); ctx.roundRect(16, 74, 56, 86, 10); ctx.fill();
+  const rkG = ctx.createLinearGradient(14, 72, 70, 158);
+  rkG.addColorStop(0, "#ffffff"); rkG.addColorStop(1, "#e0f2fe");
+  ctx.fillStyle = rkG; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(14, 72, 56, 86, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#bae6fd"; ctx.fillRect(16, 138, 52, 8);
+  ["#0ea5e9", "#f43f5e", "#10b981"].forEach((pc, idx) => {
+    if (idx === 1 && (bqState.inventory.some(i => i.id === "pipette") || bqState.r2BloodSolved)) return;
+    const px = 27 + idx * 15;
+    ctx.strokeStyle = pc; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(px, 84); ctx.lineTo(px, 144); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(px, 86, 2.2, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // 2. Back Wall Interactive Chromosome Mapping Screen
+  ctx.fillStyle = "rgba(15,23,42,0.10)";
+  ctx.beginPath(); ctx.roundRect(88, 25, 134, 68, 10); ctx.fill();
+  const cmG = ctx.createLinearGradient(86, 23, 86, 91);
+  cmG.addColorStop(0, "#ffffff"); cmG.addColorStop(1, "#f5f3ff");
+  ctx.fillStyle = cmG; ctx.strokeStyle = "#8b5cf6"; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.roundRect(86, 23, 134, 68, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#5b21b6"; ctx.font = "900 9.5px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("AB / ab × ab / ab", 153, 39);
+  ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(104, 56); ctx.lineTo(202, 56); ctx.stroke();
+  ctx.strokeStyle = "#ec4899"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(104, 72); ctx.lineTo(202, 72); ctx.stroke();
+  const sparkX = 153 + Math.sin(tSec * 2.5) * 16;
+  ctx.fillStyle = "#fbbf24";
+  ctx.beginPath(); ctx.arc(sparkX, 64, 4.5 + Math.sin(tSec * 6) * 1.2, 0, Math.PI * 2); ctx.fill();
+  [114, 192].forEach(lx => {
+    ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(lx, 56, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(lx, 72, 4.5, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // 3. Final Master Exit Door & 4. Lab Desk
+  drawBqExitDoor(ctx, bqState.r2EcoSolved, bqState.r2DoorAnim, true);
+  drawBqLabDesk(ctx);
+
+  // 5. Blood-Typing Agglutination Station on Desk
+  ctx.fillStyle = "rgba(15,23,42,0.12)";
+  ctx.beginPath(); ctx.roundRect(52, 178, 72, 32, 8); ctx.fill();
+  const blG = ctx.createLinearGradient(50, 175, 50, 207);
+  blG.addColorStop(0, "#ffffff"); blG.addColorStop(1, "#fff1f2");
+  ctx.fillStyle = blG; ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(50, 175, 72, 32, 8); ctx.fill(); ctx.stroke();
+  [{ x: 66, c: "#e11d48", l: "A" }, { x: 86, c: "#0284c7", l: "B" }, { x: 106, c: "#f59e0b", l: "D" }].forEach((wl, idx) => {
+    const rad = 7 + Math.sin(tSec * 3.5 + idx) * 0.5;
+    const wg = ctx.createRadialGradient(wl.x - 2, 189, 1, wl.x, 191, rad);
+    wg.addColorStop(0, "#ffffff"); wg.addColorStop(0.4, wl.c); wg.addColorStop(1, wl.c);
+    ctx.fillStyle = wg;
+    ctx.beginPath(); ctx.arc(wl.x, 191, rad, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 7.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(wl.l, wl.x, 193.5);
+  });
+
+  // 6. 3D Holographic Ecological Pyramid Terminal
+  ctx.fillStyle = "rgba(15,23,42,0.12)";
+  ctx.beginPath(); ctx.ellipse(184, 206, 28, 5, 0, 0, Math.PI * 2); ctx.fill();
+  const baseG = ctx.createLinearGradient(152, 192, 216, 206);
+  baseG.addColorStop(0, "#ffffff"); baseG.addColorStop(1, "#cbd5e1");
+  ctx.fillStyle = baseG; ctx.strokeStyle = "#059669"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(152, 190, 64, 15, 6); ctx.fill(); ctx.stroke();
+
+  const hover = Math.sin(tSec * 3) * 2.5;
+  const holoG = ctx.createLinearGradient(184, 146 + hover, 184, 188 + hover);
+  holoG.addColorStop(0, "#34d399");
+  holoG.addColorStop(0.5, "#10b981");
+  holoG.addColorStop(1, "#047857");
+  ctx.fillStyle = holoG;
+  ctx.globalAlpha = 0.86;
+  ctx.beginPath();
+  ctx.moveTo(184, 144 + hover); ctx.lineTo(208, 186 + hover); ctx.lineTo(160, 186 + hover); ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = "#a7f3d0"; ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(176, 158 + hover); ctx.lineTo(192, 158 + hover);
+  ctx.moveTo(168, 172 + hover); ctx.lineTo(200, 172 + hover);
+  ctx.stroke();
+}
+
+function drawBioQuestCanvas(dt) {
+  const info = setupHiDpiCanvas("bqRoomCanvas", 300, 335);
+  if (!info) return;
+  const { ctx, w, h } = info;
+  bqState.time += dt;
+
+  if (bqState.puzzle2Solved && bqState.safeOpenAnim < 1) bqState.safeOpenAnim = Math.min(1, bqState.safeOpenAnim + dt * 2.5);
+  if (bqState.puzzle3Solved && bqState.doorOpenAnim < 1) bqState.doorOpenAnim = Math.min(1, bqState.doorOpenAnim + dt * 2.5);
+  if (bqState.r2EcoSolved && bqState.r2DoorAnim < 1) bqState.r2DoorAnim = Math.min(1, bqState.r2DoorAnim + dt * 2.5);
+
+  drawBqRoomArchitecture(ctx, w, h, bqState.time);
+  if (bqState.room === 1) drawBqRoom1Props(ctx, bqState.time);
+  else drawBqRoom2Props(ctx, bqState.time);
+
+  bqState.motes.forEach(m => {
+    m.x += m.vx * (dt * 60);
+    m.y += m.vy * (dt * 60);
+    if (m.x > w + 5) m.x = -5;
+    if (m.y < -5) { m.y = h + 5; m.x = Math.random() * w; }
+    ctx.fillStyle = `rgba(255, 255, 255, ${m.a})`;
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+  });
 
   const spots = getBqHotspots();
   spots.forEach(s => {
-    if (s.id !== "door" && s.id !== "finaldoor") {
-      ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.roundRect(s.x, s.y, s.w, s.h, 8); ctx.fill(); ctx.stroke();
+    if (s.active) {
+      const col = (s.id === "door" || s.id === "finaldoor") ? "#10b981" : "#f97316";
+      drawBqBeacon(ctx, s.bx, s.by, bqState.time, col);
     }
-    if (s.active) draw3DSphere(ctx, s.bx, s.by, 8 + Math.sin(tm * 5) * 1.7, "#fef08a", "#f97316", "#c2410c");
   });
 
-  if (!info.c._bqBound) {
-    info.c._bqBound = true;
-    info.c.addEventListener("pointerdown", e => {
-      const r = info.c.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 300, y = ((e.clientY - r.top) / r.height) * 335;
-      for (const s of getBqHotspots()) if (x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h) { openBqHotspot(s.id); break; }
-    });
-  }
+  bqState.ripples = bqState.ripples.filter(rp => {
+    rp.r += dt * 55; rp.life -= dt * 2.4;
+    if (rp.life <= 0) return false;
+    ctx.save();
+    ctx.globalAlpha = rp.life * 0.7;
+    ctx.strokeStyle = rp.col; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    return true;
+  });
+  bqState.sparks = bqState.sparks.filter(sp => {
+    sp.x += sp.vx; sp.y += sp.vy; sp.vx *= 0.94; sp.vy *= 0.94; sp.life -= dt * 1.9;
+    if (sp.life <= 0) return false;
+    ctx.save();
+    ctx.globalAlpha = sp.life;
+    ctx.fillStyle = sp.col;
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    return true;
+  });
+
+  if (bqState.activeZoom === "mitosis") drawBqMitosisZoomCanvas();
 }
+
+function bindBioQuestCanvasEvents() {
+  const c = document.getElementById("bqRoomCanvas");
+  if (!c || c._bqBound) return;
+  c._bqBound = true;
+  c.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    const r = c.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 300;
+    const y = ((e.clientY - r.top) / r.height) * 335;
+    bqState.ripples.push({ x, y, r: 5, col: "#0ea5e9", life: 1 });
+    const spots = getBqHotspots();
+    for (let i = 0; i < spots.length; i++) {
+      const s = spots[i];
+      if (x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h) {
+        openBqHotspot(s.id);
+        return;
+      }
+    }
+  });
+}
+
+function renderBioQuest() {
+  const L = currentLang;
+  const rTitle = L === "ru" ? `Био-Квест: Комната ${bqState.room}/2`
+    : (L === "en" ? `Bio-Quest: Room ${bqState.room}/2` : `Bio-Kvest: ${bqState.room}-xona / 2`);
+  document.getElementById("bqRoomTitle").textContent = rTitle;
+
+  const solvedCnt = bqState.room === 1
+    ? [bqState.puzzle1Solved, bqState.puzzle2Solved, bqState.puzzle3Solved].filter(Boolean).length
+    : [bqState.r2BloodSolved, bqState.r2CrossSolved, bqState.r2EcoSolved].filter(Boolean).length;
+  document.getElementById("bqStepBadge").textContent = `${solvedCnt} / 3`;
+
+  const invEl = document.getElementById("bqInvSlots");
+  let slotsHtml = "";
+  for (let i = 0; i < 5; i++) {
+    const it = bqState.inventory[i];
+    if (it) {
+      const sel = bqState.selectedItem === it.id ? "selected" : "";
+      slotsHtml += `<div class="quest-slot filled ${sel}" onclick="selectBqInv('${it.id}')">${it.svg}<span>${it[L] || it.uz}</span></div>`;
+    } else {
+      slotsHtml += `<div class="quest-slot"></div>`;
+    }
+  }
+  invEl.innerHTML = slotsHtml;
+  drawBioQuestCanvas(0.016);
+}
+
+setInterval(() => {
+  const qVisible = activeMainSec === "game" && activeGameSub === "quest";
+  if (!qVisible) return;
+  if (bqState.room === 2 && bqState.r2EcoSolved) return;
+  bqState.seconds++;
+  const m = String(Math.floor(bqState.seconds / 60)).padStart(2, "0");
+  const s = String(bqState.seconds % 60).padStart(2, "0");
+  const tEl = document.getElementById("bqTimerVal");
+  if (tEl) tEl.textContent = `${m}:${s}`;
+}, 1000);
+
+function bqFrame(dt) { bindBioQuestCanvasEvents(); drawBioQuestCanvas(dt); }
 
 
 /* ==================== GAME 4: DNK SPRINT (3D falling nucleotides) ==================== */
